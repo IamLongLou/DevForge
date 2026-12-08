@@ -366,7 +366,7 @@ export default function App() {
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [initialRestoreComplete, setInitialRestoreComplete] = useState(false);
   const appUpdater = useAppUpdater(
-    Boolean(!import.meta.env.DEV && runtimeAppVersion && settingsLoaded && initialRestoreComplete && !appSettings.portable),
+    Boolean(!import.meta.env.DEV && import.meta.env.MODE !== 'dev' && runtimeAppVersion && settingsLoaded && initialRestoreComplete && !appSettings.portable),
   );
   const [connectionSnapshotLoaded, setConnectionSnapshotLoaded] = useState(false);
   const [focusPaneWidth, setFocusPaneWidth] = useState(() => defaultSettings().focusPaneWidth);
@@ -2938,7 +2938,7 @@ export default function App() {
         >
           {activeSessionDisplayTitle}
         </span>
-        {!import.meta.env.DEV && !appSettings.portable ? (
+        {!import.meta.env.DEV && import.meta.env.MODE !== 'dev' && !appSettings.portable ? (
           <button
             type="button"
             className={`workbench-update-button ${availableUpdateVersion ? 'has-update' : ''}`}

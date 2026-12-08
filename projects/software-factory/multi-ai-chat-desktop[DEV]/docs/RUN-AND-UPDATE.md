@@ -59,19 +59,17 @@ pnpm typecheck
 pnpm test
 ```
 
-Bản cài Windows/macOS/Linux ở chế độ phát hành sẽ kiểm tra bản cập nhật có chữ ký khi khởi động. Khi có bản mới, chọn **Cập nhật ngay** để tải/cài và khởi động lại, hoặc **Để sau** để hoãn đến lần kiểm tra tiếp theo. Bản DEV không kiểm tra và không cài updater. Draft Release chưa được updater nhận; maintainer phải publish release sau khi kiểm tra. Khi release được publish, workflow cấp monorepo đưa `latest.json` sang manifest riêng `multi-ai-chat-desktop-updates`, để release khác trong monorepo không ghi đè kênh cập nhật của ứng dụng. Bản đầu tiên có updater cần cài thủ công; portable Windows, nếu được phát hành riêng, vẫn phải cập nhật thủ công. Cấu hình và hồ sơ đăng nhập provider được giữ cục bộ.
+DEV dùng định danh ứng dụng riêng `com.tedh.multiaichat.dev`, không đăng ký updater và không trỏ tới manifest release; dữ liệu, cài đặt và hồ sơ đăng nhập được tách khỏi bản ổn định. Cấu hình updater và quy trình phát hành ổn định chỉ thuộc `../multi-ai-chat-desktop-v2/`; không tạo tag phát hành ổn định từ thư mục DEV.
 
 ## Đóng gói
 
-### Build cục bộ
+### Build DEV cục bộ
 
 ```powershell
-$env:TAURI_SIGNING_PRIVATE_KEY = 'src-tauri\updater.key'
-$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ''
-pnpm tauri build --ci # Build frontend, injected scripts, Rust release và gói updater có chữ ký
+pnpm tauri:build:dev
 ```
 
-Không đưa `src-tauri/updater.key` vào Git hoặc file cấu hình; GitHub Actions dùng secret cùng tên để build release. File `.env` không được Tauri CLI dùng cho việc ký.
+Lệnh này dùng cấu hình DEV riêng, tạo tên/định danh ứng dụng thử nghiệm và không tạo gói updater. Không cần khóa ký updater để build bản DEV.
 
 Đầu ra thường nằm tại:
 
@@ -86,20 +84,20 @@ pnpm pack:portable    # Đóng gói từ src-tauri/target/release vào dist/port
 
 Build cục bộ dùng phiên bản đang khai báo trong cấu hình dự án; CI yêu cầu phiên bản trong các file cấu hình khớp với phiên bản của Git tag.
 
-### Phát hành qua CI
+### Bản phát hành ổn định
 
-Tạo và đẩy tag theo dạng `multi-ai-chat-desktop-v<version>`, ví dụ `multi-ai-chat-desktop-v1.9.9-beta.4`. Khi tiếp tục phát hành beta cho cùng phiên bản, tăng số cuối tuần tự (`beta.3`, `beta.4`, `beta.5`…); số này không bị giới hạn ở 9, 99 hay 999. Không dùng lại tag đã phát hành. Phần `<version>` phải trùng chính xác với phiên bản trong `package.json`, `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`. Workflow cấp monorepo xác minh mã nguồn, chạy test, build các gói cài đặt và updater có chữ ký cho Windows/macOS/Linux, rồi tạo Draft Release kèm `latest.json`. Maintainer kiểm tra artifacts và publish thủ công; sau khi publish, workflow cập nhật manifest riêng `multi-ai-chat-desktop-updates` để updater nhận phiên bản mới. Cần cấu hình GitHub Actions secrets `TAURI_SIGNING_PRIVATE_KEY` (và password nếu key có mật khẩu); tuyệt đối không commit private key.
+Chỉ tạo tag và phát hành bản ổn định từ `../multi-ai-chat-desktop-v2/`. Bản DEV là nhánh thử nghiệm/backup; không dùng workflow hoặc cấu hình trong thư mục này để phát hành thay cho nguồn ổn định.
 
 ## Lệnh thường dùng
 
 | Lệnh | Mục đích |
 |---|---|
 | `pnpm tauri:dev` | Chạy chế độ phát triển với định danh và dữ liệu riêng; updater tắt |
+| `pnpm tauri:build:dev` | Tạo bộ cài DEV với định danh riêng và updater tắt |
 | `pnpm build` | Build frontend bằng Vite |
 | `pnpm build:injected` | Build injected scripts |
 | `pnpm verify` | Chạy đầy đủ kiểm tra trước khi gửi thay đổi |
 | `pnpm test` | Chạy kiểm thử Vitest |
 | `pnpm typecheck` | Kiểm tra kiểu TypeScript |
 | `pnpm lint` | Chạy ESLint |
-| `pnpm tauri build` | Tạo executable và bộ cài release |
 | `pnpm pack:portable` | Tạo portable ZIP |

@@ -8,7 +8,6 @@
     "core:webview:allow-set-webview-zoom",
     "dialog:default",
     "opener:default",
-    "updater:default",
     "process:allow-restart",
     "allow-provider-open",
     "allow-provider-close",

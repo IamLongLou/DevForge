@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:dev": "vite build --mode dev",
     "build:injected": "esbuild injected/bootstrap.ts injected/engine.ts --bundle --format=iife --platform=browser --target=es2020 --outdir=src-tauri/gen/injected",
     "agent:doctor": "node scripts/agent/doctor.mjs",
     "agent:audit": "node scripts/agent/audit.mjs",
@@ -21,6 +22,7 @@
     "pack:portable": "node scripts/pack-portable.mjs",
     "tauri": "tauri",
     "tauri:dev": "tauri dev --config src-tauri/tauri.dev.conf.json --features dev",
+    "tauri:build:dev": "tauri build --config src-tauri/tauri.dev.conf.json --features dev",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
