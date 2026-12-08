@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph WindowsDesktop["Vỏ ứng dụng Desktop Windows (apps/desktop/)"]
+        UI["React Renderer (nguồn duy nhất: renderer/)<br/>(TypeScript, Vite, Tailwind, shadcn/ui, 8 trang)"]
+        Preload["Electron Preload<br/>(contextBridge, API có kiểm kiểu)"]
+        Main["Electron Main<br/>(BrowserWindow, Tray, Notifications, vòng đời Java)"]
+        UI <-->|"Typed IPC"| Preload
+        Preload <-->|"ipcRenderer / ipcMain"| Main
+    end
+
+    subgraph JavaBackend["Java 21 Core Backend (backend/java/ - Maven)"]
+        RPC["JSON-RPC 2.0 Server<br/>(stdin/stdout NDJSON)"]
+        Scanner["Bộ quét tệp<br/>(nhiều ổ đĩa, loại trừ, LastWriteTime)"]
+        Hasher["SHA-256 Streaming<br/>(bộ đệm 1 MB)"]
+        Versioning["Quản lý phiên bản bất biến<br/>(loại bỏ trùng lặp và hậu tố theo ngày)"]
+        Queue["Hàng đợi upload, Rate Limiter,<br/>Retry, FloodWait và đối soát"]
+        Restore["Bộ điều phối khôi phục<br/>(tải .tmp và xác minh SHA-256)"]
+        Security["Kho credential Windows<br/>(WinCred / DPAPI qua JNA - không cần Admin)"]
+        DB["Lưu trữ SQLite<br/>(WAL Mode, chỉ ACID cục bộ)"]
+        MTProto["Telegram MTProto Client<br/>(TDLight Java - chờ Spike)"]
+        Logs["Nhật ký có cấu trúc<br/>(lọc secret)"]
+
+        RPC --> Scanner
+        RPC --> Queue
+        RPC --> Restore
+        RPC --> Security
+        RPC --> Logs
+        Scanner --> Hasher
+        Hasher --> Versioning
+        Versioning --> DB
+        Queue --> DB
+        Queue --> MTProto
+        Restore --> DB
+        Restore --> MTProto
+        Security --> MTProto
+        Queue --> Logs
+        Restore --> Logs
+    end
+
+    Main <-->|"NDJSON qua stdin/stdout"| RPC
+    Scanner <-->|"Quét chỉ đọc"| LocalFS[("Windows File System<br/>(Any Drive/Folder)")]
+    Restore -->|"Thay thế nguyên tử sau xác minh"| LocalFS
+    DB <-->|"JDBC"| SQLiteFile[("Cơ sở dữ liệu SQLite cục bộ")]
+    Security <-->|"CredWrite/CryptProtectData"| WinVault[("Windows Credential Manager / DPAPI")]
+    MTProto <-->|"MTProto (Bot Auth)"| TelegramCloud[("Telegram Cloud và Group Chat")]

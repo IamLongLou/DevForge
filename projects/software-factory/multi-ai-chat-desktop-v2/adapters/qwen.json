@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "qwen",
+  "displayName": "Qwen",
+  "urls": {
+    "app": "https://chat.qwen.ai",
+    "login": "https://chat.qwen.ai",
+    "match": ["chat.qwen.ai/*"],
+    "ssoMatch": ["passport.alibaba.com/*", "login.aliyun.com/*", "accounts.google.com/*"]
+  },
+  "inputSelectors": ["textarea", "textarea[placeholder]", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Send\"]", "[class*=\"send\"]"],
+  "responseSelectors": [".markdown-body", ".markdown", "[class*=\"message-content\"]"],
+  "loginDetectors": ["textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["input[type=\"password\"]", "input[type=\"email\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"loading\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

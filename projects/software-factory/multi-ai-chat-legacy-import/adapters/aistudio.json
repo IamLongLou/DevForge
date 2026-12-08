@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "aistudio",
+  "displayName": "Google AI Studio",
+  "urls": {
+    "app": "https://aistudio.google.com",
+    "login": "https://aistudio.google.com",
+    "match": ["aistudio.google.com/*"],
+    "ssoMatch": ["accounts.google.com/*"]
+  },
+  "inputSelectors": ["textarea[placeholder]", "ms-prompt-input textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[aria-label*=\"Run\"]", "button[aria-label*=\"Send\"]", "button[type=\"submit\"]"],
+  "responseSelectors": ["ms-chat-turn", "[class*=\"model-response\"]", "[class*=\"response-content\"]"],
+  "loginDetectors": ["textarea[placeholder]", "ms-prompt-input textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["a[href*=\"accounts.google.com\"]", "button[aria-label*=\"Sign in\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"loading\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "kimi",
+  "displayName": "Kimi",
+  "urls": {
+    "app": "https://www.kimi.com",
+    "login": "https://www.kimi.com",
+    "match": ["www.kimi.com/*", "kimi.com/*", "kimi.ai/*"],
+    "ssoMatch": ["accounts.google.com/*", "appleid.apple.com/*"]
+  },
+  "inputSelectors": ["textarea", "textarea[placeholder]", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Send\"]", "[class*=\"send\"]"],
+  "responseSelectors": ["[class*=\"markdown\"]", "[class*=\"message-content\"]", "[data-role=\"assistant\"]"],
+  "loginDetectors": ["textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["input[type=\"email\"]", "input[type=\"password\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"loading\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

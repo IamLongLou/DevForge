@@ -1,0 +1,107 @@
+erDiagram
+    watch_roots ||--o{ exclusion_rules  : "có thể có"
+    watch_roots ||--o{ files  : "theo dõi"
+    files ||--o{ file_versions  : "có các phiên bản"
+    file_versions ||--o{ telegram_message_references  : "được lưu trong"
+    backup_jobs ||--o{ backup_items  : "chứa"
+    files ||--o{ backup_items  : "được đưa vào hàng đợi"
+    backup_jobs ||--o{ file_versions  : "được tạo bởi"
+    file_versions ||--o{ backup_items  : "liên kết tới"
+    restore_jobs ||--o{ restore_items  : "chứa"
+    file_versions ||--o{ restore_items  : "được khôi phục từ"
+
+    watch_roots {
+        int id PK
+        string root_path UK
+        string display_name
+        int is_enabled
+    }
+
+    exclusion_rules {
+        int id PK
+        int watch_root_id FK
+        string rule_type
+        string pattern
+    }
+
+    files {
+        int id PK
+        int watch_root_id FK
+        string relative_path
+        string absolute_path
+        int latest_version_id
+        int is_deleted_on_disk
+    }
+
+    file_versions {
+        int id PK
+        int file_id FK
+        int version_number
+        string sha256
+        int file_size_bytes
+        string source_last_write_time
+        string version_date
+        int daily_sequence
+        string version_label
+        int backup_job_id FK
+    }
+
+    telegram_message_references {
+        int id PK
+        int file_version_id FK
+        string chat_id
+        int message_id
+        string remote_file_id
+        string correlation_id UK
+        int part_index
+    }
+
+    backup_jobs {
+        int id PK
+        string trigger_type
+        string status
+        int total_files_scanned
+        int uploaded_files
+        string started_at
+    }
+
+    backup_items {
+        int id PK
+        int backup_job_id FK
+        int file_id FK
+        string computed_sha256
+        string correlation_id UK
+        string action
+        string status
+        int retry_count
+    }
+
+    restore_jobs {
+        int id PK
+        string target_directory
+        string conflict_policy
+        string status
+    }
+
+    restore_items {
+        int id PK
+        int restore_job_id FK
+        int file_version_id FK
+        string target_path
+        string status
+        string verified_sha256
+    }
+
+    settings {
+        string key PK
+        string value
+        string value_type
+    }
+
+    operation_logs {
+        int id PK
+        string level
+        string module
+        string message
+        string created_at
+    }

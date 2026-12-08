@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "deepseek",
+  "displayName": "DeepSeek",
+  "urls": {
+    "app": "https://chat.deepseek.com",
+    "login": "https://chat.deepseek.com/sign_in",
+    "match": ["chat.deepseek.com/*"],
+    "ssoMatch": ["accounts.google.com/*", "appleid.apple.com/*", "login.microsoftonline.com/*"]
+  },
+  "inputSelectors": ["textarea", "textarea[placeholder]", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Send\"]", "[class*=\"send-btn\"]"],
+  "responseSelectors": ["[class*=\"ds-markdown\"]", "[class*=\"message-content\"]"],
+  "loginDetectors": ["textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["input[type=\"email\"]", "a[href*=\"sign_in\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"stop-generating\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]", "[class*=\"stop-generating\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

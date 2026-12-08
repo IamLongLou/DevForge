@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "perplexity",
+  "displayName": "Perplexity",
+  "urls": {
+    "app": "https://www.perplexity.ai",
+    "login": "https://www.perplexity.ai",
+    "match": ["www.perplexity.ai/*", "perplexity.ai/*"],
+    "ssoMatch": ["accounts.google.com/*", "appleid.apple.com/*"]
+  },
+  "inputSelectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Submit\"]", "button[aria-label*=\"Send\"]"],
+  "responseSelectors": ["[data-testid=\"answer\"]", ".prose", "[class*=\"answer-content\"]"],
+  "loginDetectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["input[type=\"email\"]", "input[type=\"password\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"animate-pulse\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

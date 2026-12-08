@@ -1,0 +1,18 @@
+allowBuilds:
+  esbuild: true
+onlyBuiltDependencies:
+  - esbuild
+overrides:
+  # GHSA-rj75-hqrm-r3gf; remove when these parents require the patched parser.
+  'tailwindcss@3>postcss-selector-parser': 7.1.6
+  'postcss-nested@6>postcss-selector-parser': 7.1.6
+  # GHSA-g3hv-75wg-m249 and GHSA-3924-r96c-gp9w: preserve the tooling match API on patched minimatch.
+  # Remove each override when its parent adopts minimatch 11 or a patched 10.x.
+  'eslint@10>minimatch': 11.0.10
+  '@eslint/config-array@0>minimatch': 11.0.10
+  '@typescript-eslint/typescript-estree@8>minimatch': 11.0.10
+  # GHSA-w3gc-668g-rf8f; remove when the ESLint toolchain requires the patched release.
+  'eslint@10>cross-spawn': 7.1.1
+  # Security floors until these parents require fast-uri >=3.1.9 / Zod >=4.6.6.
+  'ajv@8>fast-uri': 3.1.9
+  'eslint-plugin-react-hooks@7>zod': 4.6.7

@@ -1,0 +1,4 @@
+/* Global stylesheet entrypoint cho scaffold React/AI Studio; hiện chỉ nạp Tailwind CSS.
+ * Không dùng file này làm stylesheet chuẩn của desktop renderer production.
+ */
+@import "tailwindcss";

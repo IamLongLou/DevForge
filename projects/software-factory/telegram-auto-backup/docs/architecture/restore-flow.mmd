@@ -1,0 +1,24 @@
+flowchart TD
+    Start(["Người dùng chọn tệp hoặc thư mục<br/>và phiên bản cần khôi phục"]) --> SelectTarget["Chọn thư mục đích trên máy tính"]
+    SelectTarget --> CreateJob["Tạo restore_jobs & restore_items<br/>trong SQLite"]
+    CreateJob --> CheckConflict{"File đích đã tồn tại?"}
+    CheckConflict -- "Có" --> PromptUser["Phát sự kiện/yêu cầu xác nhận:<br/>Ghi đè / Đổi tên / Bỏ qua"]
+    PromptUser --> UserDecision{"Người dùng quyết định<br/>thế nào?"}
+    UserDecision -- "Bỏ qua" --> MarkSkip["restore_items = SKIPPED"]
+    UserDecision -- "Đổi tên" --> SetAltPath["Đặt đường dẫn mới không trùng lặp"]
+    UserDecision -- "Đồng ý ghi đè" --> SetTargetPath["Giữ nguyên đường dẫn đích"]
+    CheckConflict -- "Không" --> SetTargetPath
+    SetAltPath --> DownloadTmp
+    SetTargetPath --> DownloadTmp["Tải tài liệu từ Telegram MTProto<br/>về tệp tạm (.tmp)"]
+    DownloadTmp --> VerifyHash["Tính SHA-256 trên tệp .tmp"]
+    VerifyHash --> CompareHash{"SHA-256 khớp với<br/>file_versions.sha256?"}
+    CompareHash -- "KHÔNG KHỚP" --> DeleteTmp["Xóa tệp .tmp<br/>KHÔNG tác động tới tệp đích"]
+    DeleteTmp --> MarkCorrupt["restore_items = FAILED_HASH_MISMATCH<br/>Ghi log cảnh báo"]
+    CompareHash -- "KHỚP" --> AtomicMove["Di chuyển/ghi đè nguyên tử<br/>.tmp -> đường dẫn đích"]
+    AtomicMove --> RestoreMTime["Khôi phục LastWriteTime<br/>(tùy chọn chính xác)"]
+    RestoreMTime --> MarkDone["restore_items = COMPLETED"]
+    MarkSkip --> NextFile{"Còn tệp cần khôi phục không?"}
+    MarkCorrupt --> NextFile
+    MarkDone --> NextFile
+    NextFile -- "Có" --> CheckConflict
+    NextFile -- "Không" --> Done(["Cập nhật restore_jobs hoàn tất<br/>và thông báo trên giao diện"])

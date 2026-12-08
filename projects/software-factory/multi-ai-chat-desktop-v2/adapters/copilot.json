@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "copilot",
+  "displayName": "Microsoft Copilot",
+  "urls": {
+    "app": "https://copilot.microsoft.com",
+    "login": "https://copilot.microsoft.com",
+    "match": ["copilot.microsoft.com/*"],
+    "ssoMatch": ["login.microsoftonline.com/*", "login.live.com/*"]
+  },
+  "inputSelectors": ["textarea#userInput", "textarea[placeholder]", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Send\"]", "button[title*=\"Submit\"]"],
+  "responseSelectors": ["cib-message-group[response]", "[data-content=\"ai-message\"]", "[class*=\"message-content\"]"],
+  "loginDetectors": ["textarea#userInput", "textarea[placeholder]", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["button[aria-label*=\"Sign in\"]", "a[href*=\"signin\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "button[title*=\"Stop\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]", "button[title*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

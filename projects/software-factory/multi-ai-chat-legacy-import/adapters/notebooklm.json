@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 1,
+  "provider": "notebooklm",
+  "displayName": "NotebookLM",
+  "urls": {
+    "app": "https://notebook.google.com/",
+    "login": "https://notebook.google.com/",
+    "match": ["notebook.google.com/*", "notebooklm.google.com/*"],
+    "ssoMatch": ["accounts.google.com/*"]
+  },
+  "inputSelectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "sendButtonSelectors": ["button[aria-label*=\"Send\"]", "button[type=\"submit\"]", "[class*=\"send-button\"]"],
+  "responseSelectors": ["[class*=\"chat-message\"]", "[class*=\"answer-content\"]", "[class*=\"message-content\"]"],
+  "loginDetectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]"],
+  "loggedOutDetectors": ["a[href*=\"accounts.google.com\"]", "button[aria-label*=\"Sign in\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]", "[class*=\"loading\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

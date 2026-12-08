@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "adapterVersion": 4,
+  "provider": "scispace",
+  "displayName": "SciSpace",
+  "urls": {
+    "app": "https://scispace.com/",
+    "login": "https://scispace.com/",
+    "match": ["scispace.com/*", "www.scispace.com/*"],
+    "ssoMatch": ["accounts.google.com/*"]
+  },
+  "inputSelectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]", "[contenteditable=\"true\"]"],
+  "sendButtonSelectors": ["button[type=\"submit\"]", "button[aria-label*=\"Send\"]", "button[aria-label*=\"Submit\"]"],
+  "responseSelectors": ["[data-testid*=\"message\"]", "[data-testid*=\"assistant\"]", "[data-message-author-role=\"assistant\"]", "[class*=\"assistant-message\"]", "[class*=\"answer-content\"]", "[class*=\"message-content\"]", "[class*=\"markdown\"]", "[class*=\"prose\"]"],
+  "loginDetectors": ["textarea[placeholder]", "textarea", "[contenteditable=\"true\"][role=\"textbox\"]", "[contenteditable=\"true\"]"],
+  "loggedOutDetectors": ["input[type=\"email\"]", "input[type=\"password\"]", "a[href*=\"/login\"]", "a[href*=\"/signin\"]"],
+  "thinkingDetectors": ["button[aria-label*=\"Stop\"]"],
+  "stopButtonSelectors": ["button[aria-label*=\"Stop\"]"],
+  "inputStrategy": "default",
+  "sendStrategy": "click",
+  "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Telegram Auto Backup – Desktop Edition",
+  "description": "Phần mềm Windows desktop sao lưu tự động hoặc thủ công thư mục và tệp lên Telegram qua MTProto với quản lý phiên bản SHA-256 và khôi phục an toàn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
