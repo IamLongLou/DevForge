@@ -1,176 +1,170 @@
 ---
 name: dispatching-parallel-agents
-description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+description: Dùng khi có từ hai nhiệm vụ độc lập trở lên, có thể xử lý mà không dùng chung trạng thái hoặc phụ thuộc tuần tự
 ---
 
-# Dispatching Parallel Agents
+# Điều phối tác nhân song song
 
-## Overview
+## Tổng quan
 
-You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
+Bạn giao nhiệm vụ cho các tác nhân chuyên biệt có ngữ cảnh tách biệt. Hãy soạn chỉ dẫn và ngữ cảnh chính xác để họ tập trung và hoàn thành nhiệm vụ. Họ không được kế thừa ngữ cảnh hoặc lịch sử phiên của bạn — bạn cần cung cấp chính xác phần họ cần. Cách này cũng giữ lại ngữ cảnh của bạn cho việc điều phối.
 
-When you have multiple unrelated failures (different test files, different subsystems, different bugs), investigating them sequentially wastes time. Each investigation is independent and can happen in parallel.
+Khi có nhiều lỗi không liên quan (ở các tệp kiểm thử, hệ thống con hoặc nguyên nhân khác nhau), điều tra tuần tự sẽ mất thời gian. Mỗi cuộc điều tra độc lập và có thể diễn ra song song.
 
-**Core principle:** Dispatch one agent per independent problem domain. Let them work concurrently.
+**Nguyên tắc cốt lõi:** Điều phối một tác nhân cho mỗi miền vấn đề độc lập. Để họ làm việc đồng thời.
 
-## Capability Gate
+## Điều kiện về khả năng
 
-Use this workflow only when the current assistant exposes real independent-agent
-dispatch and the user has not chosen inline execution. Do not imitate parallel
-work by writing fictional dispatches. If the capability is absent, apply
-`executing-plans` and handle independent domains sequentially in this session;
-keep each investigation scoped and record that it was not independently reviewed.
+Chỉ dùng quy trình này khi trợ lý hiện tại thực sự hỗ trợ điều phối tác nhân độc lập và người dùng chưa chọn xử lý trực tiếp. Không giả lập công việc song song bằng cách viết ra các lượt điều phối không có thật. Nếu không có khả năng này, áp dụng `executing-plans` và xử lý tuần tự từng miền độc lập trong phiên này; giới hạn phạm vi từng cuộc điều tra và ghi rõ rằng chúng chưa được rà soát độc lập.
 
-## When to Use
+## Khi nào nên dùng
 
 ```dot
 digraph when_to_use {
-    "Multiple failures?" [shape=diamond];
-    "Are they independent?" [shape=diamond];
-    "Single agent investigates all" [shape=box];
-    "One agent per problem domain" [shape=box];
-    "Can they work in parallel?" [shape=diamond];
-    "Sequential agents" [shape=box];
-    "Parallel dispatch" [shape=box];
+    "Nhiều lỗi?" [shape=diamond];
+    "Có độc lập không?" [shape=diamond];
+    "Một tác nhân điều tra tất cả" [shape=box];
+    "Mỗi miền vấn đề một tác nhân" [shape=box];
+    "Có thể làm song song?" [shape=diamond];
+    "Điều phối tuần tự" [shape=box];
+    "Điều phối song song" [shape=box];
 
-    "Multiple failures?" -> "Are they independent?" [label="yes"];
-    "Are they independent?" -> "Single agent investigates all" [label="no - related"];
-    "Are they independent?" -> "Can they work in parallel?" [label="yes"];
-    "Can they work in parallel?" -> "Parallel dispatch" [label="yes"];
-    "Can they work in parallel?" -> "Sequential agents" [label="no - shared state"];
+    "Nhiều lỗi?" -> "Có độc lập không?" [label="có"];
+    "Có độc lập không?" -> "Một tác nhân điều tra tất cả" [label="không - có liên quan"];
+    "Có độc lập không?" -> "Có thể làm song song?" [label="có"];
+    "Có thể làm song song?" -> "Điều phối song song" [label="có"];
+    "Có thể làm song song?" -> "Điều phối tuần tự" [label="không - dùng chung trạng thái"];
 }
 ```
 
-**Use when:**
-- 3+ test files failing with different root causes
-- Multiple subsystems broken independently
-- Each problem can be understood without context from others
-- No shared state between investigations
+**Nên dùng khi:**
+- Có từ ba tệp kiểm thử trở lên thất bại do các nguyên nhân gốc khác nhau.
+- Nhiều hệ thống con gặp lỗi độc lập.
+- Có thể hiểu từng vấn đề mà không cần ngữ cảnh của các vấn đề khác.
+- Các cuộc điều tra không dùng chung trạng thái.
 
-**Don't use when:**
-- Failures are related (fix one might fix others)
-- Need to understand full system state
-- Agents would interfere with each other
+**Không nên dùng khi:**
+- Các lỗi có liên quan (sửa một lỗi có thể khắc phục các lỗi còn lại).
+- Cần hiểu trạng thái toàn hệ thống.
+- Các tác nhân có thể ảnh hưởng lẫn nhau.
 
-## The Pattern
+## Quy trình thực hiện
 
-### 1. Identify Independent Domains
+### 1. Xác định các miền độc lập
 
-Group failures by what's broken:
-- File A tests: Tool approval flow
-- File B tests: Batch completion behavior
-- File C tests: Abort functionality
+Nhóm các lỗi theo phần bị hỏng:
+- Kiểm thử tệp A: Luồng phê duyệt công cụ.
+- Kiểm thử tệp B: Hành vi hoàn tất lô.
+- Kiểm thử tệp C: Chức năng hủy.
 
-Each domain is independent - fixing tool approval doesn't affect abort tests.
+Mỗi miền độc lập — sửa quy trình phê duyệt công cụ không ảnh hưởng đến kiểm thử chức năng hủy.
 
-### 2. Create Focused Agent Tasks
+### 2. Tạo nhiệm vụ có phạm vi rõ ràng
 
-Each agent gets:
-- **Specific scope:** One test file or subsystem
-- **Clear goal:** Make these tests pass
-- **Constraints:** Don't change other code
-- **Expected output:** Summary of what you found and fixed
+Mỗi tác nhân cần được cung cấp:
+- **Phạm vi cụ thể:** Một tệp kiểm thử hoặc hệ thống con.
+- **Mục tiêu rõ ràng:** Làm cho các kiểm thử này đạt.
+- **Ràng buộc:** Không sửa mã khác.
+- **Kết quả mong đợi:** Tóm tắt phát hiện và nội dung đã sửa.
 
-### 3. Dispatch in Parallel
+### 3. Điều phối song song
 
-When actual parallel-agent dispatch is available, issue the tasks using the
-assistant's documented dispatch mechanism. Otherwise stop here and use the
-sequential fallback in `executing-plans`.
+Khi thực sự có khả năng điều phối tác nhân song song, hãy giao nhiệm vụ bằng cơ chế được trợ lý tài liệu hóa. Nếu không, dừng ở đây và dùng phương án tuần tự trong `executing-plans`.
 
-Example task descriptions (not tool commands):
+Ví dụ mô tả nhiệm vụ (không phải lệnh công cụ):
 
 - Fix `agent-tool-abort.test.ts` failures.
 - Fix `batch-completion-behavior.test.ts` failures.
 - Fix `tool-approval-race-conditions.test.ts` failures.
 
-Multiple dispatch calls in one response = parallel execution. One per response = sequential.
+Nhiều lượt điều phối trong cùng một phản hồi nghĩa là thực thi song song. Mỗi phản hồi chỉ có một lượt điều phối nghĩa là thực thi tuần tự.
 
-### 4. Review and Integrate
+### 4. Rà soát và tích hợp
 
-When independent agents return:
-- Read each summary
-- Verify fixes don't conflict
-- Run full test suite
-- Integrate all changes
+Khi các tác nhân độc lập trả kết quả:
+- Đọc từng bản tóm tắt.
+- Xác minh các bản sửa không xung đột.
+- Chạy toàn bộ bộ kiểm thử.
+- Tích hợp mọi thay đổi.
 
-## Agent Prompt Structure
+## Cấu trúc yêu cầu giao cho tác nhân
 
-Good agent prompts are:
-1. **Focused** - One clear problem domain
-2. **Self-contained** - All context needed to understand the problem
-3. **Specific about output** - What should the agent return?
+Yêu cầu giao việc tốt cần:
+1. **Tập trung** — Một miền vấn đề rõ ràng.
+2. **Tự đầy đủ** — Có mọi ngữ cảnh cần thiết để hiểu vấn đề.
+3. **Nêu rõ kết quả** — Tác nhân cần trả lại điều gì?
 
 ```markdown
-Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
+Sửa 3 kiểm thử thất bại trong src/agents/agent-tool-abort.test.ts:
 
 1. "should abort tool with partial output capture" - expects 'interrupted at' in message
 2. "should handle mixed completed and aborted tools" - fast tool aborted instead of completed
 3. "should properly track pendingToolCount" - expects 3 results but gets 0
 
-These are timing/race condition issues. Your task:
+Đây là các vấn đề về thời gian/điều kiện tranh chấp. Nhiệm vụ của bạn:
 
-1. Read the test file and understand what each test verifies
-2. Identify root cause - timing issues or actual bugs?
-3. Fix by:
-   - Replacing arbitrary timeouts with event-based waiting
-   - Fixing bugs in abort implementation if found
-   - Adjusting test expectations if testing changed behavior
+1. Đọc tệp kiểm thử và hiểu mỗi kiểm thử xác minh điều gì.
+2. Xác định nguyên nhân gốc — vấn đề thời gian hay lỗi thực sự?
+3. Khắc phục bằng cách:
+   - Thay thời gian chờ tùy ý bằng cơ chế chờ dựa trên sự kiện.
+   - Sửa lỗi trong phần triển khai chức năng hủy nếu phát hiện.
+   - Điều chỉnh kỳ vọng của kiểm thử nếu hành vi đã thay đổi.
 
-Do NOT just increase timeouts - find the real issue.
+ĐỪNG chỉ tăng thời gian chờ — hãy tìm đúng vấn đề.
 
-Return: Summary of what you found and what you fixed.
+Kết quả cần trả lại: Tóm tắt phát hiện và nội dung đã sửa.
 ```
 
-## Common Mistakes
+## Lỗi thường gặp
 
-**❌ Too broad:** "Fix all the tests" - any worker gets lost
-**✅ Specific:** "Fix agent-tool-abort.test.ts" - focused scope
+**❌ Quá rộng:** “Sửa tất cả kiểm thử” — tác nhân dễ mất phương hướng.
+**✅ Cụ thể:** “Sửa agent-tool-abort.test.ts” — phạm vi tập trung.
 
-**❌ No context:** "Fix the race condition" - agent doesn't know where
-**✅ Context:** Paste the error messages and test names
+**❌ Thiếu ngữ cảnh:** “Sửa điều kiện tranh chấp” — tác nhân không biết lỗi ở đâu.
+**✅ Có ngữ cảnh:** Cung cấp thông báo lỗi và tên kiểm thử.
 
-**❌ No constraints:** Agent might refactor everything
-**✅ Constraints:** "Do NOT change production code" or "Fix tests only"
+**❌ Không có ràng buộc:** Tác nhân có thể tái cấu trúc mọi thứ.
+**✅ Có ràng buộc:** “KHÔNG sửa mã sản phẩm” hoặc “Chỉ sửa kiểm thử”.
 
-**❌ Vague output:** "Fix it" - you don't know what changed
-**✅ Specific:** "Return summary of root cause and changes"
+**❌ Kết quả mơ hồ:** “Sửa đi” — bạn không biết điều gì đã thay đổi.
+**✅ Kết quả cụ thể:** “Trả lại bản tóm tắt nguyên nhân gốc và các thay đổi”.
 
-## When NOT to Use
+## Khi KHÔNG nên dùng
 
-**Related failures:** Fixing one might fix others - investigate together first
-**Need full context:** Understanding requires seeing entire system
-**Exploratory debugging:** You don't know what's broken yet
-**Shared state:** Agents would interfere (editing same files, using same resources)
+**Các lỗi có liên quan:** Sửa một lỗi có thể khắc phục lỗi khác — hãy điều tra cùng nhau. first
+**Cần ngữ cảnh đầy đủ:** Muốn hiểu vấn đề thì phải xem toàn bộ hệ thống.
+**Gỡ lỗi thăm dò:** Chưa biết phần nào bị hỏng.
+**Dùng chung trạng thái:** Các tác nhân có thể ảnh hưởng lẫn nhau (sửa cùng mã hoặc dùng cùng tài nguyên).
 
-## Real Example from Session
+## Ví dụ thực tế từ một phiên
 
-**Scenario:** 6 test failures across 3 files after major refactoring
+**Tình huống:** Có 6 kiểm thử thất bại ở 3 tệp sau một đợt tái cấu trúc lớn.
 
-**Failures:**
+**Các lỗi:**
 - agent-tool-abort.test.ts: 3 failures (timing issues)
 - batch-completion-behavior.test.ts: 2 failures (tools not executing)
 - tool-approval-race-conditions.test.ts: 1 failure (execution count = 0)
 
-**Decision:** Independent domains - abort logic separate from batch completion separate from race conditions
+**Quyết định:** Các miền độc lập — logic hủy, hoàn tất lô và điều kiện tranh chấp tách biệt nhau.
 
-**Dispatch:**
+**Điều phối:**
 ```
 Agent 1 → Fix agent-tool-abort.test.ts
 Agent 2 → Fix batch-completion-behavior.test.ts
 Agent 3 → Fix tool-approval-race-conditions.test.ts
 ```
 
-**Results:**
-- Agent 1: Replaced timeouts with event-based waiting
-- Agent 2: Fixed event structure bug (threadId in wrong place)
-- Agent 3: Added wait for async tool execution to complete
+**Kết quả:**
+- Tác nhân 1: Thay thời gian chờ bằng cơ chế chờ dựa trên sự kiện.
+- Tác nhân 2: Sửa lỗi cấu trúc sự kiện (`threadId` đặt sai vị trí).
+- Tác nhân 3: Thêm bước chờ công cụ bất đồng bộ chạy xong.
 
-**Integration:** All fixes independent, no conflicts, full suite green
+**Tích hợp:** Các bản sửa đều độc lập, không xung đột; toàn bộ bộ kiểm thử đều đạt.
 
-## Verification
+## Kiểm chứng
 
-After agents return:
-1. **Review each summary** - Understand what changed
-2. **Check for conflicts** - Did agents edit same code?
-3. **Run full suite** - Verify all fixes work together
-4. **Spot check** - Agents can make systematic errors
+Sau khi các tác nhân trả kết quả:
+1. **Rà soát từng bản tóm tắt** — Hiểu những gì đã thay đổi.
+2. **Kiểm tra xung đột** — Các tác nhân có sửa cùng đoạn mã không?
+3. **Chạy toàn bộ bộ kiểm thử** — Xác minh mọi bản sửa hoạt động cùng nhau.
+4. **Kiểm tra chọn mẫu** — Tác nhân có thể mắc lỗi có tính hệ thống.

@@ -1,101 +1,96 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: Dùng khi hoàn tất nhiệm vụ, triển khai tính năng lớn hoặc trước khi gộp thay đổi để xác minh công việc đáp ứng yêu cầu
 ---
 
-# Requesting Code Review
+# Yêu cầu rà soát mã
 
-Use an independent code reviewer when the current assistant supports one and
-the user has not chosen inline review. Give the reviewer only the context needed
-for evaluation, not the entire session history. If no independent reviewer is
-available, inspect the changes yourself against the requirements and tests, and
-label the result as self-review.
+Hãy dùng người rà soát mã độc lập nếu trợ lý hiện tại hỗ trợ và người dùng chưa chọn tự rà soát. Chỉ cung cấp ngữ cảnh cần thiết để đánh giá, không gửi toàn bộ lịch sử phiên. Nếu không có người rà soát độc lập, hãy tự đối chiếu thay đổi với yêu cầu và kiểm thử, đồng thời ghi rõ đây là tự rà soát.
 
-**Core principle:** Review early, review often.
+**Nguyên tắc cốt lõi:** Rà soát sớm, rà soát thường xuyên.
 
-## When to Request Review
+## Khi nào cần yêu cầu rà soát
 
-**Mandatory:**
-- After each task in subagent-driven development
-- After completing major feature
-- Before merge to main
+**Bắt buộc:**
+- Sau mỗi nhiệm vụ khi phát triển theo mô hình tác nhân con.
+- Sau khi hoàn tất tính năng lớn.
+- Trước khi gộp vào nhánh chính.
 
-**Optional but valuable:**
-- When stuck (fresh perspective)
-- Before refactoring (baseline check)
-- After fixing complex bug
+**Tùy chọn nhưng hữu ích:**
+- Khi gặp bế tắc (để có góc nhìn mới).
+- Trước khi tái cấu trúc (để có mốc đối chiếu).
+- Sau khi sửa lỗi phức tạp.
 
-## How to Request
+## Cách yêu cầu
 
-**1. Get git SHAs:**
+**1. Lấy mã SHA của Git:**
 ```bash
 BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-**2. Request an independent review when supported:**
+**2. Yêu cầu rà soát độc lập nếu có hỗ trợ:**
 
-Use the assistant's documented review mechanism and fill the template at
-[code-reviewer.md](code-reviewer.md). If there is no such mechanism, do not
-pretend a reviewer was dispatched; use the self-review fallback above.
+Dùng cơ chế rà soát được tài liệu hóa của trợ lý và điền mẫu trong
+[code-reviewer.md](code-reviewer.md). Nếu không có cơ chế này, đừng giả vờ đã điều phối người rà soát; hãy dùng phương án tự rà soát ở trên.
 
-**Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+**Các chỗ cần điền:**
+- `{DESCRIPTION}` — Tóm tắt ngắn nội dung đã xây dựng.
+- `{PLAN_OR_REQUIREMENTS}` — Hành vi hoặc yêu cầu cần đáp ứng.
+- `{BASE_SHA}` — Commit bắt đầu.
+- `{HEAD_SHA}` — Commit kết thúc.
 
-**3. Act on feedback:**
-- Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
+**3. Xử lý góp ý:**
+- Sửa ngay vấn đề nghiêm trọng.
+- Sửa vấn đề quan trọng trước khi tiếp tục.
+- Ghi nhận vấn đề nhỏ để xử lý sau.
+- Nếu người rà soát sai, hãy phản biện kèm lý do.
 
-## Example
+## Ví dụ
 
 ```
-[Just completed Task 2: Add verification function]
+[Vừa hoàn tất Nhiệm vụ 2: Thêm hàm kiểm chứng]
 
-You: Let me request code review before proceeding.
+Bạn: Để tôi yêu cầu rà soát mã trước khi tiếp tục.
 
 BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
 HEAD_SHA=$(git rev-parse HEAD)
 
-[Request independent review only if the assistant exposes it]
+[Chỉ yêu cầu rà soát độc lập nếu trợ lý cung cấp khả năng này]
   DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
   PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
 
-[Subagent returns]:
-  Strengths: Clean architecture, real tests
-  Issues:
-    Important: Missing progress indicators
-    Minor: Magic number (100) for reporting interval
-  Assessment: Ready to proceed
+[Tác nhân con trả kết quả]:
+  Điểm tốt: Kiến trúc rõ ràng, có kiểm thử thực tế
+  Vấn đề:
+    Quan trọng: Thiếu chỉ báo tiến độ
+    Nhỏ: Dùng số cố định (100) làm chu kỳ báo cáo
+  Đánh giá: Có thể tiếp tục
 
-You: [Fix progress indicators]
-[Continue to Task 3]
+Bạn: [Sửa chỉ báo tiến độ]
+[Tiếp tục Nhiệm vụ 3]
 ```
 
-## Common Rationalizations
+## Những lý do ngụy biện thường gặp
 
-| Excuse | Reality |
+| Lý do | Thực tế |
 |--------|---------|
-| "I'll call a reviewer even though no such tool exists" | Never invent capabilities. Use the documented self-review fallback and disclose that it was not independent. |
-| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
+| “Tôi sẽ gọi người rà soát dù không có công cụ hỗ trợ” | Không bịa ra khả năng. Dùng phương án tự rà soát đã mô tả và nói rõ đây không phải rà soát độc lập. |
+| “Người rà soát cần toàn bộ lịch sử phiên để hiểu thay đổi” | Chỉ cung cấp ngữ cảnh được chuẩn bị chính xác, không gửi lịch sử phiên. Như vậy người rà soát tập trung vào sản phẩm công việc thay vì quá trình suy nghĩ. |
 
-## Red Flags
+## Dấu hiệu cảnh báo
 
-**Never:**
-- Skip review because "it's simple"
-- Ignore Critical issues
-- Proceed with unfixed Important issues
-- Argue with valid technical feedback
+**Không bao giờ:**
+- Bỏ qua rà soát vì nghĩ “việc này đơn giản”.
+- Phớt lờ vấn đề nghiêm trọng.
+- Tiếp tục khi vấn đề quan trọng chưa được sửa.
+- Tranh cãi với góp ý kỹ thuật hợp lý.
 
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show code/tests that prove it works
-- Request clarification
+**Nếu người rà soát sai:**
+- Phản biện bằng lý lẽ kỹ thuật.
+- Đưa ra mã/kiểm thử chứng minh kết quả.
+- Yêu cầu làm rõ.
 
-See template at: [code-reviewer.md](code-reviewer.md)
+Xem mẫu tại: [code-reviewer.md](code-reviewer.md)
