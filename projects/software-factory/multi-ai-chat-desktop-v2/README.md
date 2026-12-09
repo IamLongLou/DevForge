@@ -10,7 +10,7 @@ Chỉ cần hỏi một lần. Để các dịch vụ AI bạn bật trả lời
 
 > Ứng dụng tự động hóa các trang web nhà cung cấp mà bạn đã sử dụng. Thay đổi giao diện của nhà cung cấp có thể tạm thời làm hỏng bộ điều hợp; việc sử dụng tự động cũng có thể chịu sự điều chỉnh theo điều khoản của từng nhà cung cấp. Chỉ sử dụng tài khoản và nội dung mà bạn được phép dùng. Ứng dụng không bao giờ vượt qua bước đăng nhập, gói đăng ký, xác minh độ tuổi, giới hạn tần suất hay kiểm tra bảo mật.
 
-> Tám tích hợp nhà cung cấp mới hơn đã có bộ bộ chọn ban đầu nhưng vẫn cần kiểm tra nhanh đăng nhập/gửi/nhận phản hồi trực tiếp. NotebookLM cần sổ tay hiện có chứa nguồn; khung soạn thảo Agent/Chat đã xác thực của SciSpace cũng cần được kiểm tra trực tiếp.
+> Tám tích hợp nhà cung cấp mới hơn đã có bộ chọn ban đầu nhưng vẫn cần kiểm tra nhanh đăng nhập/gửi/nhận phản hồi trực tiếp. NotebookLM cần sổ tay hiện có chứa nguồn; khung soạn thảo Agent/Chat đã xác thực của SciSpace cũng cần được kiểm tra trực tiếp.
 
 > **Trạng thái dự án:** sáu cấu hình sẵn, năm chế độ quy trình nền tảng và công cụ chụp trạng thái/phát lại vẫn đang đóng băng tính năng. Giao diện có giao diện Sáng và Tối cùng biểu trưng nhà cung cấp được đóng gói sẵn. Bản cập nhật máy tính này gồm sửa lỗi tương thích ChatGPT và Claude, cải thiện độ an toàn khi chuyển phản hồi và bảo trì bảo mật.
 
@@ -52,9 +52,9 @@ Các ứng dụng đã cài trên Windows, macOS và Linux sẽ kiểm tra bản
 
 Cài bản cập nhật máy tính để nhận các bản sửa trong bộ máy và cầu nối; chỉ làm mới bộ điều hợp là chưa đủ. Việc kiểm tra lại khởi chạy/đăng nhập trên Windows và Apple Silicon vẫn đang chờ.
 
-[v1.9.8 release notes](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8)
+[Ghi chú phát hành v1.9.8](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8)
 
-## What's new in v1.9.6
+## Có gì mới trong v1.9.6
 
 - **Bố cục Chat/Work của ChatGPT.** Một số tài khoản ChatGPT hiện dùng bố cục trang mới không có các dấu mốc ứng dụng từng dựa vào để theo dõi hội thoại. Ứng dụng nay xác nhận đã gửi qua bong bóng tin nhắn của bạn, chỉ đọc câu trả lời cuối cùng và chờ hàng nút thao tác của câu trả lời trước khi hoàn tất. Các nút trên tin nhắn của bạn không bao giờ được xem là dấu hiệu câu trả lời đã xong.
 - **Grok hiển thị Sign in khi chưa đăng nhập.** Trang grok.com ẩn danh hiển thị Sign in / Sign up dưới dạng liên kết và vẫn có nút gửi, nên trước đây khung thường báo Ready. Giờ đây khung hiển thị Sign in cả trên trang chủ lẫn trang yêu cầu đăng ký của Grok sau khi gửi.
@@ -69,7 +69,7 @@ Cài bản cập nhật máy tính để nhận các bản sửa trong bộ máy
 - **Chọn dịch vụ AI.** Bật ít nhất hai dịch vụ trong danh mục mười hai nhà cung cấp. Meta AI được bật mặc định; Claude là dịch vụ dự phòng mặc định. Chọn các kết nối hoạt động cho mỗi quy trình: Debate, Consult và Coding bổ sung các lựa chọn khác làm bên đóng góp; Roundtable và Brainstorm cho mỗi AI được chọn một lượt trong từng vòng.
 - **Biểu trưng và chẩn đoán.** Meta AI có biểu trưng riêng. Nhật ký sự kiện và gói gỡ lỗi ghi nhãn Meta AI mà không lưu câu lệnh hoặc câu trả lời.
 
-Xem [ghi chú phát hành](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.6).
+Xem [ghi chú phát hành v1.9.6](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.6).
 
 ## Ứng dụng máy tính hay tiện ích trình duyệt?
 
@@ -171,7 +171,7 @@ Mô-đun `workflow` điều phối mọi tương tác nhiều nhà cung cấp th
 - Tạo và ghi bản ghi `ExecutionSnapshot` xuống đĩa cho dòng thời gian Replay và gói chẩn đoán.
 
 ```sh
-corepack enable # only if pnpm is unavailable
+corepack enable # chỉ khi pnpm chưa khả dụng
 pnpm install --frozen-lockfile
 pnpm verify
 pnpm tauri:dev

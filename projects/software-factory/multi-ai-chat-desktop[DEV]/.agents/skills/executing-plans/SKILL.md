@@ -1,319 +1,188 @@
 ---
 name: executing-plans
-description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
+description: Dùng khi tự mình thực hiện kế hoạch triển khai trong phiên hiện tại — người phối hợp chọn làm trực tiếp hoặc không có công cụ tác nhân con
 ---
 
-# Executing Plans
+# Thực hiện kế hoạch
 
-Execute the plan yourself, task by task, in this session. Request an
-independent whole-branch review only when the user chooses it and the current
-assistant supports it; otherwise perform a separate self-review.
+Tự thực hiện kế hoạch theo từng nhiệm vụ trong phiên này. Chỉ yêu cầu rà soát độc lập toàn bộ nhánh khi người dùng chọn và trợ lý hiện tại hỗ trợ; nếu không, hãy tự rà soát riêng.
 
-**Why inline:** Inline execution avoids requiring delegation or extra model
-access. It gives up independent review; compensate with tests and a separate
-self-review, and disclose that the review was not independent.
+**Vì sao làm trực tiếp:** Cách làm này không cần giao việc cho tác nhân khác hoặc truy cập thêm mô hình. Đổi lại, không có rà soát độc lập; hãy bù đắp bằng kiểm thử và một lượt tự rà soát riêng, đồng thời nói rõ việc rà soát không độc lập.
 
-**Core principle:** The plan already did the thinking. Execute it exactly,
-prove each step with a test you watched fail and then pass, and leave a
-record that survives your own forgetting.
+**Nguyên tắc cốt lõi:** Kế hoạch đã bao quát phần suy nghĩ. Hãy thực hiện chính xác, chứng minh từng bước bằng kiểm thử mà bạn đã thấy thất bại rồi đạt, và lưu lại biên bản để có thể tiếp tục nếu quên mất tiến độ.
 
-## Portable Execution Rules
+## Quy tắc thực hiện áp dụng rộng rãi
 
-- Use only tools available in the current assistant. If a helper script cannot
-  run in the current shell, follow its documented intent manually; never assume
-  Bash, a subagent, a paid model, or a particular review tool.
-- Preserve existing user changes. Use an isolated worktree only when it can be
-  created without losing or copying over those changes; otherwise ask before
-  working in place. Never stash, reset, clean, or overwrite unrelated work.
-- Do not commit, merge, push, publish, or delete a branch unless the user
-  explicitly requests that side effect.
-- If no independent reviewer is available or the user chose inline review,
-  perform a separate self-review and state that it was not independent.
+- Chỉ dùng các công cụ trợ lý hiện tại có. Nếu tập lệnh hỗ trợ không chạy được trong shell hiện tại, hãy tự thực hiện thủ công theo mục đích đã mô tả; đừng giả định có Bash, tác nhân con, mô hình trả phí hoặc công cụ rà soát cụ thể.
+- Giữ nguyên các thay đổi hiện có của người dùng. Chỉ dùng worktree biệt lập khi có thể tạo mà không làm mất hoặc ghi đè các thay đổi đó; nếu không, hãy hỏi trước khi làm trực tiếp. Không bao giờ stash, reset, clean hoặc ghi đè công việc không liên quan.
+- Không commit, merge, push, publish hoặc xóa nhánh trừ khi người dùng yêu cầu rõ ràng tác dụng phụ đó.
+- Nếu không có người rà soát độc lập hoặc người dùng chọn tự làm, hãy tự rà soát riêng và nói rõ việc đó không độc lập.
 
-**Narration:** between tool calls, narrate at most one short line — the
-ledger and the tool results carry the record.
+**Tường thuật:** giữa các lần gọi công cụ, chỉ tường thuật tối đa một dòng ngắn — sổ theo dõi và kết quả công cụ là nơi lưu biên bản.
 
-**Continuous execution:** Do not pause to check in with your human partner
-between tasks. They chose inline execution to spend less, not to answer
-"should I continue?" after every task. Execute all tasks from the plan
-without stopping.
+**Thực hiện liên tục:** Không dừng lại để hỏi ý kiến người phối hợp giữa các nhiệm vụ. Họ chọn làm trực tiếp để giảm chi phí, không phải để trả lời “tôi có nên tiếp tục không?” sau mỗi nhiệm vụ. Thực hiện toàn bộ nhiệm vụ trong kế hoạch mà không ngắt quãng.
 
-**Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide them.
-The spec is the binding authority, the plan is its argument, and your
-judgment settles what neither answers. Record every decision in the ledger
-as `Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep
-going. Deviating from the plan without a ledgered ruling is a decision made
-in secret.
+**Đưa ra quyết định, không đình trệ.** Tự xử lý xung đột, điểm mơ hồ và thiếu sót trong kế hoạch. Đặc tả là căn cứ bắt buộc, kế hoạch là lập luận dựa trên đặc tả, còn nhận định của bạn giải quyết những điều cả hai chưa trả lời. Ghi mỗi quyết định vào sổ theo dõi theo mẫu `Ruling: <quyết định> — <lý do> — <cái giá nếu sai>`, rồi tiếp tục. Tự ý làm khác kế hoạch mà không ghi quyết định vào sổ là đưa ra quyết định trong bí mật.
 
-Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; a side effect outside this worktree
-that norms say you ask about first (a merge, a push to a shared branch, a
-publish); and a plan so broken that every path forward is a guess. For
-those, stop and ask.
+Chỉ có bốn trường hợp cần dừng lại: thao tác không thể đảo ngược hoặc có tính phá hủy; hành động nhạy cảm về bảo mật; tác dụng phụ bên ngoài worktree mà quy ước yêu cầu phải hỏi trước (merge, push lên nhánh dùng chung, publish); và kế hoạch sai hỏng đến mức mọi hướng xử lý đều chỉ là phỏng đoán. Gặp các trường hợp đó, hãy dừng lại và hỏi.
 
-## When to Use
+## Khi nào dùng
 
-- You have a plan and the user chose inline execution, or real subagent
-  dispatch is unavailable.
-- Apply the relevant `SKILL.md` by name; do not assume a namespaced slash
-  command exists.
+- Bạn có kế hoạch và người dùng chọn thực hiện trực tiếp, hoặc không có khả năng điều phối tác nhân con thực sự.
+- Dùng `SKILL.md` liên quan theo tên; đừng giả định có lệnh gạch chéo theo không gian tên.
 
-A fully specified plan makes inline execution transcription plus testing.
-Use the model already available unless the user explicitly chooses another
-free option. An independent final review is optional; if unavailable, use the
-self-review fallback below and disclose that limitation.
+Với kế hoạch đầy đủ, thực hiện trực tiếp là làm theo kế hoạch và kiểm thử. Dùng mô hình hiện có trừ khi người dùng chọn rõ một phương án miễn phí khác. Rà soát cuối độc lập là tùy chọn; nếu không có, hãy tự rà soát theo phương án dự phòng bên dưới và nêu rõ hạn chế đó.
 
-Use `subagent-driven-development` only when the user requests it and the
-assistant exposes real dispatch. Otherwise execute inline and keep a concise
-progress record so the plan can be resumed.
+Chỉ dùng `subagent-driven-development` khi người dùng yêu cầu và trợ lý có khả năng điều phối thật. Nếu không, hãy tự thực hiện và ghi tiến độ ngắn gọn để có thể tiếp tục kế hoạch sau này.
 
-## The Process
+## Quy trình
 
 ```dot
 digraph process {
     rankdir=TB;
 
     subgraph cluster_per_task {
-        label="Per Task";
-        "task-start: brief + BASE; read the brief" [shape=box];
-        "Work the steps in order: TDD, run every verification, read every output" [shape=box];
-        "Step output matches plan's Expected?" [shape=diamond];
-        "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
-        "Commit only if the user requested it" [shape=box];
-        "Completion contract met?" [shape=diamond];
-        "task-done: run tests, ledger the result; mark todo complete" [shape=box];
+        label="Theo từng nhiệm vụ";
+        "task-start: tóm tắt + BASE; đọc yêu cầu" [shape=box];
+        "Thực hiện lần lượt: TDD, chạy mọi bước xác minh, đọc mọi kết quả" [shape=box];
+        "Kết quả bước có khớp Expected trong kế hoạch?" [shape=diamond];
+        "Kế hoạch sai? Ra quyết định và ghi sổ. Mã sai? systematic-debugging" [shape=box];
+        "Chỉ commit nếu người dùng yêu cầu" [shape=box];
+        "Đã đáp ứng điều kiện hoàn tất?" [shape=diamond];
+        "task-done: chạy kiểm thử, ghi kết quả vào sổ; đánh dấu todo hoàn tất" [shape=box];
     }
 
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" [shape=box];
-    "More tasks remain?" [shape=diamond];
-    "Final review (independent if chosen and available; otherwise self-review)" [shape=box];
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
-    "Final review clean: preserve unrelated workspace files" [shape=box];
-    "Finish only if the user requests integration" [shape=box style=filled fillcolor=lightgreen];
+    "Thiết lập: worktree, không gian làm việc + sổ theo dõi, đọc kế hoạch + đặc tả, kiểm tra trước" [shape=box];
+    "Còn nhiệm vụ nào không?" [shape=diamond];
+    "Rà soát cuối (độc lập nếu được chọn và có thể; nếu không thì tự rà soát)" [shape=box];
+    "Phân loại lại, rồi: Nghiêm trọng/Quan trọng → MỘT lượt sửa, mỗi lỗi ĐỎ→XANH + toàn bộ bộ kiểm thử đạt; Nhỏ → ghi sổ" [shape=box];
+    "Rà soát cuối đạt: giữ nguyên các tệp không liên quan trong không gian làm việc" [shape=box];
+    "Chỉ hoàn tất nếu người dùng yêu cầu tích hợp" [shape=box style=filled fillcolor=lightgreen];
 
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
-    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Step output matches plan's Expected?" -> "Commit only if the user requested it" [label="yes, last step"];
-    "Commit only if the user requested it" -> "Completion contract met?";
-    "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
-    "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
-    "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Final review (independent if chosen and available; otherwise self-review)" [label="no"];
-    "Final review (independent if chosen and available; otherwise self-review)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: preserve unrelated workspace files";
-    "Final review clean: preserve unrelated workspace files" -> "Finish only if the user requests integration";
+    "Thiết lập: worktree, không gian làm việc + sổ theo dõi, đọc kế hoạch + đặc tả, kiểm tra trước" -> "task-start: tóm tắt + BASE; đọc yêu cầu";
+    "task-start: tóm tắt + BASE; đọc yêu cầu" -> "Thực hiện lần lượt: TDD, chạy mọi bước xác minh, đọc mọi kết quả";
+    "Thực hiện lần lượt: TDD, chạy mọi bước xác minh, đọc mọi kết quả" -> "Kết quả bước có khớp Expected trong kế hoạch?";
+    "Kết quả bước có khớp Expected trong kế hoạch?" -> "Kế hoạch sai? Ra quyết định và ghi sổ. Mã sai? systematic-debugging" [label="không"];
+    "Kế hoạch sai? Ra quyết định và ghi sổ. Mã sai? systematic-debugging" -> "Thực hiện lần lượt: TDD, chạy mọi bước xác minh, đọc mọi kết quả";
+    "Kết quả bước có khớp Expected trong kế hoạch?" -> "Chỉ commit nếu người dùng yêu cầu" [label="có, bước cuối"];
+    "Chỉ commit nếu người dùng yêu cầu" -> "Đã đáp ứng điều kiện hoàn tất?";
+    "Đã đáp ứng điều kiện hoàn tất?" -> "Thực hiện lần lượt: TDD, chạy mọi bước xác minh, đọc mọi kết quả" [label="chưa - hoàn tất nhiệm vụ"];
+    "Đã đáp ứng điều kiện hoàn tất?" -> "task-done: chạy kiểm thử, ghi kết quả vào sổ; đánh dấu todo hoàn tất" [label="rồi"];
+    "task-done: chạy kiểm thử, ghi kết quả vào sổ; đánh dấu todo hoàn tất" -> "Còn nhiệm vụ nào không?";
+    "Còn nhiệm vụ nào không?" -> "task-start: tóm tắt + BASE; đọc yêu cầu" [label="có"];
+    "Còn nhiệm vụ nào không?" -> "Rà soát cuối (độc lập nếu được chọn và có thể; nếu không thì tự rà soát)" [label="không"];
+    "Rà soát cuối (độc lập nếu được chọn và có thể; nếu không thì tự rà soát)" -> "Phân loại lại, rồi: Nghiêm trọng/Quan trọng → MỘT lượt sửa, mỗi lỗi ĐỎ→XANH + toàn bộ bộ kiểm thử đạt; Nhỏ → ghi sổ";
+    "Phân loại lại, rồi: Nghiêm trọng/Quan trọng → MỘT lượt sửa, mỗi lỗi ĐỎ→XANH + toàn bộ bộ kiểm thử đạt; Nhỏ → ghi sổ" -> "Rà soát cuối đạt: giữ nguyên các tệp không liên quan trong không gian làm việc";
+    "Rà soát cuối đạt: giữ nguyên các tệp không liên quan trong không gian làm việc" -> "Chỉ hoàn tất nếu người dùng yêu cầu tích hợp";
 }
 ```
 
-## Setup
+## Thiết lập
 
-Prefer an isolated workspace when it is safe and supported. Apply
-`using-git-worktrees` by reading its `SKILL.md`; if existing uncommitted changes
-cannot be preserved safely, ask before working in place. Never start on a
-main/master branch without the human partner's explicit consent.
+Ưu tiên không gian làm việc biệt lập nếu an toàn và được hỗ trợ. Áp dụng
+`using-git-worktrees` bằng cách đọc `SKILL.md` của kỹ năng; nếu không thể giữ an toàn các thay đổi chưa commit hiện có, hãy hỏi trước khi làm trực tiếp. Không bao giờ bắt đầu trên nhánh main/master nếu chưa được người phối hợp đồng ý rõ ràng.
 
-Conversation memory does not survive compaction. An inline executor that
-loses its place may repeat completed tasks or miss uncommitted changes. Track
-progress in a ledger file or the approved plan, and inspect the working tree
-before resuming; never assume a commit exists.
+Khi ngữ cảnh được rút gọn, nội dung hội thoại có thể không còn. Người thực hiện trực tiếp bị mất vị trí có thể lặp lại nhiệm vụ đã xong hoặc bỏ sót thay đổi chưa commit. Theo dõi tiến độ trong tệp sổ hoặc kế hoạch đã duyệt, đồng thời kiểm tra cây làm việc trước khi tiếp tục; đừng giả định đã có commit.
 
-The workspace and ledger are shared with superpowers:subagent-driven-development
-— same directory, same format — so a plan can change executors mid-flight
-and the new one resumes from the same ledger.
+Không gian làm việc và sổ theo dõi được dùng chung với superpowers:subagent-driven-development — cùng thư mục, cùng định dạng — để kế hoạch có thể đổi người thực hiện giữa chừng và người mới tiếp tục từ cùng một sổ.
 
-- Each plan should own a separate progress record. Run the provided workspace
-  script only if the current shell can execute it safely; otherwise keep the
-  record beside the plan using available file tools. Do not write into another
-  plan's workspace.
-- Check for this plan's ledger at `<workspace>/progress.md`. If its first
-  line names your plan file, tasks with a `Task <N>: complete` line are
-  DONE — do not redo them; resume at the first task without one. After
-  compaction, trust the ledger and verify the working tree rather than
-  assuming prior work was committed. A ledger whose first line names a different plan file is
-  another plan's progress: leave it and start your own, fresh.
-- Create the ledger with its identity as the first line:
-  `# SDD ledger — plan: <plan file path>`.
-- `git clean -fdx` will destroy the workspace (it's git-ignored scratch);
-  if that happens, recover from `git log`.
+- Mỗi kế hoạch cần có bản ghi tiến độ riêng. Chỉ chạy tập lệnh không gian làm việc được cung cấp nếu shell hiện tại thực thi an toàn; nếu không, dùng công cụ tệp sẵn có để lưu bản ghi cạnh kế hoạch. Không ghi vào không gian làm việc của kế hoạch khác.
+- Tìm sổ theo dõi của kế hoạch này tại `<workspace>/progress.md`. Nếu dòng đầu tiên ghi tên tệp kế hoạch của bạn, các nhiệm vụ có dòng `Task <N>: complete` đã HOÀN TẤT — không làm lại; tiếp tục từ nhiệm vụ đầu tiên chưa được đánh dấu. Sau khi rút gọn ngữ cảnh, hãy tin vào sổ nhưng xác minh cây làm việc thay vì cho rằng công việc trước đó đã được commit. Nếu dòng đầu của sổ ghi tên kế hoạch khác, đó là tiến độ của kế hoạch khác: để nguyên và tạo sổ mới.
+- Tạo sổ theo dõi, ghi định danh ở dòng đầu tiên:
+  `# SDD ledger — plan: <đường dẫn tệp kế hoạch>`.
+- `git clean -fdx` sẽ xóa không gian làm việc (vùng tạm bị Git bỏ qua); nếu điều đó xảy ra, khôi phục từ `git log`.
 
-Read the plan once, note its context and Global Constraints, and create a
-todo per task. If the plan names a Spec, read that too: the spec is the
-authority the plan argues from, and conflicts inside the plan resolve
-against it. A plan with no reachable spec gets a ledger note saying so —
-rulings made without one are provisional.
+Đọc kế hoạch một lần, ghi lại ngữ cảnh và Ràng buộc Toàn cục, rồi tạo một todo cho mỗi nhiệm vụ. Nếu kế hoạch nêu Đặc tả, hãy đọc cả tài liệu đó: đặc tả là căn cứ mà kế hoạch dựa vào; nếu kế hoạch có điểm mâu thuẫn thì ưu tiên đặc tả. Nếu không tìm được đặc tả tương ứng, hãy ghi chú vào sổ theo dõi — các quyết định đưa ra khi thiếu đặc tả chỉ là tạm thời.
 
-**REQUIRED SUB-SKILL:** load superpowers:test-driven-development now,
-before Task 1. It governs every step of every task below; a plan whose
-steps already say "write the failing test first" does not exempt you
-from reading it.
+**KỸ NĂNG CON BẮT BUỘC:** tải superpowers:test-driven-development ngay,
+trước Nhiệm vụ 1. Kỹ năng này chi phối mọi bước trong tất cả nhiệm vụ bên dưới; kế hoạch đã ghi “viết kiểm thử thất bại trước” cũng không miễn việc đọc kỹ năng này.
 
-Before Task 1, scan the plan for conflicts between tasks. The plan's
-Interfaces blocks tell you where to look: for every task that consumes
-what an earlier task produces, one ledger row — the two tasks, what one
-produces against what the other consumes, and what you found. Tasks that
-share nothing get no row; a plan whose tasks share nothing gets the single
-line `Pre-flight: no shared interfaces`. Rule on each conflict a row
-surfaces with the spec as the binding authority, record the ruling beside
-its row, and start Task 1. Each task's own text is checked when you read
-its brief, not here.
+Trước Nhiệm vụ 1, quét kế hoạch để tìm xung đột giữa các nhiệm vụ. Các mục Interfaces trong kế hoạch cho biết cần tìm ở đâu: với mỗi nhiệm vụ sử dụng kết quả do nhiệm vụ trước tạo ra, ghi một dòng vào sổ — nêu hai nhiệm vụ, đầu ra của nhiệm vụ trước so với phần đầu vào mà nhiệm vụ sau cần, và phát hiện của bạn. Nhiệm vụ không chia sẻ gì thì không cần ghi dòng; nếu kế hoạch không có nhiệm vụ nào chia sẻ giao diện, ghi duy nhất dòng `Pre-flight: no shared interfaces`. Dùng đặc tả làm căn cứ bắt buộc để xử lý từng xung đột phát hiện được; ghi quyết định cạnh dòng tương ứng rồi bắt đầu Nhiệm vụ 1. Chỉ kiểm tra nội dung riêng của từng nhiệm vụ khi đọc yêu cầu chi tiết của nó, không phải ở bước này.
 
-## The Task Loop
+## Chu trình xử lý nhiệm vụ
 
-Everything you print, and every tool result, stays resident in your
-context for the rest of the session. Redirect long test output to a file
-in the workspace and read its tail; read a brief, not the whole plan.
+Mọi nội dung bạn in ra và mọi kết quả công cụ đều nằm lại trong ngữ cảnh cho đến hết phiên. Chuyển kết quả kiểm thử dài vào một tệp trong không gian làm việc rồi chỉ đọc phần cuối; đọc yêu cầu chi tiết, không đọc lại toàn bộ kế hoạch.
 
-### 1. Take the task
+### 1. Nhận nhiệm vụ
 
-- Run `scripts/task-start PLAN_FILE N` if it is executable in the current
-  environment. Otherwise read the exact task from the plan and note its
-  acceptance checks in the progress record.
-- Track task status in the plan or an available todo list; a special todo tool
-  is not required.
+- Chạy `scripts/task-start PLAN_FILE N` nếu môi trường hiện tại có thể thực thi. Nếu không, đọc nguyên văn nhiệm vụ trong kế hoạch và ghi các điều kiện nghiệm thu vào bản ghi tiến độ.
+- Theo dõi trạng thái nhiệm vụ trong kế hoạch hoặc danh sách todo sẵn có; không bắt buộc phải có công cụ todo chuyên dụng.
 
-Every tool call is a turn that re-reads your whole context. Record each
-completed step with its actual result; do not imply a commit unless one ran.
+Mỗi lần gọi công cụ là một lượt đọc lại toàn bộ ngữ cảnh. Ghi kết quả thực tế của từng bước đã hoàn tất; không ám chỉ đã commit nếu chưa chạy lệnh commit.
 
-### 2. Work the steps
+### 2. Thực hiện các bước
 
-The plan's steps are already in RED-GREEN order; follow them in that
-order under superpowers:test-driven-development, loaded at setup. A test
-step's code is written first and run first. Watching it fail is a step,
-not a formality — a test that passes before the implementation exists is
-a finding about the test.
+Các bước trong kế hoạch đã theo thứ tự ĐỎ-XANH; hãy làm theo đúng thứ tự này và áp dụng superpowers:test-driven-development đã tải ở bước thiết lập. Với bước kiểm thử, trước tiên viết mã kiểm thử rồi chạy nó. Quan sát kiểm thử thất bại là một bước thực sự, không phải thủ tục — nếu kiểm thử đạt trước khi có phần triển khai, đó là phát hiện về chính kiểm thử.
 
-Every step that runs a command has an `Expected:` line. Run the command,
-read its output, and compare. Three outcomes:
+Mỗi bước chạy lệnh đều có dòng `Expected:`. Chạy lệnh, đọc đầu ra và đối chiếu. Có ba khả năng:
 
-- **Matches.** Next step.
-- **The code is wrong.** Use superpowers:systematic-debugging. Find the
-  cause; never patch the symptom to make the step's output match.
-- **The plan is wrong** — a step contradicts the spec, an interface from an
-  earlier task doesn't match what this task consumes, a command that
-  cannot work. Rule on the smallest change that satisfies the spec, ledger
-  it as `Task <N>: Ruling: <finding> — <what you decided and why>`, and
-  continue. The ruling is carried, not remembered: later tasks that touch
-  the same interface read it from the ledger.
+- **Khớp.** Chuyển sang bước tiếp theo.
+- **Mã có lỗi.** Dùng superpowers:systematic-debugging. Tìm nguyên nhân; không bao giờ vá triệu chứng chỉ để đầu ra khớp với dự kiến.
+- **Kế hoạch sai** — một bước mâu thuẫn với đặc tả, giao diện do nhiệm vụ trước tạo ra không khớp với đầu vào nhiệm vụ này, hoặc lệnh không thể chạy. Quyết định thay đổi nhỏ nhất để đáp ứng đặc tả, ghi vào sổ theo mẫu `Task <N>: Ruling: <phát hiện> — <quyết định và lý do>`, rồi tiếp tục. Hãy lưu quyết định trong sổ thay vì chỉ ghi nhớ: các nhiệm vụ sau có tác động đến cùng giao diện phải xem lại quyết định này.
 
-Commit only when the user explicitly requested commits. Otherwise leave the
-changes uncommitted and report the test evidence.
+Chỉ commit khi người dùng yêu cầu rõ ràng. Nếu không, để các thay đổi chưa commit và báo cáo bằng chứng kiểm thử.
 
-### 3. The completion contract
+### 3. Điều kiện hoàn tất
 
-Before a task's ledger line, all of the following are true, with evidence
-in this session — not inferred from the diff looking right:
+Trước khi ghi dòng hoàn tất nhiệm vụ vào sổ, mọi điều sau đây phải được chứng minh trong phiên này — không được suy ra chỉ vì diff có vẻ đúng:
 
-- Every test the brief names exists and ran in this task, and you read
-  the output.
-- The final test run for the task passed. Use `task-done` only if it can run
-  in the current environment; otherwise record the command and result using
-  the available file tools.
-- Every `Expected:` line in the brief was compared against real output.
-- Every deviation from the brief has a `Ruling:` line in the ledger.
+- Mọi kiểm thử được nêu trong yêu cầu chi tiết đều tồn tại, đã chạy trong nhiệm vụ này và bạn đã đọc đầu ra.
+- Lần chạy kiểm thử cuối của nhiệm vụ đã đạt. Chỉ dùng `task-done` nếu môi trường hiện tại chạy được; nếu không, ghi lệnh và kết quả bằng công cụ tệp sẵn có.
+- Mọi dòng `Expected:` trong yêu cầu chi tiết đều đã được đối chiếu với đầu ra thực tế.
+- Mọi sai khác so với yêu cầu chi tiết đều có dòng `Ruling:` trong sổ.
 
-**REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs
-the claim. If any item is missing, the task is not complete: finish it.
+**KỸ NĂNG CON BẮT BUỘC:** superpowers:verification-before-completion quy định cách xác nhận hoàn tất. Nếu thiếu bất kỳ mục nào, nhiệm vụ chưa hoàn tất: hãy xử lý xong.
 
-### 4. Complete the task
+### 4. Hoàn tất nhiệm vụ
 
-When supported, run this skill's `scripts/task-done PLAN_FILE N BASE -- <test command>`
-from the working tree. Otherwise run the specified test command directly and
-record its actual result. The script records a completion line only after a
-successful test run:
+Nếu được hỗ trợ, chạy `scripts/task-done PLAN_FILE N BASE -- <lệnh kiểm thử>` của kỹ năng này từ cây làm việc. Nếu không, hãy chạy trực tiếp lệnh kiểm thử được chỉ định và ghi kết quả thực tế. Tập lệnh chỉ ghi dòng hoàn tất sau khi kiểm thử chạy đạt:
 
 `Task <N>: complete (working-tree changes, tests: <command> → <result>)`
 
-A failing run records nothing; the task is not complete. When it records,
-mark the todo complete and take the next task.
+Lần chạy thất bại không ghi nhận gì; nhiệm vụ chưa hoàn tất. Khi đã ghi nhận, đánh dấu todo hoàn tất và chuyển sang nhiệm vụ tiếp theo.
 
-## Final Review
+## Rà soát cuối
 
-Create a focused diff/review package if the current environment supports it.
-Otherwise inspect the changed files against the plan and spec directly.
+Tạo gói diff/phục vụ rà soát có phạm vi rõ ràng nếu môi trường hiện tại hỗ trợ. Nếu không, hãy đối chiếu trực tiếp các tệp đã thay đổi với kế hoạch và đặc tả.
 
-**With real independent-review support and user approval:** request a review
-using
-superpowers:requesting-code-review's
-[code-reviewer.md](../requesting-code-review/code-reviewer.md), with the
-package path, the plan and spec paths, the plan's Review Focus section
-verbatim if it has one (the input classes and failure modes the plan's
-tests do not exercise — the reviewer checks each deliberately), and a
-pointer to the ledger's `Ruling:` lines so it can weigh the calls you
-made. Use only an available model the user has authorized; do not make a paid
-API call or invent a model identifier.
+**Nếu có khả năng rà soát độc lập thực sự và được người dùng chấp thuận:** yêu cầu rà soát theo
+`code-reviewer.md` của superpowers:requesting-code-review
+[tại đây](../requesting-code-review/code-reviewer.md), đồng thời cung cấp đường dẫn gói rà soát, kế hoạch và đặc tả; nguyên văn mục Review Focus trong kế hoạch nếu có (những nhóm đầu vào và kiểu lỗi mà kiểm thử trong kế hoạch không bao quát — người rà soát sẽ kiểm tra từng mục); cùng đường dẫn đến các dòng `Ruling:` trong sổ để họ cân nhắc các quyết định bạn đưa ra. Chỉ dùng mô hình khả dụng mà người dùng cho phép; không gọi API trả phí hoặc bịa tên mô hình.
 
-**Without independent review support or when inline review was chosen:** read
-`code-reviewer.md` and perform that review
-yourself against the package, as a separate pass after the last task's
-ledger line. Write `Final review: self-review (no subagent tool)` to the
-ledger, and say so in your final message: a self-review by the author is
-weaker than a fresh reviewer, and your human partner decides whether that
-is enough before merge.
+**Nếu không có khả năng rà soát độc lập hoặc người dùng chọn làm trực tiếp:** đọc
+`code-reviewer.md` rồi tự rà soát gói như một lượt riêng sau dòng sổ của nhiệm vụ cuối. Ghi `Final review: self-review (no subagent tool)` vào sổ và nêu trong phản hồi cuối: người viết tự rà soát không hiệu quả bằng một người rà soát mới; người phối hợp sẽ quyết định mức này đã đủ trước khi merge hay chưa.
 
-Sort the findings before you act on any of them. The reviewer's severity
-labels are advice; the gate is yours. Its "Declined to judge" list is
-yours too: every line there is a ruling you make and ledger, exactly like
-a plan conflict — `Final: Ruling: <behavior the reviewer set aside> —
-<what a reasonable person using this software gets, and why that stands
-or why it is now a finding> — <cost if wrong>`. Re-grade first, by effect: the
-spec is a vision document, and a finding's grade is what a reasonable
-person using this software gets if it ships, not whether the spec names
-the input that triggers it — a reviewer who set a finding at Minor
-because the spec was silent has graded the spec, not the effect. Then:
+Trước khi xử lý, hãy phân loại các phát hiện. Mức độ nghiêm trọng do người rà soát gán chỉ mang tính tham khảo; quyết định cuối cùng thuộc về bạn. Danh sách “Declined to judge” cũng do bạn xử lý: mỗi dòng là một quyết định cần ghi vào sổ như khi gặp xung đột trong kế hoạch — `Final: Ruling: <hành vi người rà soát không đánh giá> — <kết quả đối với người dùng hợp lý và lý do chấp nhận hoặc xem đây là phát hiện> — <cái giá nếu sai>`. Trước tiên, phân loại lại dựa trên tác động: đặc tả là tài liệu định hướng; mức độ của phát hiện phụ thuộc vào trải nghiệm thực tế nếu phát hành, không phải đặc tả có nêu đầu vào gây ra vấn đề hay không. Nếu người rà soát đánh dấu Nhỏ chỉ vì đặc tả không đề cập, họ đã đánh giá sự im lặng của đặc tả chứ không phải tác động. Sau đó:
 
-- **Critical and Important** enter the fix pass.
-- **Minor** goes to the ledger as `Final: minor (deferred): <one-liner>`
-  and to your final message under "Deferred minors". Minors never enter
-  the fix pass, and never become rulings — a ruling is a decision about a
-  conflict, not a note that you declined a polish suggestion.
+- **Nghiêm trọng và Quan trọng** được đưa vào lượt sửa.
+- **Nhỏ** được ghi trong sổ theo mẫu `Final: minor (deferred): <tóm tắt một dòng>`
+  và trong phản hồi cuối dưới mục “Vấn đề nhỏ để sau”. Vấn đề nhỏ không bao giờ được đưa vào lượt sửa hay biến thành quyết định — quyết định là cách xử lý xung đột, không phải ghi chú về đề xuất cải thiện mà bạn từ chối.
 
-Fix the Critical and Important findings yourself — you are the
-implementer here — in ONE pass. Each fix is verified by TDD, not by a
-second reviewer: write the test that reproduces the finding, watch it
-fail, make it pass, then run the whole suite. Record each in the ledger as
-`Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. A fix
-without a test that failed first is not verified; a suite that is not
-green after the pass means the pass is not over. Do not dispatch a
-re-review: it would re-read a diff whose covering tests already answer
-"addressed" and whose suite run already answers "broke nothing".
+Tự sửa các phát hiện Nghiêm trọng và Quan trọng trong MỘT lượt — bạn là người triển khai. Xác minh mỗi bản sửa bằng TDD, không phải bằng người rà soát thứ hai: viết kiểm thử tái hiện phát hiện, quan sát kiểm thử thất bại, sửa để kiểm thử đạt, rồi chạy toàn bộ bộ kiểm thử. Ghi từng mục vào sổ theo mẫu `Final: fixed <phát hiện> — <tên kiểm thử> ĐỎ→XANH, bộ kiểm thử <N>/<N>`. Bản sửa không có kiểm thử đã thất bại trước đó thì chưa được xác minh; nếu toàn bộ bộ kiểm thử không đạt sau lượt sửa, lượt này chưa hoàn tất. Không yêu cầu rà soát lại: việc đó chỉ xem lại diff mà kiểm thử bao phủ đã xác nhận là “đã xử lý”, còn lần chạy toàn bộ bộ kiểm thử đã xác nhận là “không làm hỏng gì”.
 
-A finding you decide not to fix is a ruling — `Final: Ruling: <finding> —
-<why the code stands> — <cost if wrong>` — and reaches your human partner
-in the rulings list. There is no second fix pass.
+Phát hiện mà bạn quyết định không sửa là một quyết định — `Final: Ruling: <phát hiện> — <lý do giữ nguyên mã> — <cái giá nếu sai>` — và phải được báo cho người phối hợp trong danh sách quyết định. Không có lượt sửa thứ hai.
 
-## Finish
+## Hoàn tất
 
-Before you delete anything, collect every ledger line containing
-`Ruling:` into your final message under "Rulings I made", in the order you
-made them, each with what it costs if wrong, and every `minor (deferred)`
-line under "Deferred minors". Both lists are exhaustive. Your final
-message is the only place the decisions you took on your human partner's
-behalf — and the findings you chose not to act on — reach them.
+Trước khi xóa bất cứ thứ gì, hãy tập hợp mọi dòng trong sổ có `Ruling:` vào phản hồi cuối, dưới mục “Các quyết định tôi đã đưa ra”, theo đúng thứ tự và kèm cái giá nếu sai; tập hợp mọi dòng `minor (deferred)` dưới mục “Vấn đề nhỏ để sau”. Hai danh sách phải đầy đủ. Phản hồi cuối là nơi duy nhất người phối hợp biết các quyết định bạn đưa ra thay họ và các phát hiện bạn chọn không xử lý.
 
-When finished, remove only temporary files created by this plan when it is
-safe and supported. Leave sibling workspaces and any directory with unclear
-ownership untouched.
+Khi hoàn tất, chỉ xóa các tệp tạm do kế hoạch này tạo ra nếu thao tác an toàn và được hỗ trợ. Không đụng đến không gian làm việc của dự án cùng cấp hoặc thư mục chưa rõ quyền sở hữu.
 
-Apply `finishing-a-development-branch` only when the user asks to integrate or
-clean up the branch; otherwise report verification and leave Git state intact.
+Chỉ áp dụng `finishing-a-development-branch` khi người dùng yêu cầu tích hợp hoặc dọn dẹp nhánh; nếu không, báo cáo kết quả xác minh và giữ nguyên trạng thái Git.
 
-## Common Rationalizations
+## Những lời ngụy biện thường gặp
 
-| Excuse | Reality |
+| Lý do | Thực tế |
 |--------|---------|
-| "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
-| "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
-| "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
-| "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
-| "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
-| "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
-| "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
-| "Subagents are slow and expensive, I'll skip the final review too" | Inline already removed the per-task reviewers. One review of the whole branch is the floor, not the ceiling. |
-| "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
-| "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
-| "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
+| “Tôi nhớ Nhiệm vụ N nói gì” | Bạn nhớ bản tóm tắt. Yêu cầu chi tiết có các giá trị chính xác. Hãy đọc nó. |
+| “Mã trong kế hoạch đúng rồi, khỏi cần xem kiểm thử thất bại” | Kiểm thử mà bạn chưa từng thấy thất bại thì không chứng minh được gì. Quan sát nó là một bước cần làm. |
+| “Tôi sẽ chạy toàn bộ bộ kiểm thử vào cuối thay vì chạy sau từng bước” | Chạy từng bước giúp bạn biết bước nào gây lỗi. Lần chạy cuối nhiệm vụ là điều kiện bắt buộc, không thay thế các lần chạy trước đó. |
+| “Kế hoạch sai ở đây, tôi cứ làm điều đúng là được” | Hãy làm điều đúng và ghi quyết định vào sổ. Sai khác không được ghi lại là quyết định trong bí mật. |
+| “Để tôi ghi sổ sau vài nhiệm vụ nữa” | Ngữ cảnh có thể bị rút gọn bất cứ lúc nào. Mỗi nhiệm vụ ghi một dòng, cùng lúc với commit. |
+| “Để tôi hỏi ý kiến trước khi làm nhiệm vụ tiếp theo” | Họ chọn làm trực tiếp để tiết kiệm. Việc hỏi tiến độ làm mất thời gian của họ. Chỉ bốn trường hợp nêu trên mới khiến bạn phải dừng. |
+| “Tôi đã đọc kỹ diff của mình; rà soát cuối là thừa” | Cùng một tác giả thì cũng có cùng điểm mù. Người rà soát là góc nhìn mới duy nhất trong lượt này. |
+| “Kiểm thử chắc sẽ đạt, thay đổi này đơn giản mà” | “Chắc sẽ đạt” không phải bằng chứng. Điều kiện hoàn tất yêu cầu lệnh đã chạy và đầu ra của nó. |
+| “Tác nhân con chậm và tốn kém, tôi cũng bỏ qua rà soát cuối” | Cách làm trực tiếp đã bỏ qua người rà soát từng nhiệm vụ. Rà soát toàn nhánh một lần là mức tối thiểu, không phải tối đa. |
+| “Người rà soát nói Nhỏ thì vấn đề chỉ là Nhỏ” | Nhãn đó đánh giá việc đặc tả không đề cập. Hãy đánh giá tác động lên người dùng, phân loại lại rồi quyết định. |
+| “Cách sửa quá rõ, không cần kiểm thử thất bại trước” | Kiểm thử thất bại là bằng chứng duy nhất cho thấy phát hiện là có thật và đã được xử lý. Nếu không có nó, bạn chỉ có diff và hy vọng. |
+| “Tôi sẽ sửa luôn các lỗi nhỏ khi đang làm” | Mỗi lỗi nhỏ bạn sửa đều cần một kiểm thử, một bản sửa và một lần chạy toàn bộ bộ kiểm thử mà người phối hợp chưa yêu cầu. Ghi lại để họ quyết định. |
