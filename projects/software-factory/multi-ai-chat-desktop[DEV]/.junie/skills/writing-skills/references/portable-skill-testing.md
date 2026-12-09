@@ -1,51 +1,35 @@
-# Portable Skill Testing
+# Kiểm thử Skill trên nhiều Agent
 
-Use this guide when changing an Agent Skill's behavior. It separates checks that
-can be performed locally from evidence that requires another assistant.
+Dùng hướng dẫn này khi thay đổi hành vi của Agent Skill. Hướng dẫn phân biệt những bước có thể kiểm tra cục bộ với bằng chứng cần đến một trợ lý khác.
 
-## 1. State the expected behavior
+## 1. Nêu hành vi mong đợi
 
-Write a short scenario that would expose the gap, plus the behavior the skill
-should produce. Prefer a realistic task over a question that only asks the
-assistant to repeat the skill's rules.
+Viết tình huống ngắn có thể làm lộ điểm thiếu sót, kèm hành vi mà Skill cần hướng trợ lý thực hiện. Ưu tiên nhiệm vụ thực tế thay vì câu hỏi chỉ yêu cầu trợ lý nhắc lại quy tắc của Skill.
 
-## 2. Establish what can be tested
+## 2. Xác định nội dung có thể kiểm thử
 
-- If a fresh independent assistant is available and the user approves its use,
-  run the scenario without the skill, record the actual behavior, then run it
-  with the skill and compare.
-- If no independent assistant is available, review the scenario against the
-  new text yourself. Mark that as self-review; it is not evidence that another
-  model will follow the skill.
-- Do not call a paid API, invent a subagent, or select a model that the current
-  assistant does not expose.
+- Nếu có trợ lý độc lập ở phiên mới và người dùng đồng ý cho sử dụng, hãy chạy tình huống khi chưa có Skill, ghi lại hành vi thực tế, sau đó chạy lại với Skill và so sánh.
+- Nếu không có trợ lý độc lập, tự đối chiếu tình huống với nội dung mới. Ghi rõ đây là tự rà soát; việc này không chứng minh mô hình khác sẽ tuân theo Skill.
+- Không gọi API trả phí, tự bịa tác nhân con hoặc chọn mô hình mà trợ lý hiện tại không cung cấp.
 
-## 3. Match checks to the skill
+## 3. Chọn cách kiểm tra phù hợp với Skill
 
-| Skill type | Useful check |
+| Loại Skill | Cách kiểm tra hữu ích |
 |---|---|
-| Discipline or safety rules | Scenario that tempts the assistant to skip the rule; inspect whether the expected step is explicit. |
-| Technique | Apply it to a concrete case and one edge case. |
-| Pattern | Check both a case where it applies and one where it does not. |
-| Reference | Verify names, examples, local links, and a representative lookup. |
+| Quy tắc kỷ luật hoặc an toàn | Tạo tình huống dễ khiến trợ lý bỏ qua quy tắc; xem bước bắt buộc có được nêu rõ hay không. |
+| Kỹ thuật | Áp dụng vào một trường hợp cụ thể và một trường hợp biên. |
+| Mẫu | Kiểm tra cả trường hợp cần áp dụng và trường hợp không cần áp dụng. |
+| Tài liệu tham khảo | Xác minh tên, ví dụ, liên kết cục bộ và một thao tác tra cứu đại diện. |
 
-For behavior-shaping text, include a no-guidance comparison when an
-independent assistant is available. Repetitions should match the risk and
-available free usage; there is no universal minimum sample count. Read every
-sample before drawing a conclusion.
+Với văn bản định hướng hành vi, hãy so sánh với trường hợp không có hướng dẫn nếu có trợ lý độc lập. Số lần lặp cần phù hợp với rủi ro và hạn mức sử dụng miễn phí; không có số mẫu tối thiểu chung. Đọc từng mẫu trước khi kết luận.
 
-## 4. Validate the document itself
+## 4. Kiểm tra chính tài liệu
 
-- Keep `name` and `description` metadata valid and preserve the intended
-  activation conditions.
-- Check local links and referenced files.
-- Use only capabilities the current assistant actually provides; include a
-  manual or single-agent alternative where a workflow is optional.
-- Report static checks, self-review, and independent behavior tests as
-  separate kinds of evidence.
+- Giữ siêu dữ liệu `name` và `description` hợp lệ, đồng thời bảo toàn điều kiện kích hoạt dự kiến.
+- Kiểm tra liên kết cục bộ và các tệp được tham chiếu.
+- Chỉ dùng khả năng trợ lý hiện tại thực sự cung cấp; nếu quy trình là tùy chọn, hãy nêu phương án thủ công hoặc chỉ dùng một Agent.
+- Báo cáo kiểm tra tĩnh, tự rà soát và kiểm thử hành vi độc lập như các loại bằng chứng riêng biệt.
 
-## 5. State limitations honestly
+## 5. Nêu trung thực các giới hạn
 
-If independent testing could not be run, say that cross-agent behavior remains
-unverified. Do not claim a skill is proven, bulletproof, or compliant across
-models based only on reading its text.
+Nếu không thể chạy kiểm thử độc lập, hãy nói rõ hành vi giữa các Agent chưa được xác minh. Chỉ đọc nội dung không đủ căn cứ để tuyên bố Skill đã được chứng minh, không thể bị phá vỡ hoặc tương thích với mọi mô hình.

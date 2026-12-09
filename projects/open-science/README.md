@@ -10,14 +10,14 @@ Xây dựng một thư viện nghiên cứu mở, ưu tiên tài liệu miễn p
 
 ## Phạm vi dự kiến
 
-1. **Danh mục nguồn (Source Registry):** quản lý các nguồn học thuật, API, kho lưu trữ và điều khoản sử dụng.
-2. **Bộ thu thập thông tin mô tả (Metadata Harvester):** thu thập DOI, tiêu đề, tác giả, tóm tắt, năm xuất bản và danh mục tài liệu tham khảo.
-3. **Bộ tìm bản toàn văn mở (Open-access Resolver):** tìm bản toàn văn từ các nguồn được phép.
-4. **Quản lý quyền và nguồn gốc (Rights & Provenance):** lưu giấy phép, địa chỉ nguồn, nơi thu thập và trạng thái quyền sử dụng.
-5. **Thư viện nghiên cứu (Research Library):** lập chỉ mục, tìm kiếm, đọc và tải tài liệu đủ điều kiện.
-6. **Quản lý trích dẫn (Citation Manager):** hỗ trợ DOI, BibTeX, RIS và các định dạng trích dẫn.
-7. **Không gian nghiên cứu (Research Workspace):** tổ chức bộ sưu tập, ghi chú và bảng đối chiếu bằng chứng.
-8. **Nghiên cứu có AI hỗ trợ (AI Research):** chỉ xem xét sau khi nền tảng dữ liệu và trích dẫn đã ổn định.
+1. **Danh mục nguồn:** quản lý các nguồn học thuật, API, kho lưu trữ và điều khoản sử dụng.
+2. **Bộ thu thập siêu dữ liệu:** thu thập DOI, tiêu đề, tác giả, tóm tắt, năm xuất bản và danh mục tài liệu tham khảo.
+3. **Bộ tìm bản toàn văn truy cập mở:** tìm bản toàn văn từ các nguồn được phép.
+4. **Quản lý quyền và nguồn gốc:** lưu giấy phép, địa chỉ nguồn, nơi thu thập và trạng thái quyền sử dụng.
+5. **Thư viện nghiên cứu:** lập chỉ mục, tìm kiếm, đọc và tải tài liệu đủ điều kiện.
+6. **Quản lý trích dẫn:** hỗ trợ DOI, BibTeX, RIS và các định dạng trích dẫn.
+7. **Không gian nghiên cứu:** tổ chức bộ sưu tập, ghi chú và bảng đối chiếu bằng chứng.
+8. **Nghiên cứu có AI hỗ trợ:** chỉ xem xét sau khi nền tảng dữ liệu và trích dẫn đã ổn định.
 
 
 ## Các nguồn cần đánh giá

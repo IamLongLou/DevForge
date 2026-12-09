@@ -4,8 +4,8 @@ DevForge tổ chức sản phẩm theo từng phân hệ. Mỗi phân hệ có m
 
 ## Các phân hệ
 
-- [Software Factory](software-factory/README.md) — nghiên cứu và phát triển phần mềm; MultiAiChat là sản phẩm hiện có.
-- [Open Science](open-science/README.md) — nền tảng nghiên cứu khoa học mở; hiện mới ở giai đoạn định hướng.
+- [Nhà máy phần mềm](software-factory/README.md) — nghiên cứu và phát triển phần mềm; MultiAiChat là sản phẩm hiện có.
+- [Khoa học mở](open-science/README.md) — nền tảng nghiên cứu khoa học mở; hiện mới ở giai đoạn định hướng.
 
 ## Lưu ý về mã nguồn MultiAiChat
 
