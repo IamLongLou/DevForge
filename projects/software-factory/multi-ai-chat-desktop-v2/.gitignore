@@ -16,11 +16,10 @@ src-tauri/gen
 .env
 .env.*
 
-# internal orchestration docs — kept local-only, NOT published to the public repo
+# internal orchestration files and handover docs — kept local-only, NOT published to the public repo
 .orchestration/
 plans/
 CLAUDE.md
-AGENTS.md
 docs/HANDOVER.md
 docs/VISION-ALIGNMENT.md
 
