@@ -15,7 +15,7 @@ Sau đó chờ các tác vụ Windows, macOS Apple Silicon/Intel và Linux hoàn
 
 ## Phiên bản lấy từ thẻ
 
-Workflow gốc của monorepo chỉ chạy với tag `multi-ai-chat-desktop-v*`; workflow nằm trong thư mục `.github` lồng bên trong project v2 không được GitHub Actions thực thi trong monorepo này. Workflow lấy phiên bản từ tag và cập nhật `package.json` cùng `src-tauri/tauri.conf.json` trước khi build; hãy giữ phiên bản trong `src-tauri/Cargo.toml` đồng bộ với phiên bản phát hành. CI xác minh mã, build các gói updater Tauri cho Windows NSIS, macOS DMG và Linux AppImage, rồi tạo Draft Release kèm asset đã ký và `latest.json`. Release draft không tự động được publish và chưa được updater cung cấp cho người dùng.
+Workflow gốc của monorepo chỉ chạy với tag `multi-ai-chat-desktop-v*`; workflow nằm trong thư mục `.github` lồng bên trong project v2 không được GitHub Actions thực thi trong monorepo này. Workflow lấy phiên bản từ tag và cập nhật `package.json`, `src-tauri/tauri.conf.json` cùng trường `[package].version` trong `src-tauri/Cargo.toml` trước khi chạy Rust tests/build. CI xác minh mã, build các gói updater Tauri cho Windows NSIS, macOS DMG và Linux AppImage, rồi tạo Draft Release kèm asset đã ký và `latest.json`. Release draft không tự động được publish và chưa được updater cung cấp cho người dùng.
 
 Mỗi tag tạo các updater artifacts cho Windows, macOS Apple Silicon và Intel, cùng Linux. Người duy trì cần rà soát rồi publish release; các máy đang dùng endpoint `Dev_Forge-` phải cài thủ công một lần để chuyển sang feed `DevForge`.
 

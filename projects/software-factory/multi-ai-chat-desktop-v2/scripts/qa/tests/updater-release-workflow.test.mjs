@@ -36,6 +36,15 @@ describe('monorepo release updater', () => {
     assert.doesNotMatch(workflow, /tauri\.dev\.conf\.json|--features\s+dev/);
   });
 
+  it('injects the release version into Cargo.toml before Rust checks', () => {
+    const workflow = readReleaseWorkflow();
+    const injectionStep = workflow.match(/- name: Inject release version[\s\S]*?(?=\n {6}- name:)/)?.[0];
+
+    assert.ok(injectionStep, 'the release version injection step must exist');
+    assert.match(injectionStep, /src-tauri\/Cargo\.toml/);
+    assert.ok(workflow.indexOf(injectionStep) < workflow.indexOf('- name: Run Rust tests'));
+  });
+
   it('updates the dedicated manifest only after a versioned release is published', () => {
     const workflow = readReleaseWorkflow();
 
