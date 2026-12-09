@@ -2,22 +2,22 @@
 
 > Trạng thái dự án: **đóng băng tính năng**. Các bản phát hành sau chỉ dành cho việc duy trì khả năng tương thích với nhà cung cấp, bảo mật, sửa lỗi làm hỏng quá trình dựng và các vấn đề thiết yếu cho phát hành.
 
-Quy trình phát hành được kích hoạt bằng thẻ phiên bản. Bạn đẩy một thẻ phiên bản; CI dựng ứng dụng cho cả ba nền tảng và tạo một GitHub Release ở trạng thái **bản nháp**, đính kèm các gói cài đặt. Bạn rà soát bản nháp rồi nhấn **Publish release** khi đã sẵn sàng. Quy trình không tự tạo thẻ và không tự động phát hành.
+Quy trình phát hành được kích hoạt bằng tag phiên bản `multi-ai-chat-desktop-v*`. Workflow đang hoạt động ở gốc monorepo, `.github/workflows/multi-ai-chat-release.yml`, dựng project v2 và tạo GitHub Release ở trạng thái **bản nháp** kèm các gói cài đặt. Bạn rà soát bản nháp rồi nhấn **Publish release** khi sẵn sàng; workflow không tự tạo tag phiên bản hoặc tự động phát hành.
 
-Example:
+Ví dụ:
 
 ```sh
 git tag -a multi-ai-chat-desktop-v1.9.9-beta.5 -m "MultiAIChat Desktop v1.9.9-beta.5"
 git push origin multi-ai-chat-desktop-v1.9.9-beta.5
 ```
 
-Sau đó chờ các tác vụ macOS, Windows và Linux hoàn tất; mở bản nháp Release trên GitHub; xác minh tệp NSIS `.exe`, `.dmg` và gói cập nhật macOS, cùng `.AppImage` cho Linux; rồi nhấn **Publish release**. Bản phát hành vẫn giữ trạng thái phát hành trước. Khi phát hành, một tác vụ sẽ sao chép `latest.json` sang bản phát hành riêng cho ứng dụng `multi-ai-chat-desktop-updates`, nhờ đó các bản phát hành không liên quan trong kho mã đa dự án không thể làm thay đổi kênh cập nhật của ứng dụng này. Bản dựng đầu tiên có hỗ trợ cập nhật phải được cài đặt thủ công. Để hủy một bản dựng, hãy xóa bản nháp và thẻ tương ứng. Chưa có nội dung nào được công khai cho đến khi bạn phát hành.
+Sau đó chờ các tác vụ Windows, macOS Apple Silicon/Intel và Linux hoàn tất; mở bản nháp Release trên GitHub và kiểm tra bộ cài NSIS `.exe`, gói portable Windows, `.dmg` cùng gói updater macOS và `.AppImage` Linux, rồi nhấn **Publish release**. Nếu tag có hậu tố `-pre` hoặc `-beta`, release được đánh dấu là bản phát hành trước. Khi release được publish, một tác vụ riêng sao chép `latest.json` sang release `multi-ai-chat-desktop-updates` trong `DevForge`; các release khác trong monorepo không làm thay đổi kênh cập nhật này. Ứng dụng đã cài từ endpoint cũ `Dev_Forge-` không tự chuyển kênh: người dùng cần tải và cài release đầu tiên từ `DevForge` thủ công một lần; các bản tiếp theo sẽ nhận cập nhật từ feed mới. Để hủy một bản dựng, hãy xóa bản nháp và tag tương ứng. Updater không cung cấp bản nháp cho người dùng.
 
 ## Phiên bản lấy từ thẻ
 
-Quy trình trong kho mã đa dự án chỉ chạy với các thẻ `multi-ai-chat-desktop-v*`. Phiên bản trong thẻ phải khớp với phiên bản ở `package.json`, `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`. CI xác minh mã, tạo các gói cập nhật Tauri cho Windows NSIS, macOS DMG và Linux AppImage, sau đó tạo bản nháp Release kèm `latest.json`. Quy trình không tự động phát hành.
+Workflow gốc của monorepo chỉ chạy với tag `multi-ai-chat-desktop-v*`; workflow nằm trong thư mục `.github` lồng bên trong project v2 không được GitHub Actions thực thi trong monorepo này. Workflow lấy phiên bản từ tag và cập nhật `package.json` cùng `src-tauri/tauri.conf.json` trước khi build; hãy giữ phiên bản trong `src-tauri/Cargo.toml` đồng bộ với phiên bản phát hành. CI xác minh mã, build các gói updater Tauri cho Windows NSIS, macOS DMG và Linux AppImage, rồi tạo Draft Release kèm asset đã ký và `latest.json`. Release draft không tự động được publish và chưa được updater cung cấp cho người dùng.
 
-Mỗi thẻ phiên bản tạo một bản nháp Release kèm các gói cập nhật đã ký cho Windows, macOS Apple Silicon và Linux. Người kiểm thử không thể tải bản nháp cho đến khi người duy trì rà soát và phát hành. Bản dựng đầu tiên có hỗ trợ cập nhật phải được cài thủ công; các bản đã phát hành tiếp theo có thể cập nhật ứng dụng đó.
+Mỗi tag tạo các updater artifacts cho Windows, macOS Apple Silicon và Intel, cùng Linux. Người duy trì cần rà soát rồi publish release; các máy đang dùng endpoint `Dev_Forge-` phải cài thủ công một lần để chuyển sang feed `DevForge`.
 
 ## Sản phẩm do CI tạo
 
@@ -26,6 +26,10 @@ Mỗi thẻ phiên bản tạo một bản nháp Release kèm các gói cập nh
 - macOS: `.dmg` được ký theo phương thức ad-hoc cùng các gói cập nhật `.app.tar.gz` và `.sig`; CI gắn kết DMG và xác minh nghiêm ngặt chữ ký của `.app` bên trong.
 
 Trình cập nhật Tauri nhắc người dùng đã cài ứng dụng khi khởi động và chỉ cài các gói được ký bằng khóa cập nhật đã cấu hình. Các bản Windows dạng portable, nếu được tạo riêng, vẫn chỉ có thể cập nhật thủ công. Trình cập nhật không thấy bản nháp Release; hãy phát hành sau khi đã rà soát các gói. Quy trình sau phát hành sẽ sao chép `latest.json` sang bản phát hành chứa tệp kê khai dành riêng cho dự án.
+
+## Thiết lập khóa ký updater
+
+Trước khi đẩy tag phát hành, hãy cấu hình Actions secret `TAURI_SIGNING_PRIVATE_KEY` trong repository `IamLongLou/DevForge`. Secret phải chứa private key khớp với public key trong `src-tauri/tauri.conf.json`. Workflow sẽ dừng trước khi đóng gói nếu secret trống. Không commit hoặc tiết lộ private key; khóa này không có trong checkout để kiểm tra.
 
 ## Lưu ý cho người dùng
 
@@ -45,7 +49,7 @@ Trình cập nhật Tauri nhắc người dùng đã cài ứng dụng khi khở
 ## Chính sách phân phối và cập nhật
 
 - Định danh cuối cùng là `com.tedh.multiaichat`.
-- GitHub Releases là kênh cập nhật cho các bản đã cài. Ứng dụng kiểm tra khi khởi động và cho phép người dùng cài bản cập nhật đã ký ngay hoặc sau; trình cập nhật chỉ thấy bản phát hành sau khi nó được công khai.
+- Endpoint updater là asset `latest.json` trên release `multi-ai-chat-desktop-updates` trong `IamLongLou/DevForge` (`https://github.com/IamLongLou/DevForge/releases/download/multi-ai-chat-desktop-updates/latest.json`). Ứng dụng kiểm tra khi khởi động và cho phép người dùng cài bản cập nhật đã ký ngay hoặc sau; manifest chỉ được cập nhật sau khi versioned release được publish.
 - Thẻ trong kho mã cũng chứa tệp kê khai và Skills của Agent-Ready Source Release, nhưng chúng chỉ khởi chạy `tauri dev` từ bản mã nguồn đã được tin cậy. Chúng không phải gói cài đặt, vùng chứa, trình cập nhật hay công cụ cài đặt phần mềm lên máy chủ. Xem [`AGENT-READY-SOURCE-RELEASE.md`](./AGENT-READY-SOURCE-RELEASE.md).
 - Việc ký Windows Authenticode, macOS Developer ID/công chứng (notarization) và chương trình phân phối riêng qua trình quản lý gói nằm ngoài phạm vi. Ký ad-hoc trên macOS là yêu cầu cơ bản để bảo đảm tính toàn vẹn của gói, không phải chương trình xác minh danh tính/công chứng.
 - Mỗi thẻ phát hành phải vượt qua `pnpm verify`, `cargo clippy -- -D warnings` trên nhiều nền tảng và quy trình tạo gói cho cả ba nền tảng trước khi phát hành bản nháp.

@@ -60,7 +60,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGNjM5Qjc2RTA1Q0IxRDAKUldUUXNWemdkcHRqYjF2eFIwZW1kSnBGN0N3cXVkRVlJbnBBZEtmSFpITUExdWhMTVZVQVBmU28K",
       "endpoints": [
-        "https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-updates/latest.json"
+        "https://github.com/IamLongLou/DevForge/releases/download/multi-ai-chat-desktop-updates/latest.json"
       ]
     }
   }
