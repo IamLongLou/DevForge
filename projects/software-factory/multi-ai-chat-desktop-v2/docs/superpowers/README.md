@@ -9,17 +9,18 @@ và trợ lý đơn Agent, đặc biệt là Junie.
 ## Vị trí các Skill
 
 - `.agents/skills` là nguồn dùng chung cho các trợ lý hỗ trợ quy ước Agent Skills.
-- `.junie/skills` là bản đồng bộ để Junie có thể tự phát hiện 15 Skill đó.
+- `.junie/skills` chứa bản đồng bộ của 15 Skill Superpowers đã khóa phiên bản cùng với hai Skill dự án `tauri-plugin-integration` và `rust-quality`.
 - `ui-ux` được duy trì riêng, không thuộc bộ Superpowers này và không được lệnh đồng bộ Junie sao chép.
 
-Sau khi thay đổi một Skill Superpowers trong `.agents/skills`, chạy
-`pnpm skills:sync-junie` để làm mới bản đồng bộ cho Junie. Lệnh đồng bộ đọc các mục
-`obra/superpowers` trong `skills-lock.json`, sao chép toàn bộ thư mục Skill bao gồm
-references và scripts, đồng thời giữ nguyên các Skill Junie không liên quan.
+Hai Skill dự án được duy trì tại nguồn chuẩn `.agents/skills` và cũng được đồng bộ sang
+Junie. Sau khi thay đổi một Skill Superpowers hoặc một trong hai Skill dự án, chạy
+`pnpm skills:sync-junie` để làm mới các bản Junie. Lệnh đọc các mục `obra/superpowers`
+trong `skills-lock.json`, sao chép toàn bộ thư mục Skill cùng hai Skill dự án, đồng thời
+giữ nguyên các Skill Junie không liên quan.
 
-Lệnh chỉ tạo lại đúng 15 thư mục đích tương ứng. Vì vậy, hãy chỉnh sửa nguồn dùng chung,
-không tùy biến các bản được sinh ra trong `.junie/skills`; các tệp cũ không còn tồn tại
-trong thư mục Superpowers được đồng bộ sẽ bị xóa.
+Lệnh chỉ tạo lại các thư mục Superpowers đã khóa phiên bản và hai thư mục Skill dự án mà
+nó sở hữu. Vì vậy, hãy chỉnh sửa nguồn dùng chung, không tùy biến các bản được sinh ra
+trong `.junie/skills`; các tệp cũ bên trong thư mục đích được đồng bộ sẽ bị xóa.
 
 ## Cập nhật từ upstream
 
