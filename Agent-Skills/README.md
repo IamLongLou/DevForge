@@ -3,6 +3,7 @@
 Thư viện Skills đã được nghiên cứu, tuyển chọn và điều chỉnh để hỗ trợ AI Coding Agent phát triển, kiểm thử và bảo trì DevForge cùng các dự án trong hệ sinh thái.
 
 - [Danh mục nguồn nghiên cứu và phương pháp làm việc](../AGENT-SKILLS.md).
+- [Catalog Skills tham khảo, file nguồn, giấy phép và trạng thái đánh giá](./thamkhaoSkills.md).
 - Tài liệu phương pháp làm việc chi tiết không nằm trong bản xuất tinh gọn này.
 - [Danh sách Skills quy trình (Core)](./core/README.md).
 - [Skill UI/UX](./frontend/ui-ux/README.md).
