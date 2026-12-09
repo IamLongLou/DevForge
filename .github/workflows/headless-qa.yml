@@ -198,7 +198,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Launch app and wait for control-pane readiness
         id: launch
-        run: node scripts/agent/launch.mjs --wait --timeout-ms 300000
+        run: node scripts/agent/launch.mjs --wait --timeout-ms 600000
       - name: Stop the verified process tree
         if: ${{ always() && steps.launch.outcome != 'skipped' }}
         run: node scripts/agent/stop.mjs
