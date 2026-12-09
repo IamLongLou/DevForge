@@ -22,7 +22,7 @@ MultiAiChat là workbench hiện có, không phải toàn bộ DevForge. DevForg
 - `projects/software-factory/`: các sản phẩm thuộc Software Factory.
 - `projects/open-science/`: tài liệu và sản phẩm thuộc Open Science.
 - `owner_gorvernance.md`: ranh giới thẩm quyền Owner–Agent và quy trình phê duyệt.
-- `headless-qa-system.md`: mô tả hệ thống Headless QA của MultiAiChat.
+- `projects/software-factory/tai_lieu/headless-qa-system.md`: mô tả hệ thống Headless QA của MultiAiChat.
 - `AGENT-SKILLS.md`: danh mục nguồn Skills và phương pháp làm việc.
 - `AI_CONTEXT.md`: bối cảnh tổng quan của kho mã nguồn.
 
