@@ -1,82 +1,76 @@
-# Session diagnosis: <session-id>
+# Chẩn đoán phiên: <mã phiên>
 
-Report path: ~/.superpowers/diagnosing-superpowers/<session-id>/report.md
-Written: <ISO timestamp>
+Đường dẫn báo cáo: ~/.superpowers/diagnosing-superpowers/<mã-phiên>/report.md
+Được viết lúc: <dấu thời gian ISO>
 
-## 1. Problem statement (REQUIRED)
+## 1. Mô tả vấn đề (BẮT BUỘC)
 
-<Copied from the case file.>
+<Sao chép từ hồ sơ ca.>
 
-## 2. Triage verdict (REQUIRED)
+## 2. Kết luận phân loại ban đầu (BẮT BUỘC)
 
-<What the evidence shows happened around the reported problem. Prose, with
-`path:line` after every claim. State confidence: high / medium / low, and
-what would raise it. No statement about what superpowers should do.>
+<Bằng chứng cho thấy điều gì đã xảy ra quanh vấn đề được báo cáo. Viết thành đoạn, trích dẫn `đường-dẫn:dòng` sau mỗi nhận định. Nêu độ tin cậy: cao / trung bình / thấp và điều gì sẽ làm tăng độ tin cậy. Không đưa ra nhận định về việc Superpowers nên làm gì.>
 
-## 3. Environment (REQUIRED)
+## 3. Môi trường (BẮT BUỘC)
 
-- OS:
-- Harness and version:
-- Models seen:
-- Superpowers install root / version / git sha:
-- Skill files read or injected (sha1 table from the case file):
-- Other plugins, extensions, MCP servers:
-- Instruction files present (paths only):
+- Hệ điều hành:
+- Môi trường chạy và phiên bản:
+- Các mô hình đã thấy:
+- Thư mục cài Superpowers / phiên bản / mã Git:
+- Các tệp Skill đã đọc hoặc chèn vào (bảng sha1 từ hồ sơ ca):
+- Phần bổ trợ, tiện ích mở rộng, máy chủ MCP khác:
+- Các tệp chỉ dẫn hiện diện (chỉ ghi đường dẫn):
 
-Label every environment field and skill observation as historical evidence,
-unverified snapshot, current observation, or unknown, and record its
-supporting evidence location.
+Gắn nhãn từng trường môi trường và quan sát Skill là bằng chứng lịch sử, ảnh chụp chưa xác minh, quan sát hiện tại hoặc chưa rõ, đồng thời ghi vị trí bằng chứng hỗ trợ.
 
-## 4. Sessions examined (REQUIRED)
+## 4. Các phiên đã kiểm tra (BẮT BUỘC)
 
-| Role | Session id | Absolute path | Lines | Bytes |
+| Vai trò | Mã phiên | Đường dẫn tuyệt đối | Số dòng | Số byte |
 |---|---|---|---|---|
 
-Rejected candidates: <id — path — why>, or "none".
+Các phiên ứng viên bị loại: <mã — đường dẫn — lý do bị loại>, hoặc "không có".
 
-## 5. Timeline (REQUIRED)
+## 5. Dòng thời gian (BẮT BUỘC)
 
-One row per human-typed prompt. Events column lists skills invoked,
-subagents dispatched, compaction, errors, resumes, aborts.
+Mỗi lời nhắc do con người nhập tương ứng với một dòng. Cột Sự kiện liệt kê Skill đã gọi, tác nhân con được điều phối, rút gọn ngữ cảnh, lỗi, tiếp tục phiên hoặc hủy.
 
-| Turn | Line | Time | Request (one line) | Events |
+| Lượt | Dòng | Thời gian | Yêu cầu (một dòng) | Sự kiện |
 |---|---|---|---|---|
 
-## 6. Findings (REQUIRED, one subsection per dimension)
+## 6. Phát hiện (BẮT BUỘC, mỗi khía cạnh một mục con)
 
-Each finding:
+Mỗi phát hiện có dạng:
 ```
-- finding: <one sentence>
-  evidence: <path:line> — "<short quote>"
-  turns: <first>–<last>
-  confidence: high | medium | low
+- phát hiện: <một câu>
+  bằng chứng: <đường-dẫn:dòng> — "<trích dẫn ngắn>"
+  lượt: <đầu>–<cuối>
+  độ tin cậy: cao | trung bình | thấp
 ```
-A dimension with nothing to report says `none found — checked: <what was checked>`.
+Nếu không có phát hiện ở một khía cạnh, ghi `không phát hiện — đã kiểm tra: <nội dung đã kiểm tra>`.
 
-### 6.1 Skill timeline
-### 6.2 Plan adherence
-### 6.3 Repeated work
-### 6.4 Stumbles
-### 6.5 Quality evidence
-### 6.6 Request conflicts
-### 6.7 Cost and time
-### 6.8 Other plugins and skills used
+### 6.1 Dòng thời gian của Skill
+### 6.2 Mức độ tuân theo kế hoạch
+### 6.3 Công việc lặp lại
+### 6.4 Trở ngại
+### 6.5 Bằng chứng chất lượng
+### 6.6 Mâu thuẫn với yêu cầu
+### 6.7 Chi phí và thời gian
+### 6.8 Phần bổ trợ và Skill khác đã dùng
 
-## 7. Superpowers involvement (REQUIRED)
+## 7. Mức độ liên quan của Superpowers (BẮT BUỘC)
 
-not indicated | possible | likely
+không có dấu hiệu | có thể | nhiều khả năng
 
-Evidence lines: <path:line list>. This section states involvement only. It
-does not name a defect and does not propose a change.
+Dòng bằng chứng: <danh sách đường-dẫn:dòng>. Mục này chỉ nêu mức độ liên quan, không xác định lỗi và không đề xuất thay đổi.
 
-## 8. Coverage notes (REQUIRED)
+## 8. Ghi chú về phạm vi kiểm tra (BẮT BUỘC)
 
-- Not read: <ranges, files, and why>
-- Harness features unavailable: <list or none>
-- Session was in progress at read time: yes/no
-- For your human partner to double-check: <list or none>
+- Chưa đọc: <khoảng dòng, tệp và lý do>
+- Tính năng môi trường chạy không khả dụng: <danh sách hoặc không có>
+- Phiên còn đang chạy khi đọc: có/không
+- Người phối hợp cần tự kiểm tra: <danh sách hoặc không có>
 
-## 9. Similar sessions (only when requested)
+## 9. Các phiên tương tự (chỉ khi được yêu cầu)
 
-| Session id | Path | Date | Harness | Matched | Did not match |
+| Mã phiên | Đường dẫn | Ngày | Môi trường chạy | Điểm tương đồng | Điểm không tương đồng |
 |---|---|---|---|---|---|

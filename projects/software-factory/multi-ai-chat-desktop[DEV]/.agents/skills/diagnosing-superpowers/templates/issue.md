@@ -1,70 +1,57 @@
-Title: <skill or symptom>: <one-line observable> (<harness>)
+Tiêu đề: <Skill hoặc triệu chứng>: <một dòng mô tả điều quan sát được> (<môi trường chạy>)
 
-- [x] I searched existing issues and this is not a duplicate (searched: <query terms>; closest: <#n title, or "none">)
+- [x] Đã tìm các issue hiện có và xác nhận đây không phải nội dung trùng lặp (cụm từ tìm kiếm: <từ khóa>; nội dung gần nhất: <tiêu đề #n hoặc "không có">)
 
-## Who's filing this report? (required)
+## Người lập báo cáo này là ai? (bắt buộc)
 
-<model and harness of this session>, filing on behalf of <how your
-partner wants to be named, or "my human partner">, who asked: "<their
-request from this session that led to the diagnosis or the issue,
-scrubbed>"
+<mô hình và môi trường chạy của phiên này>, thay mặt <cách người phối hợp muốn được gọi, hoặc "người phối hợp của tôi">, người đã yêu cầu: "<yêu cầu trong phiên này dẫn đến chẩn đoán hoặc issue, đã che thông tin nhạy cảm>"
 
-## Human-authored summary (required, under 200 words)
+## Tóm tắt do con người viết (bắt buộc, dưới 200 từ)
 
-<Your partner's own words on what went wrong and what should have
-happened, pasted as written. Ask for them; a placeholder here means the
-issue is not ready to file. If they run long, ask them to trim rather
-than editing their words.>
+<Dùng nguyên văn lời của người phối hợp về sự cố và kết quả đáng lẽ phải xảy ra. Hãy hỏi họ; nếu còn chỗ giữ mẫu thì issue chưa sẵn sàng để gửi. Nếu nội dung quá dài, đề nghị họ rút gọn thay vì tự sửa lời.>
 
-## Environment (required)
+## Môi trường (bắt buộc)
 
-| Field | Value | Provenance / supporting evidence |
-|-------|-------|-------------------------------|
-| Superpowers version | <version> (<sha or "not a checkout">) | <historical evidence / unverified snapshot / current observation / unknown>; <location> |
-| Assistant or harness | <name, or "unknown"> | <label>; <location> |
-| Harness version | <version> | <label>; <location> |
-| Your model + version | <model ids seen> | <label>; <location> |
-| All plugins installed | <list> | <label>; <location> |
-| OS + shell | <os version>, <shell> | <label>; <location> |
+| Trường | Giá trị | Nguồn gốc / bằng chứng hỗ trợ |
+|---|---|---|
+| Phiên bản Superpowers | <phiên bản> (<sha hoặc "không phải bản checkout">) | <bằng chứng lịch sử / ảnh chụp chưa xác minh / quan sát hiện tại / chưa rõ>; <vị trí> |
+| Trợ lý hoặc môi trường chạy | <tên hoặc "chưa rõ"> | <nhãn>; <vị trí> |
+| Phiên bản môi trường chạy | <phiên bản> | <nhãn>; <vị trí> |
+| Mô hình và phiên bản | <các mã mô hình đã thấy> | <nhãn>; <vị trí> |
+| Tất cả phần bổ trợ đã cài | <danh sách> | <nhãn>; <vị trí> |
+| Hệ điều hành và dòng lệnh | <phiên bản hệ điều hành>, <dòng lệnh> | <nhãn>; <vị trí> |
 
-## Is this a Superpowers issue or a platform issue?
+## Đây là lỗi của Superpowers hay của nền tảng?
 
-- [ ] I confirmed this issue does not occur without Superpowers installed
+- [ ] Đã xác nhận sự cố không xảy ra khi không cài Superpowers.
 
-How I verified that this issue does not reproduce without Superpowers:
-<"Not tried", or what your partner ran without superpowers and what
-happened, with the transcript path if there is one. Tick the box above
-only when a transcript shows the problem did not recur.>
+Cách xác minh sự cố không tái hiện khi không có Superpowers:
+<"Chưa thử", hoặc mô tả việc người phối hợp đã chạy mà không có Superpowers và kết quả, kèm đường dẫn bản ghi nếu có. Chỉ đánh dấu ô trên khi bản ghi cho thấy sự cố không lặp lại.>
 
-Evidence for involvement is below; it does not establish cause.
+Bằng chứng liên quan được nêu bên dưới; bằng chứng này không tự chứng minh nguyên nhân.
 
-## What happened?
+## Điều gì đã xảy ra?
 
-<Problem statement, then the triage verdict, with `path:line` citations
-rewritten as `transcript line <n>`.>
+<Mô tả vấn đề, sau đó nêu kết quả phân loại ban đầu với trích dẫn `đường-dẫn:dòng` được chuyển thành `dòng <n> của bản ghi`.>
 
-## Steps to reproduce
+## Các bước tái hiện
 
-1. <first human prompt, scrubbed>
-2. <the turns leading to the problem, one line each>
-3. <the observable>
+1. <lời nhắc đầu tiên của con người, đã che thông tin nhạy cảm>
+2. <các lượt dẫn đến sự cố, mỗi lượt một dòng>
+3. <hiện tượng quan sát được>
 
-## Expected behavior
+## Hành vi mong đợi
 
-<from the problem statement>
+<trích từ mô tả vấn đề>
 
-## Actual behavior
+## Hành vi thực tế
 
-<from the triage verdict>
+<trích từ kết quả phân loại ban đầu>
 
-## Debug log or conversation transcript
+## Nhật ký gỡ lỗi hoặc bản ghi hội thoại
 
-Session id(s): <ids>. Delivered local archive: <path, redaction level <level>
-| none built>. Attached bundle: <no claim; attach only after approval>.
-Superpowers involvement per the diagnosis report: <possible | likely>, with
-evidence at <transcript lines>. This report does not propose a fix.
+Mã phiên: <các mã>. Bản lưu trữ cục bộ đã cung cấp: <đường dẫn, cấp độ che thông tin <mức> | chưa tạo>. Gói đính kèm: <không khẳng định; chỉ đính kèm sau khi được duyệt>.
+Theo báo cáo chẩn đoán, mức độ liên quan của Superpowers: <có thể | nhiều khả năng>, với bằng chứng tại <các dòng bản ghi>. Báo cáo này không đề xuất cách sửa.
 
 ---
-Filed with the `diagnosing-superpowers` skill. The filing model and
-harness are under "Who's filing"; the diagnosed session's model, harness,
-versions, and plugins are in the Environment table.
+Được lập bằng Skill `diagnosing-superpowers`. Mô hình và môi trường chạy dùng để lập issue nằm trong mục “Người lập báo cáo”; mô hình, môi trường chạy, phiên bản và phần bổ trợ của phiên được chẩn đoán nằm trong bảng Môi trường.

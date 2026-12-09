@@ -1,31 +1,13 @@
-# Discover the session history
+# Tìm lịch sử phiên làm việc
 
-Resolve the session your human partner named using the tools and information
-available in this environment. Your knowledge can suggest where to look; verify
-the result against the actual history.
+Tìm phiên mà người dùng nêu bằng các công cụ và thông tin có sẵn trong môi trường này. Kiến thức có thể gợi ý nơi cần tìm; hãy xác minh bằng lịch sử thực tế.
 
-Use the harness's exposed session tools, configured storage, local help,
-documentation, or bounded filesystem inspection. Measure files before reading
-their content and follow context-safety.md. Inspect archives or indexes when the
-environment points to them. A supplied usable path does not need another search.
+Dùng công cụ phiên làm việc mà môi trường cung cấp, nơi lưu trữ đã cấu hình, trợ giúp cục bộ, tài liệu hoặc kiểm tra hệ thống tệp trong phạm vi giới hạn. Đo kích thước tệp trước khi đọc nội dung và làm theo `context-safety.md`. Nếu môi trường chỉ đến kho lưu trữ hoặc chỉ mục, hãy kiểm tra chúng. Nếu đã có đường dẫn sử dụng được cung cấp thì không cần tìm lại.
 
-Confirm identity using the available session id, working directory, timestamps,
-and matching conversation content. Recency alone is not confirmation. Distinguish
-the requested session from its children and unrelated candidates. Ask for a
-missing identifying fact when the available evidence cannot distinguish them.
+Xác minh danh tính bằng mã phiên, thư mục làm việc, dấu thời gian và nội dung hội thoại trùng khớp. Chỉ mới nhất không đủ để xác nhận. Phân biệt phiên được yêu cầu với các phiên con và ứng viên không liên quan. Nếu bằng chứng hiện có không phân biệt được phiên, hãy hỏi thông tin nhận dạng còn thiếu.
 
-For each filesystem source, obtain its full absolute path from the environment,
-with home-directory shorthand and variables expanded. Use that same path in the
-case record and in the discovery answer you give your human partner.
+Với mỗi nguồn hệ thống tệp, lấy đường dẫn tuyệt đối đầy đủ từ môi trường, mở rộng ký hiệu thư mục nhà và biến. Dùng cùng đường dẫn đó trong hồ sơ ca và câu trả lời gửi cho người dùng.
 
-Establish the record meanings needed for the requested investigation from
-observed records or documentation. Distinguish human messages from injected
-messages, tool results, and a parent agent's dispatch. Match tool calls to their
-results. Establish usage-counter semantics before calculating totals. Do not
-infer a format from another harness or turn a missing field into a zero.
+Xác lập ý nghĩa các bản ghi cần thiết cho cuộc điều tra dựa trên bản ghi đã quan sát hoặc tài liệu. Phân biệt tin nhắn của người dùng với tin nhắn được chèn, kết quả công cụ và yêu cầu điều phối từ Agent cha. Ghép lời gọi công cụ với kết quả tương ứng. Xác lập ý nghĩa bộ đếm sử dụng trước khi tính tổng. Không suy diễn định dạng từ một môi trường chạy khác hoặc biến trường dữ liệu bị thiếu thành số không.
 
-Record the exact sources, relevant field meanings, supporting record locations,
-associated sessions, rejected plausible candidates, and unresolved information
-in the case file. Subsequent readers use that record rather than repeating
-discovery. If history is missing, inaccessible, or ambiguous, state the specific
-limitation and ask for the missing path, export, or identifying detail.
+Ghi vào hồ sơ ca các nguồn chính xác, ý nghĩa các trường liên quan, vị trí bằng chứng, phiên liên quan, ứng viên hợp lý đã loại bỏ và thông tin chưa giải quyết. Người đọc tiếp theo dựa vào hồ sơ đó thay vì lặp lại bước tìm kiếm. Nếu lịch sử bị thiếu, không truy cập được hoặc còn mơ hồ, hãy nêu giới hạn cụ thể và yêu cầu đường dẫn, bản xuất hoặc chi tiết nhận dạng còn thiếu.

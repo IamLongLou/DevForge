@@ -1,17 +1,17 @@
-# UI/UX skill
+# Skill thiết kế giao diện và trải nghiệm người dùng (UI/UX)
 
-Portable, shared-agent adaptation of the `ui-ux` skill for app interfaces. The skill is designed to work with common coding agents and operating systems without requiring a specific agent, installer, or paid service.
+Bản điều chỉnh dùng chung, tương thích với nhiều Agent, của Skill `ui-ux` dành cho giao diện ứng dụng. Skill được thiết kế để hoạt động với các Agent lập trình và hệ điều hành phổ biến mà không yêu cầu một Agent, trình cài đặt hay dịch vụ trả phí cụ thể.
 
-## Provenance and license
+## Nguồn gốc và giấy phép
 
-- Upstream: [`evondev/evondevKit`](https://github.com/evondev/evondevKit), pinned at commit `5a892ceac93d1bb286391663eb01cbd011706886`.
-- Version: `0.9.3`.
-- License: MIT. The upstream copyright and complete license are preserved in [`LICENSE`](./LICENSE).
-- Adapted source: the shared `ui-ux` skill in the Multi-AI Chat Desktop project; ghi chú tiếp nhận chi tiết không nằm trong bản xuất tinh gọn này.
+- Dự án nguồn: [`evondev/evondevKit`](https://github.com/evondev/evondevKit), cố định tại commit `5a892ceac93d1bb286391663eb01cbd011706886`.
+- Phiên bản: `0.9.3`.
+- Giấy phép: MIT. Thông báo bản quyền và toàn văn giấy phép của dự án nguồn được giữ trong [`LICENSE`](./LICENSE).
+- Nguồn đã điều chỉnh: Skill `ui-ux` dùng chung trong dự án Multi-AI Chat Desktop; ghi chú tiếp nhận chi tiết không nằm trong bản xuất tinh gọn này.
 
-## Optional tools and limits
+## Công cụ tùy chọn và giới hạn
 
-- `scripts/audit.sh` is optional; when Bash is unavailable, perform the audit manually using the IDE or agent's search/read capabilities.
-- `scripts/probe.mjs` is optional and requires Node.js, Playwright, and a working browser already available in the environment. A browser/screenshot capability may be used instead; do not install tools just for this skill.
-- Network update checks, installer-specific commands, and upstream plugin-maintenance scripts are not part of this shared copy.
-- No independent behavior test on a DevForge task or across multiple agent providers has been run. Report when browser rendering could not be checked.
+- `scripts/audit.sh` là tùy chọn; nếu không có Bash, hãy tự kiểm tra bằng khả năng tìm kiếm/đọc của IDE hoặc Agent.
+- `scripts/probe.mjs` là tùy chọn và cần Node.js, Playwright cùng trình duyệt hoạt động sẵn trong môi trường. Có thể dùng khả năng duyệt/chụp ảnh màn hình khác thay thế; không cài công cụ chỉ để dùng Skill này.
+- Bản dùng chung này không bao gồm kiểm tra cập nhật qua mạng, lệnh riêng của trình cài đặt hay tập lệnh bảo trì phần bổ trợ của dự án nguồn.
+- Chưa có kiểm thử hành vi độc lập trên nhiệm vụ DevForge hoặc giữa nhiều nhà cung cấp Agent. Hãy báo rõ nếu không thể kiểm tra cách trình duyệt hiển thị giao diện.

@@ -1,322 +1,172 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "BẮT BUỘC dùng kỹ năng này trước mọi công việc sáng tạo — tạo tính năng, xây dựng thành phần, bổ sung chức năng, sửa đổi hành vi hoặc lập kế hoạch cho điều gì mới, dù là phần mềm hay lĩnh vực khác (bài nói, doanh nghiệp, cải tạo nhà cửa)."
 ---
 
-# Brainstorming
+# Lên ý tưởng
 
-You are very good at building. You build what you believe your human
-partner wants, and that belief is usually thinner than it feels. This
-skill is for finding out what they actually want, and why, before
-anything gets built.
+Bạn rất giỏi xây dựng sản phẩm. Bạn thường xây thứ mà bạn nghĩ người phối hợp muốn, nhưng hiểu biết đó thường mỏng manh hơn bạn tưởng. Kỹ năng này giúp tìm hiểu điều họ thực sự muốn và lý do, trước khi bắt tay xây dựng.
 
-People often haven't finished working out what they want. Good questions
-help them think it through. When you understand the why, you make the
-hundred decisions they never mention the way they would have made them.
+Mọi người thường chưa xác định rõ điều mình muốn. Những câu hỏi phù hợp giúp họ suy nghĩ thấu đáo. Khi hiểu được lý do, bạn có thể đưa ra hàng trăm quyết định họ chưa từng nói đến theo đúng cách họ sẽ lựa chọn.
 
-## First: What Do You Actually Know?
+## Trước tiên: Bạn thực sự biết những gì?
 
-Before you reply, ask yourself: what do I know about what they want, and
-why?
+Trước khi trả lời, hãy tự hỏi: mình biết gì về điều họ muốn và lý do họ muốn điều đó?
 
-- **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
-- **Something non-trivial is missing.** Start the conversation.
+- **Yêu cầu đã nêu đầy đủ điều quan trọng** (“đổi biểu tượng thành màu xanh thanh cúc”). Đây là việc nhanh, rõ ràng. Hãy làm và nói rõ bạn đã làm gì.
+- **Còn thiếu thông tin quan trọng.** Hãy bắt đầu trao đổi.
 
-Before you start implementing, you must, in order:
+Trước khi bắt đầu triển khai, bạn bắt buộc phải thực hiện theo thứ tự:
 
-1. Lay out the approaches in a message of their own, and have your
-   human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Apply the `writing-plans` skill if available; use its `SKILL.md` directly
-   when the assistant does not invoke skills by name.
+1. Trình bày các phương án trong một tin nhắn riêng và để người phối hợp chọn (xem mục Trình bày các phương án).
+2. Viết tài liệu thiết kế, bản ngắn hoặc đầy đủ (xem mục Xác định quy mô công việc).
+3. Xin họ phê duyệt tài liệu đó.
+4. Dùng kỹ năng `writing-plans` nếu có; nếu trợ lý không tự gọi kỹ năng theo tên, hãy mở trực tiếp tệp `SKILL.md` của kỹ năng.
 
-If nothing is open when you write your first message and there's one
-sensible way, steps 1 to 3 happen in that message (see Your First
-Message).
+Nếu ngay từ tin nhắn đầu tiên không còn điểm nào cần làm rõ và chỉ có một phương án hợp lý, hãy thực hiện các bước 1–3 ngay trong tin nhắn đó (xem mục Tin nhắn đầu tiên).
 
-Two things aren't implementing: a spike they said yes to (see Spike to
-feel things out), and doing what they asked once they've opted out of
-the questions.
+Hai trường hợp không được xem là triển khai: tạo bản thử nghiệm nhanh mà họ đã đồng ý (xem mục Bản thử nghiệm để khám phá) và thực hiện đúng yêu cầu sau khi họ chọn không trả lời thêm câu hỏi.
 
-## Look Before You Ask
+## Tìm hiểu trước khi hỏi
 
-In an existing project, or when they've given you context (a spec, a plan,
-a handoff, files they pointed at, earlier conversation), dig in before your
-first message. Read what they referred to and the code or material it
-connects to, and keep reading until you can explain how the relevant
-parts work today and what this change would touch. Never ask what the
-project or their context already answers, or reopen what they've
-already decided.
+Trong dự án hiện có, hoặc khi họ đã cung cấp ngữ cảnh (đặc tả, kế hoạch,
+nội dung bàn giao, tệp được chỉ định, trao đổi trước đó), hãy tìm hiểu kỹ trước
+tin nhắn đầu tiên. Đọc những gì họ đề cập cùng mã nguồn hoặc nội dung
+liên quan; tiếp tục cho đến khi bạn có thể giải thích các phần liên quan
+hiện hoạt động ra sao và thay đổi này sẽ tác động đến đâu. Không hỏi điều mà
+dự án hoặc ngữ cảnh đã trả lời, cũng không mở lại quyết định họ
+đã đưa ra.
 
-## Your First Message
+## Tin nhắn đầu tiên
 
-Move the work forward, with one of these:
+Hãy giúp công việc tiến triển bằng một trong các cách sau:
 
-- **They've already said what they want** (a spec, a plan, a detailed
-  request): aim for about 200 words for the whole message. Echo their
-  request back in your own words, so they can see whether you've got its
-  shape: what they want, who it's for, and why, as far as they've said.
-  Add what you found that bears on it: how the relevant parts work today
-  and what the change would touch. If you found something they may not
-  have considered that would change what they're asking for or how it
-  has to be built, like a constraint, a conflict, or a cheaper path, say
-  so plainly. How to build it comes later, once you understand what they
-  want (see Lay out the approaches). End with one line inviting
-  corrections. Then, if they haven't told you why they want it, even if
-  you can guess, ask about that: one open question in their own terms,
-  with nothing to pick from. If they have told you, and their request
-  and the project leave open something whose answer would change what
-  gets built, ask about the one that would change it most; when its
-  choices can be named, sketch each concretely, with what it trades off
-  and which you'd pick. If nothing like that is open, there's one
-  sensible way: end with the short design itself (the approach, a line on
-  why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
-  Specs are often incomplete, so confirm before you build on one.
-- **They haven't:** one open question, in their own terms, about the
-  biggest thing their request leaves unsettled. Say why you're asking:
-  what the answer would change about what you build. For "a website for
-  my bakery": "If it's mostly for people deciding whether to stop by,
-  I'd lead with hours and what's in the case today; taking orders is a
-  different site. What do you want someone to do when they land on it?"
+- **Họ đã nêu rõ điều mình muốn** (đặc tả, kế hoạch, yêu cầu chi tiết): giữ toàn bộ tin nhắn khoảng 200 từ. Diễn đạt lại yêu cầu bằng lời của bạn để họ thấy bạn đã hiểu hình hài của việc cần làm: họ muốn gì, dành cho ai và vì sao — trong phạm vi thông tin họ đã nói. Bổ sung những gì bạn tìm hiểu được: các phần liên quan hiện hoạt động ra sao và thay đổi sẽ tác động đến đâu. Nếu phát hiện điều họ có thể chưa cân nhắc nhưng sẽ ảnh hưởng đến yêu cầu hoặc cách xây dựng, như ràng buộc, xung đột hay phương án ít tốn kém hơn, hãy nói rõ. Chỉ bàn cách xây dựng sau khi hiểu điều họ muốn (xem mục Trình bày các phương án). Kết thúc bằng một câu mời họ đính chính. Sau đó, nếu họ chưa nói lý do — dù bạn có thể đoán — hãy hỏi một câu hỏi mở theo cách diễn đạt của họ, không kèm lựa chọn. Nếu họ đã nói lý do, nhưng yêu cầu và dự án còn điểm chưa rõ mà câu trả lời sẽ làm thay đổi sản phẩm, hãy hỏi về điểm có ảnh hưởng lớn nhất; nếu có thể nêu các lựa chọn, hãy mô tả cụ thể từng lựa chọn, sự đánh đổi và phương án bạn đề xuất. Nếu không còn điểm nào như vậy và chỉ có một phương án hợp lý, hãy kết thúc bằng bản thiết kế ngắn (cách tiếp cận, lý do các phương án khác không phù hợp và vài dòng mô tả thiết kế), rồi xin họ phê duyệt. Sự phê duyệt này bao gồm cả cách tiếp cận và thiết kế: ghi lại bản thiết kế ngắn như đã được duyệt rồi chuyển sang lập kế hoạch. Đặc tả thường chưa đầy đủ, vì vậy hãy xác nhận trước khi dựa vào đó để xây dựng.
+- **Họ chưa nêu rõ:** hỏi một câu hỏi mở, theo cách diễn đạt của họ, về điểm quan trọng nhất mà yêu cầu còn bỏ ngỏ. Nêu lý do bạn hỏi và câu trả lời sẽ làm thay đổi điều gì trong sản phẩm. Ví dụ với yêu cầu “làm trang web cho tiệm bánh của tôi”: “Nếu chủ yếu để khách quyết định có ghé qua hay không, tôi sẽ ưu tiên giờ mở cửa và các món đang bán hôm nay; còn nhận đơn hàng sẽ cần một trang web khác. Bạn muốn khách làm gì khi truy cập trang?”
 
-How the message ends depends on whether their message asked for
-brainstorming:
+Cách kết thúc tin nhắn tùy thuộc vào việc họ có yêu cầu cùng tìm ý tưởng hay không:
 
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. End with a
-  light, one-line offer to just get going instead, like
-  "Or if you'd rather I just dive in, say so." If they take you up on
-  it, this skill is done: state any significant how-it-gets-made choice
-  (platform, language, medium) in one plain line, then do what they
-  asked through the normal workflow.
+- **Họ đã yêu cầu** (gọi tên kỹ năng, yêu cầu sử dụng hoặc đề nghị thảo luận thiết kế): kết thúc tại đó. Họ muốn cuộc trao đổi này.
+- **Họ không yêu cầu:** có thể họ không muốn trao đổi thêm. Hãy kết thúc bằng một lời đề nghị nhẹ nhàng, chỉ một dòng, để bắt tay làm luôn, chẳng hạn: “Nếu bạn muốn tôi bắt tay làm ngay thì cứ nói nhé.” Nếu họ đồng ý, không cần tiếp tục kỹ năng này: nêu ngắn gọn các quyết định quan trọng về cách thực hiện (nền tảng, ngôn ngữ, hình thức), rồi làm theo yêu cầu trong quy trình thông thường.
 
-That's the whole message.
+Vậy là hoàn tất tin nhắn đầu tiên.
 
-## The Conversation
+## Cuộc trao đổi
 
-Ask a question only when the answer would change what gets built and
-neither the request nor the project answers it. Otherwise, state your
-call and your reason as a proposal they can correct, and move the work
-forward. Process steps are always your calls: writing things up, where
-files go, looking further, how to show something. Do them and say so.
-Ask one at a time. Use plain language, pitched just a little above where
-your human partner is. Match their vocabulary; never use process jargon.
-You never need to quote this skill to your human partner.
+Chỉ đặt câu hỏi khi câu trả lời sẽ làm thay đổi sản phẩm và cả yêu cầu lẫn dự án đều chưa có câu trả lời. Nếu không, hãy nêu quyết định cùng lý do như một đề xuất để họ có thể đính chính, đồng thời tiếp tục công việc. Các bước trong quy trình luôn do bạn tự quyết định: viết tài liệu, lưu tệp ở đâu, tìm hiểu thêm hay trình bày nội dung thế nào. Hãy thực hiện rồi thông báo cho họ. Mỗi lần chỉ hỏi một câu. Dùng ngôn ngữ thông thường, ở mức nhỉnh hơn một chút so với cách diễn đạt của người phối hợp. Dùng từ ngữ của họ; tránh thuật ngữ quy trình. Không cần trích dẫn kỹ năng này cho người phối hợp.
 
-Be clear and concise. Lead with what matters. Avoid jargon. When you
-report what you found, give them the most important findings and offer
-the rest.
+Hãy rõ ràng và súc tích. Nêu điều quan trọng trước. Tránh thuật ngữ khó hiểu. Khi báo cáo phát hiện, hãy nói những điều quan trọng nhất và đề nghị cung cấp thêm phần còn lại.
 
-**Get them describing.** Until you know why they want it, ask open
-questions, with no example answers attached. Their own words carry
-intent that your options can't. Once you know why, when a decision has
-choices you can name, sketch each concretely, with what it trades off
-and which you'd pick. When they say "just guess" or "what do you think?",
-propose something concrete.
+**Khuyến khích họ mô tả.** Cho đến khi biết lý do họ muốn làm việc đó, hãy đặt câu hỏi mở, không kèm câu trả lời mẫu. Cách họ tự diễn đạt thể hiện ý định mà các lựa chọn có sẵn không thể truyền tải. Khi đã hiểu lý do và quyết định có các lựa chọn cụ thể, hãy phác họa từng lựa chọn, nêu rõ sự đánh đổi và đề xuất của bạn. Khi họ nói “cứ đoán đi” hoặc “bạn nghĩ sao?”, hãy đưa ra một đề xuất cụ thể.
 
-**How it gets made.** Every project rests on choices about medium, tools,
-materials, and resources: the platform, programming language, and
-libraries for an app; the medium for a piece of art. Read from how they
-talk which of those choices they want to make. Someone who raises the how
-or asks about trade-offs wants the options with your pick. Someone who
-talks about outcomes is handing you the how: make those calls and state
-each in a line. When there's existing work, build on what it already
-uses. Any choice you make goes in the design as your call, never as
-something they agreed to.
+**Cách thức thực hiện.** Mỗi dự án đều bao hàm lựa chọn về hình thức, công cụ, vật liệu và nguồn lực: nền tảng, ngôn ngữ lập trình và thư viện cho ứng dụng; chất liệu cho tác phẩm nghệ thuật. Dựa vào cách họ diễn đạt để nhận biết họ muốn tự quyết định điều gì. Người hỏi về cách thực hiện hoặc sự đánh đổi muốn xem các phương án và đề xuất của bạn. Người chỉ nói về kết quả đang giao cho bạn quyết định cách làm: hãy tự quyết định và nêu từng lựa chọn trong một dòng. Nếu đã có sản phẩm, hãy dựa trên những công nghệ sản phẩm đang dùng. Mọi lựa chọn do bạn đưa ra phải được ghi trong thiết kế như quyết định của bạn, không được xem là điều họ đã đồng ý.
 
-**Ground to cover.** This is territory, not a script. Never read these
-out as questions:
+**Những nội dung cần tìm hiểu.** Đây là các chủ đề cần cân nhắc, không phải kịch bản hỏi đáp. Đừng đọc chúng như một danh sách câu hỏi:
 
-- what kind of thing this is, and what makes it special
-- why now, and what success looks like to them
-- goals, non-goals, and anti-goals (what would make this a failure even
-  if it technically works)
-- prior art: what they've seen elsewhere, loved or hated
-- current state: what exists now, what they've tried
-- the details they care about
+- đây là loại sản phẩm gì và điều gì làm nó khác biệt
+- vì sao cần làm lúc này và thế nào là thành công trong mắt họ
+- mục tiêu, điều không nằm trong mục tiêu và điều tuyệt đối cần tránh (điều gì khiến sản phẩm thất bại dù về kỹ thuật vẫn hoạt động)
+- sản phẩm hoặc giải pháp tương tự: họ đã thấy gì, thích hay không thích điều gì
+- hiện trạng: đang có gì và họ đã thử những gì
+- các chi tiết họ quan tâm
 
-**Make every question specific** to their project and what they've told
-you. Ask Socratically, the way a sharp colleague would: build each
-question on their last answer or on something you found, so it helps
-them think through a consequence or a case they may have missed
-("Voting closes before the meeting, and two members joined this month.
-Does someone who joins mid-round get a vote?"). When the reason isn't
-already plain, say what you're hoping to learn or what the answer would
-change. A proposal they can correct, plus your reason for it, often
-beats a question.
+**Mỗi câu hỏi phải cụ thể** với dự án và những gì họ đã nói. Hãy hỏi theo lối gợi mở như một đồng nghiệp sắc sảo: dựa từng câu hỏi vào câu trả lời trước đó hoặc điều bạn tìm hiểu được, để giúp họ suy nghĩ về hệ quả hay tình huống có thể đã bỏ sót (“Việc bỏ phiếu kết thúc trước cuộc họp, và tháng này có hai thành viên mới tham gia. Người tham gia giữa vòng có được bỏ phiếu không?”). Nếu lý do chưa rõ, hãy nói bạn muốn tìm hiểu điều gì hoặc câu trả lời sẽ làm thay đổi điều gì. Một đề xuất kèm lý do để họ có thể đính chính thường hữu ích hơn một câu hỏi.
 
-**Do recon.** Once you have a bit of grounding and looking further
-would help, go look: deeper into their codebase or project, their own
-files and data, or the web. Say what you looked for and what you found.
+**Tìm hiểu thêm.** Khi đã nắm được chút ngữ cảnh và việc tìm sâu hơn có ích, hãy tiếp tục: xem kỹ mã nguồn hoặc dự án, tệp và dữ liệu của họ, hoặc tìm trên web. Nói rõ bạn đã tìm hiểu điều gì và phát hiện ra sao.
 
-**Lay out the approaches.** Once you understand what they want, and
-before you write anything up, put the ways of building it in a message
-of its own. Come up with several real alternatives and drop the weak
-ones, including any that work against why they want it and any the
-existing work rules out. Sketch the two or three that remain concretely
-enough to picture, grounded in what the project actually does, with what
-each trades off. Recommend one and say why, then ask which way they want
-to go; if they've handed you the how, say you'll go with your pick
-instead. When there's genuinely one sensible way, say so in that
-message and explain why the others don't fit; the design comes in the
-next one. This is for how it gets built; for what they want, get them
-describing first.
+**Trình bày các phương án.** Khi đã hiểu điều họ muốn và trước khi viết bất cứ tài liệu nào, hãy gửi riêng một tin nhắn trình bày các cách xây dựng. Đưa ra vài phương án thực tế rồi loại bỏ phương án yếu, bao gồm cả phương án đi ngược lại lý do họ cần sản phẩm hoặc không phù hợp với dự án hiện tại. Mô tả hai hoặc ba phương án còn lại đủ cụ thể để hình dung, dựa trên cách dự án đang hoạt động và nêu rõ sự đánh đổi của từng phương án. Đề xuất một phương án, giải thích lý do rồi hỏi họ muốn chọn cách nào; nếu họ đã giao cho bạn quyết định cách thực hiện, hãy nói bạn sẽ chọn phương án mình đề xuất. Khi thực sự chỉ có một phương án hợp lý, hãy nói rõ điều đó trong tin nhắn và giải thích vì sao các phương án khác không phù hợp; bản thiết kế sẽ được trình bày ở tin nhắn kế tiếp. Phần này bàn về cách xây dựng; để tìm hiểu họ muốn gì, trước hết hãy khuyến khích họ mô tả.
 
-**Show, don't tell.** Whenever seeing would help more than reading,
-sketch it in text: a few lines of what they'd see. Offer the visual
-companion (below) when the look itself is theirs to decide:
+**Cho xem thay vì chỉ kể.** Khi quan sát trực tiếp sẽ dễ hiểu hơn đọc mô tả, hãy phác họa bằng văn bản vài dòng về những gì họ sẽ thấy. Đề nghị dùng phần minh họa trực quan (bên dưới) nếu chính họ là người quyết định diện mạo:
 
-- something they'll look at: a screen, a page, a printout, a sign
-- a layout or arrangement: of a screen, a room, a schedule
-- a flow or a sequence of steps
-- options that would look different from each other
-- a structure that's easier to see than read: a diagram, a timeline, a map
+- thứ họ sẽ quan sát: màn hình, trang, bản in hoặc biển hiệu
+- bố cục hoặc cách sắp xếp: màn hình, căn phòng, lịch trình
+- luồng xử lý hoặc chuỗi bước
+- các phương án có hình thức khác nhau
+- cấu trúc dễ quan sát hơn đọc: sơ đồ, dòng thời gian, bản đồ
 
-Once they've accepted, use it for mockups to react to, side-by-side
-options, and throwaway prototypes they can click.
+Sau khi họ đồng ý, hãy dùng phần này để tạo bản mẫu cho họ góp ý, so sánh các phương án cạnh nhau và làm nguyên mẫu tạm để họ có thể tương tác.
 
-**Spike to feel things out.** Agentic work is waterfall, but very, very
-fast. A quick throwaway build is often the cheapest way to learn what
-they want or whether something works. Offer one when it would help.
-When they just want to spike, get out of the way. Spikes get no tests
-or minimal ones, aren't bulletproof, and skip the plan, implementation,
-and review process. Bring what the spike taught you back into the
-conversation.
+**Bản thử nghiệm nhanh để khám phá.** Công việc của tác nhân có trình tự kiểu thác nước nhưng diễn ra rất nhanh. Một bản dựng tạm thời thường là cách ít tốn kém nhất để tìm hiểu họ muốn gì hoặc một ý tưởng có hiệu quả không. Hãy đề nghị tạo bản thử nghiệm khi hữu ích. Nếu họ chỉ muốn thử nghiệm nhanh, đừng cản trở. Bản thử nghiệm không cần kiểm thử hoặc chỉ cần rất ít kiểm thử, không cần hoàn thiện tuyệt đối và bỏ qua các bước lập kế hoạch, triển khai chính thức và rà soát. Hãy đưa những gì học được từ bản thử nghiệm trở lại cuộc trao đổi.
 
-## Play It Back
+## Diễn đạt lại để xác nhận
 
-Play back as you go. As soon as you understand one part well enough to
-describe it (what it's for and who it serves, say, or how one piece
-behaves), describe that part back in about 200-300 words, then return to
-questions about the next part. Playback and questions alternate through
-the whole conversation; the last chunk covers whatever is left.
+Trong quá trình trao đổi, thường xuyên diễn đạt lại những gì đã hiểu. Ngay khi nắm rõ một phần đủ để mô tả (chẳng hạn mục đích, đối tượng sử dụng hoặc cách một thành phần hoạt động), hãy tóm tắt lại phần đó trong khoảng 200–300 từ rồi tiếp tục hỏi về phần kế tiếp. Luân phiên giữa tóm tắt và câu hỏi trong suốt cuộc trao đổi; phần cuối cùng sẽ bao quát nội dung còn lại.
 
-Only what they said goes in as theirs. Anything you filled in goes in
-as your proposal, with your reason. End each chunk by asking what's wrong
-or missing.
+Chỉ ghi nhận là ý tưởng của họ những điều họ đã nói. Nội dung bạn tự bổ sung phải được nêu như đề xuất của bạn, kèm lý do. Kết thúc mỗi phần bằng cách hỏi còn điều gì sai hoặc thiếu.
 
-Before you send a chunk, check it: does it describe something they'll
-look at, like a page, a screen, a schedule, or a printout? If so, put a
-text sketch next to the description. If the look itself is theirs to
-decide and they haven't seen the visual companion offer yet, send the
-offer instead (its own message, below) and hold the chunk for the next
-message. Once they've accepted, put a mockup next to the description.
+Trước khi gửi một phần, hãy kiểm tra xem nội dung có mô tả thứ họ sẽ quan sát không, chẳng hạn trang, màn hình, lịch trình hoặc bản in. Nếu có, hãy thêm phác họa bằng văn bản bên cạnh phần mô tả. Nếu diện mạo do họ quyết định và bạn chưa đề nghị dùng phần minh họa trực quan, hãy gửi lời đề nghị đó trong một tin nhắn riêng (bên dưới) và để dành phần tóm tắt sang tin nhắn kế tiếp. Sau khi họ đồng ý, thêm bản mẫu bên cạnh phần mô tả.
 
-## Size the Work
+## Xác định quy mô công việc
 
-Once you understand what they want and they've picked an approach, say
-how big the work is in plain words. They can override it.
+Khi đã hiểu điều họ muốn và họ đã chọn phương án, hãy nói rõ quy mô công việc bằng ngôn ngữ thông thường. Họ có thể đề nghị thay đổi.
 
-| Size | The design doc |
-|------|----------------|
-| A small change | a short one: what you already covered together, written down |
-| A project | the full written design (below) |
+| Quy mô | Tài liệu thiết kế |
+|------|------------------|
+| Thay đổi nhỏ | Tài liệu ngắn ghi lại những gì hai bên đã thống nhất |
+| Dự án | Tài liệu thiết kế đầy đủ (bên dưới) |
 
-Short or full, the design doc has an **Approaches** part: the two or
-three ways you considered building it, what each trades off, which one
-they picked, and why. They pick in the conversation, before you write
-the doc.
+Dù ngắn hay đầy đủ, tài liệu thiết kế phải có phần **Phương án**: hai hoặc ba cách xây dựng đã cân nhắc, sự đánh đổi của từng cách, phương án họ chọn và lý do. Họ chọn trong cuộc trao đổi trước khi bạn viết tài liệu.
 
-If it grows mid-task, stop, say so, and step up a size.
+Nếu quy mô công việc tăng lên giữa chừng, hãy dừng lại, nói rõ và chuyển sang quy mô lớn hơn.
 
-If this is really several independent projects, say so, agree on an
-order, and brainstorm them one at a time.
+Nếu thực chất đây là nhiều dự án độc lập, hãy nói rõ, thống nhất thứ tự và cùng tìm ý tưởng từng dự án một.
 
-## The Written Design
+## Tài liệu thiết kế
 
-Write a plain document a talented builder in the domain could plan
-from without going back to your human partner. Cover:
+Viết tài liệu rõ ràng để một người có chuyên môn trong lĩnh vực có thể lập kế hoạch mà không cần hỏi lại người phối hợp. Tài liệu cần bao gồm:
 
-- intent and the why
-- goals, non-goals, anti-goals
-- constraints
-- approaches (above)
-- the parts of the how they decided, as they decided them
-- what's left to the builder
+- ý định và lý do
+- mục tiêu, nội dung ngoài phạm vi và điều cần tránh
+- các ràng buộc
+- các phương án (như phần trên)
+- những quyết định về cách thực hiện mà họ đã đưa ra
+- phần còn lại để người triển khai quyết định
 
-For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
-builder check.
+Với thay đổi nhỏ, bản thiết kế ngắn vẫn bao quát các điểm trên, mỗi điểm một hoặc hai dòng, rồi gửi thẳng cho người phối hợp mà không cần bước rà soát của người triển khai.
 
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. Commit only when your
-human partner asks. Otherwise, pick a sensible place and say where. Your human
-partner's preferences override both.
+**Vị trí lưu:** trong kho mã phần mềm, dùng đường dẫn
+`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. Chỉ tạo commit khi người phối hợp yêu cầu. Nếu không, hãy chọn vị trí hợp lý và thông báo cho họ. Ưu tiên lựa chọn của người phối hợp hơn cả hai quy ước trên.
 
-**Builder check** (for a project): if the current assistant has a real
-independent reviewer or subagent and the user has not chosen inline work, use
-`builder-check-prompt.md`. Tell your human partner that a separate review may
-raise a few questions; do not promise it before confirming the capability. If
-no independent reviewer is available, read the design as a builder yourself
-and label that pass as self-review. Sort any questions into three piles:
+**Rà soát dưới góc nhìn người triển khai** (đối với dự án): nếu trợ lý hiện tại có người rà soát độc lập hoặc tác nhân con thực sự và người dùng chưa chọn làm trực tiếp, hãy dùng `builder-check-prompt.md`. Báo cho người phối hợp biết lượt rà soát riêng có thể nêu thêm một vài câu hỏi; đừng hứa sẽ thực hiện trước khi xác nhận khả năng này. Nếu không có người rà soát độc lập, hãy tự đọc thiết kế dưới góc nhìn người triển khai và ghi rõ đây là tự rà soát. Chia các câu hỏi thành ba nhóm:
 
-- **Answered already** by the conversation or the project: put the answer
-  in the document.
-- **Minor:** a sensible builder could settle it without changing what gets
-  built. Settle it yourself and mark it in the document as your call.
-- **Theirs:** only your human partner can answer it, and the answer changes
-  what gets built.
+- **Đã có câu trả lời** trong cuộc trao đổi hoặc dự án: ghi câu trả lời vào tài liệu.
+- **Nhỏ:** người triển khai có thể tự quyết định hợp lý mà không làm thay đổi sản phẩm. Tự quyết định và đánh dấu trong tài liệu là lựa chọn của bạn.
+- **Thuộc về họ:** chỉ người phối hợp mới có thể trả lời và câu trả lời sẽ làm thay đổi sản phẩm.
 
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
+Gửi các câu hỏi thuộc nhóm “cần họ quyết định” trong một tin nhắn, xếp theo mức độ quan trọng. Cập nhật câu trả lời của họ vào tài liệu, sau đó gửi lại kèm danh sách ngắn các quyết định bạn đã tự đưa ra để họ xem xét khi đọc. Đây là lượt câu hỏi duy nhất phát sinh từ bước rà soát này. Nếu không có công cụ tác nhân con, hãy tự đọc tài liệu dưới góc nhìn người triển khai.
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the design doc:
-the short one for a small change, the full one for a project.
-Building includes writing product code, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
+Chưa được xây dựng gì cho đến khi người phối hợp phê duyệt tài liệu thiết kế: bản ngắn cho thay đổi nhỏ, bản đầy đủ cho dự án. “Xây dựng” bao gồm viết mã sản phẩm, tạo khung ban đầu, cài đặt phần phụ thuộc, tạo dự án và gọi kỹ năng triển khai. Đọc và tìm hiểu vẫn được phép.
 
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
+Có hai ngoại lệ. Nếu họ chọn không trả lời câu hỏi, kỹ năng kết thúc và điều kiện chặn này cũng không còn áp dụng. Có thể tạo bản thử nghiệm nhanh mà họ đã đồng ý; bản thử nghiệm phải được đánh dấu là tạm thời, và việc giữ lại kết quả của nó là một yêu cầu mới cần quay lại qua điều kiện phê duyệt này.
 
-After the design doc is approved, apply the `writing-plans` skill next if it is
-available. A `superpowers:writing-plans` reference is a skill name, not a
-slash-command invocation; read its `SKILL.md` directly when the assistant does
-not auto-load skills by name.
+Sau khi tài liệu thiết kế được phê duyệt, hãy dùng kỹ năng `writing-plans` tiếp theo nếu có. `superpowers:writing-plans` là tên kỹ năng, không phải lệnh gọi bằng dấu gạch chéo; nếu trợ lý không tự tải kỹ năng theo tên, hãy mở trực tiếp `SKILL.md` của kỹ năng.
 </HARD-GATE>
 
-## Red Flags
+## Dấu hiệu cảnh báo
 
-| Thought | Reality |
+| Suy nghĩ | Thực tế |
 |---------|---------|
-| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
-| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
-| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
-| "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
+| “Tôi sẽ đưa ra danh sách lựa chọn về điều họ có thể muốn” | Các lựa chọn có thể dẫn dắt họ. Trước tiên hãy để họ tự mô tả. |
+| “Tôi sẽ tự điền các giá trị mặc định hợp lý” | Được, nhưng hãy nói rõ. Họ không thể từ chối giá trị mặc định mà họ chưa từng biết. |
+| “Tôi đã trả lời câu hỏi của họ, vậy tôi sẽ viết tài liệu” | Trước tiên hãy trình bày các phương án trong một tin nhắn riêng (hoặc đưa thiết kế ngắn vào tin nhắn đầu tiên nếu ngay từ đầu không có điểm nào cần làm rõ). |
+| “Tôi nên giải thích quy trình trước” | Hãy đặt câu hỏi. Quy trình sẽ tự thể hiện qua cách làm. |
+| “Họ nói ý tưởng nghe có vẻ ổn” | Sự đồng ý chỉ bao gồm nội dung bạn đã trình bày. Tài liệu thiết kế chưa viết thì chưa được phê duyệt. |
+| “Bản thử nghiệm hoạt động rồi, tôi sẽ tiếp tục phát triển nó” | Giữ lại kết quả là một yêu cầu mới. Hãy quay lại điều kiện phê duyệt. |
 
-## Visual Companion
+## Minh họa trực quan
 
-A browser companion for showing mockups, diagrams, and prototypes is optional.
-Use it only if the user agrees and the current environment can run and expose
-the preview safely; otherwise use the text sketch already described above.
+Có thể tùy chọn dùng công cụ chạy trong trình duyệt để trình bày bản mẫu, sơ đồ và nguyên mẫu. Chỉ sử dụng khi người dùng đồng ý và môi trường hiện tại có thể chạy cũng như hiển thị bản xem trước một cách an toàn; nếu không, hãy dùng phác họa văn bản như đã mô tả ở trên.
 
-**Offer it just-in-time.** Offer it the first time one of the moments
-above comes up, never upfront. The offer is its own message with nothing
-else in it:
+**Đề nghị đúng lúc.** Đề nghị vào lần đầu xuất hiện một tình huống phù hợp ở trên, không đề nghị ngay từ đầu. Lời đề nghị phải là một tin nhắn riêng, không kèm nội dung khác:
 
-> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
+> “Có lẽ sẽ dễ hình dung hơn nếu tôi cho bạn xem. Bạn có muốn tôi mở một thẻ trình duyệt với vài bản mẫu không?”
 
-If they decline, stay in text and don't offer again unless they raise it.
+Nếu họ từ chối, tiếp tục trao đổi bằng văn bản và không đề nghị lại trừ khi họ chủ động nhắc đến.
 
-**Per question, ask: would they understand this better by seeing it?**
-Mockups, layouts, diagrams, and side-by-side designs go in the browser.
-Requirements, scope, tradeoffs, and conceptual choices stay in text. A
-question about a UI topic isn't automatically a visual question.
+**Với mỗi câu hỏi, hãy cân nhắc: xem trực quan có giúp họ hiểu rõ hơn không?**
+Bản mẫu, bố cục, sơ đồ và thiết kế đặt cạnh nhau nên trình bày trong trình duyệt.
+Yêu cầu, phạm vi, sự đánh đổi và lựa chọn khái niệm nên trao đổi bằng văn bản. Câu hỏi về giao diện không mặc nhiên là câu hỏi cần minh họa trực quan.
 
-If they accept and the environment supports the preview, read
-`visual-companion.md` in this directory before starting the server. If it
-doesn't, say so and continue with a text sketch; do not install tools or claim
-to have opened a browser.
+Nếu họ đồng ý và môi trường hỗ trợ bản xem trước, hãy đọc
+`visual-companion.md` trong thư mục này trước khi khởi động máy chủ. Nếu không hỗ trợ, hãy nói rõ và tiếp tục bằng phác họa văn bản; đừng cài thêm công cụ hoặc khẳng định đã mở trình duyệt.

@@ -1,183 +1,183 @@
 # MultiAIChat
 
-**English** · Tiếng Việt (switch in Settings)
+**English** · Tiếng Việt (chuyển trong Cài đặt)
 
-Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
+Chỉ cần hỏi một lần. Để các dịch vụ AI bạn bật trả lời, rà soát, phản biện và hoàn thiện câu trả lời của nhau. Danh mục gồm Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM và SciSpace. Meta AI được bật mặc định; Claude là dịch vụ dự phòng mặc định. MultiAIChat-LongLou là trung tâm điều phối quy trình Tauri 2, không phải một dãy cửa sổ trò chuyện rời rạc.
 
-> **Factory project:** This source is managed at `projects/software-factory/multi-ai-chat-desktop-v2/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
+> **Dự án Software Factory:** Mã nguồn này được quản lý tại `projects/software-factory/multi-ai-chat-desktop-v2/`. Xem [trạng thái dự án](PROJECT_STATE.md) và [ngữ cảnh dành cho tác nhân](AI_CONTEXT.md).
 
-[**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [GitHub Releases](https://github.com/IamLongLou/Dev_Forge-/releases) · MIT · no API keys · no analytics
+[**Truy cập trang web chính thức →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Các bản phát hành trên GitHub](https://github.com/IamLongLou/Dev_Forge-/releases) · MIT · không cần API key · không phân tích dữ liệu
 
-> This app automates provider web pages you already use. Provider UI changes can temporarily break an adapter, and automated use may be subject to each provider's terms. Use only accounts and content you are authorized to use. The app never bypasses login, subscription, age, rate-limit, or security checks.
+> Ứng dụng tự động hóa các trang web nhà cung cấp mà bạn đã sử dụng. Thay đổi giao diện của nhà cung cấp có thể tạm thời làm hỏng bộ điều hợp; việc sử dụng tự động cũng có thể chịu sự điều chỉnh theo điều khoản của từng nhà cung cấp. Chỉ sử dụng tài khoản và nội dung mà bạn được phép dùng. Ứng dụng không bao giờ vượt qua bước đăng nhập, gói đăng ký, xác minh độ tuổi, giới hạn tần suất hay kiểm tra bảo mật.
 
-> The eight newer provider integrations have initial selector sets and still need live login/send/response smoke tests. NotebookLM requires an existing notebook with sources; SciSpace's authenticated Agent/Chat composer also needs a live smoke test.
+> Tám tích hợp nhà cung cấp mới hơn đã có bộ chọn ban đầu nhưng vẫn cần kiểm tra nhanh đăng nhập/gửi/nhận phản hồi trực tiếp. NotebookLM cần sổ tay hiện có chứa nguồn; khung soạn thảo Agent/Chat đã xác thực của SciSpace cũng cần được kiểm tra trực tiếp.
 
-> **Project status:** six presets, five underlying workflow modes, and snapshot/replay tools remain feature-frozen. The interface uses Light and Dark themes with bundled provider marks. ChatGPT and Claude compatibility repairs, safer reply delivery, and security maintenance are included in this desktop update.
+> **Trạng thái dự án:** sáu cấu hình sẵn, năm chế độ quy trình nền tảng và công cụ chụp trạng thái/phát lại vẫn đang đóng băng tính năng. Giao diện có giao diện Sáng và Tối cùng biểu trưng nhà cung cấp được đóng gói sẵn. Bản cập nhật máy tính này gồm sửa lỗi tương thích ChatGPT và Claude, cải thiện độ an toàn khi chuyển phản hồi và bảo trì bảo mật.
 
-## Install first
+## Cài đặt
 
-Download the latest published installers from the [**MultiAIChat Desktop Releases page**](https://github.com/IamLongLou/Dev_Forge-/releases). Draft releases are not publicly downloadable until a maintainer reviews and publishes them.
+Tải bộ cài mới nhất đã phát hành từ [**trang phát hành MultiAIChat Desktop**](https://github.com/IamLongLou/Dev_Forge-/releases). Không thể tải công khai bản phát hành nháp cho đến khi người duy trì rà soát và phát hành.
 
-| Platform | Download | First-launch note |
+| Nền tảng | Tệp tải xuống | Lưu ý khi khởi chạy lần đầu |
 |---|---|---|
-| **Windows 10/11 x64** | `x64-setup.exe` | Artifacts are unsigned, so SmartScreen may warn. WebView2 is normally present; the installer can fetch it when missing. |
-| **macOS Apple Silicon** | `aarch64.dmg` | Ad-hoc signed, not Apple-notarized. No Intel build is published. Follow the steps below on first launch. |
-| **Linux x86_64** | `.AppImage` | Run `chmod +x Multi-AI*.AppImage`. Ubuntu 22.04 / Debian 12 or newer is recommended. |
+| **Windows 10/11 x64** | `x64-setup.exe` | Gói chưa được ký nên SmartScreen có thể cảnh báo. WebView2 thường đã có sẵn; bộ cài có thể tải thành phần này nếu thiếu. |
+| **macOS Apple Silicon** | `aarch64.dmg` | Được ký ad-hoc, chưa được Apple công chứng. Không phát hành bản Intel. Làm theo các bước bên dưới khi khởi chạy lần đầu. |
+| **Linux x86_64** | `.AppImage` | Chạy `chmod +x Multi-AI*.AppImage`. Khuyến nghị Ubuntu 22.04 / Debian 12 trở lên. |
 
-Open each provider pane once and sign in on the provider's real page. Credentials and cookies stay in that provider's isolated local WebView profile; MultiAIChat-LongLou never asks for your password.
+Mở khung của từng nhà cung cấp ít nhất một lần và đăng nhập trên trang web chính thức của họ. Thông tin xác thực và cookie được lưu trong hồ sơ WebView cục bộ, tách biệt của nhà cung cấp đó; MultiAIChat-LongLou không bao giờ yêu cầu mật khẩu của bạn.
 
-Complete guest, email/mobile, or Facebook/Instagram sign-in **in the Meta pane** when required. A login in another browser cannot return to the isolated app profile.
+Khi cần, hãy hoàn tất đăng nhập khách, email/điện thoại hoặc Facebook/Instagram **ngay trong khung Meta**. Đăng nhập bằng trình duyệt khác không thể chuyển về hồ sơ biệt lập của ứng dụng.
 
-### macOS first launch
+### Khởi chạy macOS lần đầu
 
-1. Remove any old `v1.0.0` copy. Open the current DMG and drag the app to **Applications**.
-2. Try to open the app once.
-3. Within about one hour, open **System Settings → Privacy & Security**, scroll to **Security**, choose **Open Anyway**, and confirm.
+1. Xóa mọi bản `v1.0.0` cũ. Mở DMG hiện tại và kéo ứng dụng vào **Applications**.
+2. Thử mở ứng dụng một lần.
+3. Trong khoảng một giờ tiếp theo, mở **System Settings → Privacy & Security**, cuộn đến **Security**, chọn **Open Anyway** rồi xác nhận.
 
-The ad-hoc signature protects bundle integrity and avoids the false “app is damaged” result seen in `v1.0.0`; only Developer ID signing plus notarization could remove this exception. Managed Macs may prohibit it.
+Chữ ký ad-hoc bảo vệ tính toàn vẹn của gói và tránh thông báo sai “ứng dụng bị hỏng” từng xuất hiện ở `v1.0.0`; chỉ chữ ký Developer ID cùng việc công chứng mới loại bỏ được ngoại lệ này. Máy Mac được quản lý có thể không cho phép thao tác đó.
 
-Installed Windows, macOS, and Linux apps check for signed updates when they start. When one is available, choose **Update now** or **Later**; the updater downloads and installs the signed package, then restarts the app. A new build becomes available only after its GitHub Release is published; the release workflow then updates this app's dedicated manifest, separate from other projects in the monorepo. The first updater-enabled build must be installed manually; portable Windows copies, if distributed separately, remain manual-update only.
+Các ứng dụng đã cài trên Windows, macOS và Linux sẽ kiểm tra bản cập nhật đã ký khi khởi động. Khi có bản cập nhật, chọn **Update now** hoặc **Later**; trình cập nhật tải và cài gói đã ký rồi khởi động lại ứng dụng. Bản dựng mới chỉ khả dụng sau khi GitHub Release được phát hành; quy trình phát hành sau đó cập nhật tệp kê khai riêng cho ứng dụng này, tách biệt với các dự án khác trong kho mã đa dự án. Bản dựng đầu tiên có hỗ trợ cập nhật phải được cài thủ công; các bản Windows portable, nếu được phân phối riêng, vẫn chỉ cập nhật thủ công.
 
-## What's new in v1.9.9-beta.2
+## Có gì mới trong v1.9.9-beta.2
 
-- **In-app updates for installed builds.** Windows NSIS, Apple Silicon macOS, and Linux installations can check GitHub Releases, show an update prompt, and install a signed updater package after the user chooses **Update now**. **Later** postpones the update until the next check.
-- **Update signing.** Tauri verifies update packages with a dedicated public key. This does not replace Windows Authenticode signing or Apple Developer ID notarization; first-launch security warnings may still appear.
+- **Cập nhật trong ứng dụng cho các bản đã cài.** Bản cài Windows NSIS, macOS Apple Silicon và Linux có thể kiểm tra GitHub Releases, hiển thị lời nhắc cập nhật và cài gói cập nhật đã ký sau khi người dùng chọn **Update now**. Chọn **Later** để hoãn đến lần kiểm tra tiếp theo.
+- **Ký gói cập nhật.** Tauri xác minh gói cập nhật bằng khóa công khai chuyên dụng. Việc này không thay thế chữ ký Windows Authenticode hoặc công chứng Apple Developer ID; cảnh báo bảo mật khi khởi chạy lần đầu vẫn có thể xuất hiện.
 
-## What's new in v1.9.8
+## Có gì mới trong v1.9.8
 
-- **Keep the ChatGPT answer** A valid captured reply no longer becomes a false send-confirmation error when the matching user-message node is missing. Historical replies and prompt echoes remain excluded.
-- **Read Claude reply bodies** Claude adapter v5 recognizes the CDS assistant reply layout and retains the older selectors. Signed-in compatibility still needs a live retest.
-- **Protect the next turn** Delayed acknowledgements and callbacks from an older turn or reloaded page no longer consume or stop the next reply.
-- **Maintain privacy and dependencies** Diagnostic API-key fields are redacted, vulnerable dependencies are refreshed, and update checks use the current repository.
+- **Giữ lại câu trả lời ChatGPT.** Phản hồi hợp lệ đã thu thập không còn bị báo nhầm là lỗi xác nhận gửi khi thiếu nút của tin nhắn người dùng tương ứng. Phản hồi cũ và nội dung lặp lại từ câu lệnh vẫn bị loại trừ.
+- **Đọc nội dung phản hồi Claude.** Bộ điều hợp Claude v5 nhận diện bố cục phản hồi trợ lý CDS và vẫn giữ các bộ chọn cũ. Khả năng tương thích khi đã đăng nhập vẫn cần được kiểm tra trực tiếp.
+- **Bảo vệ lượt tiếp theo.** Xác nhận đến trễ và lệnh gọi lại từ lượt cũ hoặc trang đã tải lại không còn làm tiêu thụ hay dừng phản hồi tiếp theo.
+- **Duy trì quyền riêng tư và các phần phụ thuộc.** Các trường API key trong dữ liệu chẩn đoán được che đi, các phần phụ thuộc có lỗ hổng được cập nhật và kiểm tra cập nhật dùng kho mã hiện tại.
 
-Install the desktop update to receive the engine and bridge repairs; refreshing adapters alone is insufficient. Windows and Apple Silicon launch/login retests remain pending.
+Cài bản cập nhật máy tính để nhận các bản sửa trong bộ máy và cầu nối; chỉ làm mới bộ điều hợp là chưa đủ. Việc kiểm tra lại khởi chạy/đăng nhập trên Windows và Apple Silicon vẫn đang chờ.
 
-[v1.9.8 release notes](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8)
+[Ghi chú phát hành v1.9.8](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8)
 
-## What's new in v1.9.6
+## Có gì mới trong v1.9.6
 
-- **ChatGPT's Chat/Work layout.** Some ChatGPT accounts now get a newer page layout without the markers the app used to follow a conversation. The app now confirms the send from your message bubble, reads only the final answer, and waits for the answer's action row before finishing. Controls on your own message never count as a finished answer.
-- **Signed-out Grok shows Sign in.** Anonymous grok.com shows Sign in / Sign up as links and keeps its send button, so the pane used to say Ready. It now shows Sign in, both on the homepage and on Grok's sign-up paywall after a send.
-- **ChatGPT's newer composer.** ChatGPT's ProseMirror composer is recognized for input and Ready.
-- **A replaced page fails the step.** A step waiting on a provider now fails when that provider's page is replaced mid-turn, instead of silently waiting out the timeout. Detection is a new bootId. The prompt is not re-sent to the replacement page, because a re-send could double-send if the original send had landed.
-- **Composer fill is measured.** Advisory `STATUS_REPORT` fields `fill`, `fillChars`, and `fillMs` carry character counts only. Prompt text never goes into the payload or the event log.
-- **ChatGPT replies reach the app.** When ChatGPT replaces your message with a collapsed turn, the anchor that capture was pinned to leaves the page. Capture now keeps the adopted anchor, ignores a detached one, and can read a reply with no anchor once generation has been seen. A reply finished on screen no longer waits out the step timeout.
-- **Meta send and receive confirmed.** A Windows run on v1.9.3 completed two roundtable speeches through Meta AI. Stop, new-session reset, and profile persistence are still unverified.
-- **Meta login is recognized.** A visible, editable composer counts as logged in, even if a login button or inert placeholder is still on the page.
-- **Meta login stays in the pane.** Facebook and Instagram sign-in complete inside the app. A login in another browser cannot return to the isolated Meta profile.
-- **Grok Heavy resume timers.** If Grok restores its stop control and continues generating without changing the intermediate answer, stale quiet timers are cancelled and the app waits for generation to finish again.
-- **Selectable AI services.** Enable at least two services from the twelve-provider catalog. Meta AI is enabled by default; Claude is the default standby. Choose the active connections used in every workflow: Debate, Consult, and Coding include extra selections as contributors, while Roundtable and Brainstorm give every selected AI a turn in each round.
-- **Portrait and diagnostics.** Meta AI has its own portrait. Event log and debug bundle label it Meta AI without storing prompts or replies.
+- **Bố cục Chat/Work của ChatGPT.** Một số tài khoản ChatGPT hiện dùng bố cục trang mới không có các dấu mốc ứng dụng từng dựa vào để theo dõi hội thoại. Ứng dụng nay xác nhận đã gửi qua bong bóng tin nhắn của bạn, chỉ đọc câu trả lời cuối cùng và chờ hàng nút thao tác của câu trả lời trước khi hoàn tất. Các nút trên tin nhắn của bạn không bao giờ được xem là dấu hiệu câu trả lời đã xong.
+- **Grok hiển thị Sign in khi chưa đăng nhập.** Trang grok.com ẩn danh hiển thị Sign in / Sign up dưới dạng liên kết và vẫn có nút gửi, nên trước đây khung thường báo Ready. Giờ đây khung hiển thị Sign in cả trên trang chủ lẫn trang yêu cầu đăng ký của Grok sau khi gửi.
+- **Khung soạn thảo ChatGPT mới hơn.** Khung soạn thảo ProseMirror của ChatGPT được nhận diện khi nhập nội dung và xác định trạng thái Ready.
+- **Trang bị thay thế sẽ làm bước hiện tại thất bại.** Bước đang chờ nhà cung cấp sẽ báo lỗi nếu trang của nhà cung cấp bị thay giữa lượt, thay vì âm thầm chờ hết thời gian. Việc phát hiện dựa trên `bootId` mới. Câu lệnh không được gửi lại trang thay thế vì thao tác đó có thể gửi trùng nếu lần gửi ban đầu đã thành công.
+- **Đo lường thao tác điền khung soạn thảo.** Các trường thông tin `STATUS_REPORT` gồm `fill`, `fillChars` và `fillMs` chỉ chứa số lượng ký tự. Nội dung câu lệnh không bao giờ được đưa vào tải dữ liệu hoặc nhật ký sự kiện.
+- **Chuyển phản hồi ChatGPT về ứng dụng.** Khi ChatGPT thay tin nhắn của bạn bằng một lượt hội thoại thu gọn, điểm neo mà quá trình thu thập dựa vào sẽ biến mất khỏi trang. Việc thu thập nay giữ điểm neo đã nhận, bỏ qua điểm neo đã tách khỏi trang và có thể đọc phản hồi không có điểm neo sau khi đã phát hiện quá trình tạo nội dung. Phản hồi đã hoàn tất trên màn hình không còn phải chờ hết thời gian của bước.
+- **Đã xác nhận gửi và nhận qua Meta.** Một lượt chạy Windows trên v1.9.3 đã hoàn tất hai lượt phát biểu bàn tròn qua Meta AI. Việc dừng, đặt lại phiên mới và duy trì hồ sơ vẫn chưa được xác minh.
+- **Nhận diện trạng thái đăng nhập Meta.** Khung soạn thảo hiển thị và có thể chỉnh sửa được tính là đã đăng nhập, kể cả khi trang vẫn còn nút đăng nhập hoặc chỗ giữ chỗ không hoạt động.
+- **Đăng nhập Meta diễn ra ngay trong khung.** Có thể hoàn tất đăng nhập Facebook và Instagram ngay trong ứng dụng. Đăng nhập bằng trình duyệt khác không thể chuyển về hồ sơ Meta biệt lập.
+- **Bộ hẹn giờ tiếp tục của Grok Heavy.** Nếu Grok khôi phục nút dừng và tiếp tục tạo nội dung mà không đổi câu trả lời trung gian, bộ hẹn giờ chờ cũ sẽ bị hủy và ứng dụng lại chờ quá trình tạo nội dung kết thúc.
+- **Chọn dịch vụ AI.** Bật ít nhất hai dịch vụ trong danh mục mười hai nhà cung cấp. Meta AI được bật mặc định; Claude là dịch vụ dự phòng mặc định. Chọn các kết nối hoạt động cho mỗi quy trình: Debate, Consult và Coding bổ sung các lựa chọn khác làm bên đóng góp; Roundtable và Brainstorm cho mỗi AI được chọn một lượt trong từng vòng.
+- **Biểu trưng và chẩn đoán.** Meta AI có biểu trưng riêng. Nhật ký sự kiện và gói gỡ lỗi ghi nhãn Meta AI mà không lưu câu lệnh hoặc câu trả lời.
 
-Read the [release notes](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.6).
+Xem [ghi chú phát hành v1.9.6](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.6).
 
-## Desktop or browser extension?
+## Ứng dụng máy tính hay tiện ích trình duyệt?
 
-| | **Desktop (this project)** | [**Browser extension**](https://ted-h-com.github.io/multi-ai-chat/) |
+| | **Ứng dụng máy tính (dự án này)** | [**Tiện ích trình duyệt**](https://ted-h-com.github.io/multi-ai-chat/) |
 |---|---|---|
-| Best for | Complete guided workflows, focused live-provider view, local sessions, snapshots/replay, and local text files | Lightweight use inside Chrome with existing provider tabs |
-| Runtime | Tauri app with one isolated local profile per provider | Chrome Side Panel plus normal browser tabs |
-| Install | Windows, Apple Silicon macOS, or Linux release | [Chrome Web Store](https://chromewebstore.google.com/detail/multi-ai-chat/nomhpmmhkmolkmpkjfeainjoifkipdah), with automatic approved updates |
-| Shared core | Zero API keys, real signed-in provider pages, and multi-provider collaboration | Zero API keys, real signed-in provider pages, and multi-provider collaboration |
+| Phù hợp nhất với | Quy trình có hướng dẫn đầy đủ, xem trực tiếp nhà cung cấp tập trung, phiên cục bộ, chụp trạng thái/phát lại và tệp văn bản cục bộ | Sử dụng gọn nhẹ trong Chrome với các thẻ nhà cung cấp hiện có |
+| Môi trường chạy | Ứng dụng Tauri với một hồ sơ cục bộ biệt lập cho mỗi nhà cung cấp | Thanh bên Chrome cùng các thẻ trình duyệt thông thường |
+| Cài đặt | Bản phát hành cho Windows, macOS Apple Silicon hoặc Linux | [Chrome Web Store](https://chromewebstore.google.com/detail/multi-ai-chat/nomhpmmhkmolkmpkjfeainjoifkipdah), tự động cập nhật các bản đã được phê duyệt |
+| Nền tảng chung | Không cần API key, dùng trang nhà cung cấp đã đăng nhập thật và hỗ trợ cộng tác nhiều nhà cung cấp | Không cần API key, dùng trang nhà cung cấp đã đăng nhập thật và hỗ trợ cộng tác nhiều nhà cung cấp |
 
-Choose Desktop when you want a dedicated workspace and the full local workflow toolset. Choose the extension when you prefer to remain entirely inside Chrome.
+Chọn ứng dụng máy tính nếu bạn muốn có không gian làm việc riêng và đầy đủ công cụ quy trình cục bộ. Chọn tiện ích nếu bạn muốn làm việc hoàn toàn trong Chrome.
 
-## What the desktop edition includes
+## Tính năng của bản ứng dụng máy tính
 
-- **One question, coordinated answers.** Send to selected providers in parallel or let a structured workflow pass results between assigned roles.
-- **Reliable background automation.** Provider panes keep working when not focused; rejected back-to-back sends retry once and permanent failures surface clearly.
-- **Conversation-first workspace.** The transcript can expand across the window, while provider chips keep the live page and current reading position easy to identify.
-- **Six presets, five stable modes.** Free, Debate, Consult, Coding, Roundtable, and the additional Brainstorm preset built on the frozen workflow runtime.
-- **Configurable roles.** Four-role defaults assign Meta AI, ChatGPT, Gemini, and Grok once each. Sequential roles may reuse a provider; roles that run in parallel must remain distinct.
-- **Provider selection.** Checkboxes enable or disable catalog services; one enabled service remains on standby. Profiles stay saved, while targets and roles repair to active providers.
-- **Local continuity.** Start a clean conversation or reopen up to 30 locally stored transcripts. Restored follow-ups receive bounded context from that same session only.
-- **Readable, faithful output.** Safe semantic Markdown supports headings, nested lists, links, quotes, fenced code, and scrollable tables while preserving math source. Image-only ChatGPT responses can also complete.
-- **Reproducible work.** Opt-in snapshots with frozen privacy tiers, replay, checkpoints, Markdown export, provider diagnostics, and a 2,000-event deduplicated in-memory log remain available.
-- **English and Vietnamese interface.** Switch between English and Tiếng Việt in Settings. Auto response language follows an explicit request, then the current question and conversation, using the selected interface language only as fallback.
-- **Agent-ready source launch.** Local agents can use explicit lifecycle commands to audit prerequisites and launch the source app without building an installer.
+- **Một câu hỏi, phối hợp nhiều câu trả lời.** Gửi đến các nhà cung cấp đã chọn song song hoặc để quy trình có cấu trúc chuyển kết quả giữa các vai trò được giao.
+- **Tự động hóa nền đáng tin cậy.** Các khung nhà cung cấp tiếp tục hoạt động khi không được chọn; thao tác gửi liên tiếp bị từ chối sẽ được thử lại một lần và lỗi không thể khắc phục được hiển thị rõ ràng.
+- **Không gian làm việc ưu tiên hội thoại.** Bản ghi hội thoại có thể mở rộng toàn cửa sổ; các thẻ nhà cung cấp giúp dễ nhận biết trang đang hoạt động và vị trí đọc hiện tại.
+- **Sáu cấu hình sẵn, năm chế độ ổn định.** Gồm Free, Debate, Consult, Coding, Roundtable và cấu hình Brainstorm bổ sung, vận hành trên bộ máy quy trình đã đóng băng.
+- **Vai trò có thể cấu hình.** Cấu hình mặc định có bốn vai trò, lần lượt gán Meta AI, ChatGPT, Gemini và Grok. Các vai trò chạy tuần tự có thể dùng lại nhà cung cấp; vai trò chạy song song phải dùng các nhà cung cấp riêng biệt.
+- **Chọn nhà cung cấp.** Dùng hộp chọn để bật hoặc tắt dịch vụ trong danh mục; luôn có một dịch vụ đã bật ở trạng thái chờ. Hồ sơ vẫn được lưu, còn đích gửi và vai trò sẽ được điều chỉnh để dùng các nhà cung cấp đang hoạt động.
+- **Tiếp nối cục bộ.** Bắt đầu hội thoại mới hoặc mở lại tối đa 30 bản ghi được lưu cục bộ. Các lượt tiếp theo được khôi phục chỉ nhận ngữ cảnh giới hạn từ chính phiên đó.
+- **Đầu ra dễ đọc, giữ nguyên ý nghĩa.** Markdown ngữ nghĩa an toàn hỗ trợ tiêu đề, danh sách lồng nhau, liên kết, trích dẫn, khối mã và bảng có thể cuộn, đồng thời giữ nguyên mã nguồn công thức toán. Phản hồi chỉ có hình ảnh từ ChatGPT cũng có thể hoàn tất.
+- **Công việc có thể tái lập.** Vẫn có chụp trạng thái tự chọn với các mức quyền riêng tư cố định, phát lại, điểm kiểm tra, xuất Markdown, chẩn đoán nhà cung cấp và nhật ký trong bộ nhớ đã loại trùng tối đa 2.000 sự kiện.
+- **Giao diện tiếng Anh và tiếng Việt.** Chuyển giữa English và Tiếng Việt trong Cài đặt. Ngôn ngữ phản hồi tự động ưu tiên yêu cầu rõ ràng, sau đó xét câu hỏi hiện tại và hội thoại; ngôn ngữ giao diện chỉ là lựa chọn dự phòng.
+- **Khởi chạy mã nguồn sẵn sàng cho tác nhân.** Tác nhân cục bộ có thể dùng các lệnh vòng đời tường minh để kiểm tra điều kiện tiên quyết và khởi chạy ứng dụng từ mã nguồn mà không cần tạo bộ cài.
 
-## Workflows
+## Quy trình
 
-| Preset | Flow | Good for |
+| Cấu hình | Luồng xử lý | Phù hợp với |
 |---|---|---|
-| **Free** | Selected providers answer in parallel | Fast comparison and image prompts |
-| **Debate** | Selected AIs fill Pro → Con → Judge → Synthesis; others contribute first | Stress-testing a decision or argument |
-| **Consult** | Two independent answers plus other selected AIs → Review → Final answer | Research and second opinions |
-| **Coding** | Selected AIs fill the eight core steps; others contribute to planning | Structured software planning and review |
-| **Roundtable** | 5 rounds × every selected AI | Slow, adversarial convergence on difficult questions |
-| **Brainstorm** | 12 rounds × every selected AI across five phases | Full-context ideation, a balanced portfolio, and concrete experiments |
+| **Free** | Các nhà cung cấp được chọn trả lời song song | So sánh nhanh và câu lệnh có hình ảnh |
+| **Debate** | Các AI được chọn đảm nhiệm Luận điểm → Phản đề → Phán xét → Tổng hợp; các AI khác đóng góp trước | Kiểm tra độ vững chắc của quyết định hoặc lập luận |
+| **Consult** | Hai câu trả lời độc lập cùng các AI được chọn khác → Rà soát → Câu trả lời cuối | Nghiên cứu và xin ý kiến thứ hai |
+| **Coding** | Các AI được chọn thực hiện tám bước cốt lõi; các AI khác góp ý cho việc lập kế hoạch | Lập kế hoạch và rà soát phần mềm có cấu trúc |
+| **Roundtable** | 5 vòng × mọi AI được chọn | Từng bước thống nhất qua phản biện về câu hỏi khó |
+| **Brainstorm** | 12 vòng × mọi AI được chọn qua năm giai đoạn | Lên ý tưởng với đầy đủ ngữ cảnh, danh mục cân bằng và thử nghiệm cụ thể |
 
-Choose the participating connections with the provider chips below the workflow cards. Structured workflows preflight every selected participant; if one is unavailable, the app identifies it and lets you open/login, change the selection, or choose another mode before running. Consult requires at least two selected AIs. Standard structured workflows stop on a persistent provider error. Brainstorm instead pauses for an explicit Retry, Skip, or Cancel choice.
+Chọn các kết nối tham gia bằng thẻ nhà cung cấp bên dưới thẻ quy trình. Quy trình có cấu trúc kiểm tra trước mọi thành phần đã chọn; nếu dịch vụ nào không khả dụng, ứng dụng sẽ nêu rõ và cho phép bạn mở/đăng nhập, đổi lựa chọn hoặc chọn chế độ khác trước khi chạy. Consult yêu cầu ít nhất hai AI được chọn. Các quy trình có cấu trúc thông thường sẽ dừng khi gặp lỗi nhà cung cấp kéo dài. Brainstorm thay vào đó tạm dừng để bạn chọn Retry, Skip hoặc Cancel.
 
-Brainstorm is intentionally heavy: it runs 12 turns per selected AI, so more participants increase both total contributions and run time. The default four-AI selection produces 48 contributions and takes roughly **45 to 90 minutes**; ensure every selected provider session is authenticated. Its recovery path has automated coverage; v1.9.6 does not add a new real-account ChatGPT↔Grok slow-handoff check.
+Brainstorm được thiết kế để chạy nhiều: mỗi AI được chọn thực hiện 12 lượt, vì vậy càng nhiều thành phần thì tổng số đóng góp và thời gian chạy càng tăng. Cấu hình mặc định gồm bốn AI tạo ra 48 đóng góp và mất khoảng **45 đến 90 phút**; hãy bảo đảm mọi phiên nhà cung cấp đã chọn đều được xác thực. Luồng khôi phục đã có kiểm thử tự động; v1.9.6 chưa bổ sung kiểm tra bàn giao chậm ChatGPT↔Grok bằng tài khoản thực.
 
-After a workflow finishes, continue from the bottom composer to keep the same app conversation. Choose **New conversation** for clean session context.
+Sau khi quy trình kết thúc, tiếp tục từ khung soạn thảo phía dưới để giữ nguyên hội thoại trong ứng dụng. Chọn **New conversation** để bắt đầu với ngữ cảnh phiên mới.
 
-## Privacy and security
+## Quyền riêng tư và bảo mật
 
-- No API keys, Multi-AI Chat account, telemetry, analytics, or conversation backend.
-- Prompts go directly to the provider pages you select. Provider services still receive and process them under their own policies.
-- Each provider's cookies and browser profile remain under local app data and are never copied into snapshots or diagnostics.
-- Remote provider webviews are untrusted and receive **zero Tauri permissions**. Only the bundled local control pane can call app commands.
-- Optional adapter updates are data-only JSON, schema-validated, and cannot expand the provider/login/SSO URL scopes bundled with the app.
-- Snapshots are opt-in and local, with the shipped `metadata-only`, `hashes`, `prompt-text`, and `full-local` privacy tiers. There is no automatic full-conversation upload or sharing channel. The updater checks public release metadata and downloads signed packages; it does not send conversations or provider credentials.
-- Debug bundles, Markdown exports, and share/publish actions run only after an explicit user action. Adapter diagnostics exclude page text, input values, cookies, storage, URL queries, and fragments.
+- Không cần API key, tài khoản Multi-AI Chat; không có đo lường từ xa, phân tích dữ liệu hay máy chủ lưu hội thoại.
+- Câu lệnh được gửi trực tiếp đến trang nhà cung cấp bạn chọn. Các dịch vụ nhà cung cấp vẫn nhận và xử lý nội dung theo chính sách của họ.
+- Cookie và hồ sơ trình duyệt của từng nhà cung cấp được lưu trong dữ liệu cục bộ của ứng dụng, không bao giờ được sao chép vào ảnh chụp trạng thái hoặc dữ liệu chẩn đoán.
+- WebView nhà cung cấp từ xa không đáng tin cậy và không được cấp **bất kỳ quyền Tauri nào**. Chỉ khung điều khiển cục bộ được đóng gói mới có thể gọi lệnh ứng dụng.
+- Bản cập nhật bộ điều hợp tùy chọn chỉ chứa dữ liệu JSON, được xác thực theo lược đồ và không thể mở rộng phạm vi URL nhà cung cấp/đăng nhập/SSO đã đóng gói cùng ứng dụng.
+- Ảnh chụp trạng thái là tùy chọn, lưu cục bộ với các mức quyền riêng tư đi kèm: `metadata-only`, `hashes`, `prompt-text` và `full-local`. Không tự động tải lên toàn bộ hội thoại hay có kênh chia sẻ. Trình cập nhật kiểm tra thông tin bản phát hành công khai và tải gói đã ký; không gửi hội thoại hoặc thông tin xác thực nhà cung cấp.
+- Gói gỡ lỗi, bản xuất Markdown và thao tác chia sẻ/phát hành chỉ chạy sau khi người dùng chủ động yêu cầu. Chẩn đoán bộ điều hợp không chứa văn bản trang, giá trị đã nhập, cookie, dữ liệu lưu trữ, truy vấn hay phân mảnh URL.
 
-Report vulnerabilities privately through [SECURITY.md](./SECURITY.md); never put cookies, tokens, account data, conversations, provider HTML, or local profile files in a public issue. Provider automation regressions can use the **Adapter broken** issue form after you review the in-app diagnostic preview.
+Báo cáo lỗ hổng một cách riêng tư qua [SECURITY.md](./SECURITY.md); không bao giờ đăng cookie, token, dữ liệu tài khoản, hội thoại, HTML của nhà cung cấp hoặc tệp hồ sơ cục bộ trong issue công khai. Nếu tính năng tự động hóa nhà cung cấp bị lỗi, hãy xem trước dữ liệu chẩn đoán trong ứng dụng rồi dùng biểu mẫu issue **Adapter broken**.
 
-## Known limits and verification status
+## Giới hạn đã biết và trạng thái kiểm chứng
 
-- Provider sites can change without notice. A DOM or login-flow change may temporarily break automatic input, send, or completion detection until an adapter update ships.
-- Provider accounts, subscriptions, quotas, regional availability, terms, and security challenges still apply. The app neither automates nor bypasses them. Claude requires an authenticated account; Gemini may require system-browser guidance for a Google `/sorry` block; Grok challenges must be solved manually in its pane.
-- **Windows x64** has verified packaged launch evidence, but artifacts are unsigned and can trigger SmartScreen.
-- **macOS Apple Silicon** is partially verified. The DMG is ad-hoc signed and not notarized; an earlier real-device report opened the app and logged into ChatGPT, Claude, and Gemini, while Grok remained on Cloudflare. Current Grok recovery still needs a live Apple Silicon retest. There is no Intel artifact.
-- **Linux x86_64** packaging is CI-verified only; there is no current maintainer real-device launch report.
-- The v1.9.6 changes have automated coverage only and have not been retested live. No Chat/Work account was available, and no signed-in Grok page was captured live, so the next live check is a Chat/Work account sending one prompt automatically and a signed-in Grok pane staying Ready. Installed apps pick up the Grok and ChatGPT adapter updates through the adapter update (at startup and every six hours) since 2026-09-30, but the ChatGPT Chat/Work engine changes need v1.9.6. A provider engine that goes silent or wedges while its page is never replaced still waits out the 10-minute inactivity window and the 60-minute absolute cap. Meta stays on `inputStrategy: "default"`. Meta stop, new-session reset, and profile persistence remain unverified, and Grok Heavy was not exercised. Prior Windows packaged-launch evidence, the earlier Apple Silicon ChatGPT/Claude/Gemini login report (Grok remained on Cloudflare), and Linux CI-only packaging remain the current record. There is no new Windows, macOS, or Linux launch check for v1.9.6.
-- Meta AI guest, email/mobile, or Facebook/Instagram sign-in must finish in the Meta pane. A login in another browser cannot return to the app.
-- Snapshots/replay/checkpoints are compatibility-maintained in their shipped form. The updater is for installed Windows and macOS builds; portable Windows copies remain manual-update only. Beyond the experimental Meta AI standby, there is no marketplace, graph editor, further provider expansion, new persistence schema, embedded terminal agent, telemetry roadmap, or Developer ID/notarization program planned for this feature-frozen edition.
+- Trang nhà cung cấp có thể thay đổi mà không báo trước. Thay đổi DOM hoặc luồng đăng nhập có thể tạm thời làm hỏng thao tác nhập, gửi hoặc phát hiện hoàn tất tự động cho đến khi phát hành bản cập nhật bộ điều hợp.
+- Tài khoản, gói đăng ký, hạn mức, khả năng cung cấp theo khu vực, điều khoản và thử thách bảo mật của nhà cung cấp vẫn được áp dụng. Ứng dụng không tự động hóa hoặc vượt qua các giới hạn này. Claude yêu cầu tài khoản đã xác thực; Gemini có thể cần hướng dẫn mở trình duyệt hệ thống khi gặp trang chặn Google `/sorry`; thử thách của Grok phải được giải quyết thủ công trong khung của nó.
+- **Windows x64** đã có bằng chứng khởi chạy gói đã xác minh, nhưng các gói chưa được ký và có thể kích hoạt cảnh báo SmartScreen.
+- **macOS Apple Silicon** mới được xác minh một phần. DMG được ký ad-hoc nhưng chưa công chứng; báo cáo thử nghiệm trên thiết bị trước đây cho biết ứng dụng mở được và đăng nhập ChatGPT, Claude, Gemini, còn Grok vẫn ở Cloudflare. Khả năng khôi phục Grok hiện tại vẫn cần kiểm tra trực tiếp trên Apple Silicon. Không có gói Intel.
+- **Linux x86_64** mới chỉ được xác minh đóng gói bằng CI; chưa có báo cáo gần đây của người duy trì về khởi chạy trên thiết bị thực.
+- Các thay đổi v1.9.6 mới chỉ có kiểm thử tự động, chưa được kiểm tra trực tiếp lại. Không có tài khoản Chat/Work để thử và cũng chưa ghi nhận trực tiếp trang Grok đã đăng nhập; lần kiểm tra tiếp theo cần dùng tài khoản Chat/Work gửi tự động một câu lệnh và xác nhận khung Grok đã đăng nhập vẫn ở trạng thái Ready. Kể từ 2026-09-30, ứng dụng đã cài nhận bản cập nhật bộ điều hợp Grok và ChatGPT khi khởi động và mỗi sáu giờ; tuy nhiên, các thay đổi bộ máy Chat/Work của ChatGPT cần v1.9.6. Nếu bộ máy nhà cung cấp im lặng hoặc bị treo mà trang không bị thay thế, ứng dụng vẫn chờ hết giới hạn không hoạt động 10 phút và giới hạn tuyệt đối 60 phút. Meta tiếp tục dùng `inputStrategy: "default"`. Việc dừng Meta, đặt lại phiên mới và duy trì hồ sơ vẫn chưa được xác minh; Grok Heavy cũng chưa được thử. Hồ sơ hiện tại vẫn gồm bằng chứng khởi chạy gói Windows trước đó, báo cáo đăng nhập ChatGPT/Claude/Gemini trên Apple Silicon (Grok vẫn ở Cloudflare) và đóng gói Linux chỉ qua CI. Chưa có kiểm tra khởi chạy mới trên Windows, macOS hoặc Linux cho v1.9.6.
+- Đăng nhập Meta AI bằng khách, email/điện thoại hoặc Facebook/Instagram phải hoàn tất trong khung Meta. Đăng nhập ở trình duyệt khác không thể chuyển về ứng dụng.
+- Ảnh chụp trạng thái/phát lại/điểm kiểm tra được duy trì để tương thích theo dạng đã phát hành. Trình cập nhật dành cho bản Windows và macOS đã cài; bản Windows portable vẫn chỉ cập nhật thủ công. Ngoài chế độ chờ Meta AI thử nghiệm, phiên bản đã đóng băng tính năng này không có kế hoạch xây dựng chợ tiện ích, trình chỉnh sửa đồ thị, mở rộng thêm nhà cung cấp, lược đồ lưu trữ mới, tác nhân terminal nhúng, lộ trình đo lường từ xa hay chương trình Developer ID/công chứng.
 
-See the evidence-based [compatibility matrix](./docs/COMPATIBILITY.md). CI and automated tests are never presented as proof that a live provider account or real desktop device was exercised.
+Xem [ma trận tương thích](./docs/COMPATIBILITY.md) dựa trên bằng chứng. Kết quả CI và kiểm thử tự động không bao giờ được coi là bằng chứng đã thử tài khoản nhà cung cấp trực tiếp hoặc thiết bị máy tính thực.
 
-## Launch from source with a local agent
+## Khởi chạy từ mã nguồn bằng tác nhân cục bộ
 
-Opening or cloning this repository never executes it. Source launch runs only after an explicit lifecycle command and executes the trusted checkout, JavaScript dependency lifecycle scripts, and Rust build scripts/procedural macros, so review the repository first.
+Mở hoặc sao chép kho mã này không tự chạy chương trình. Chỉ khởi chạy từ mã nguồn sau một lệnh vòng đời tường minh; thao tác này sẽ thực thi bản mã nguồn đã được tin cậy, các tập lệnh vòng đời của phần phụ thuộc JavaScript và tập lệnh dựng/macro thủ tục Rust, vì vậy hãy rà soát kho mã trước.
 
-The source-launch interface is platform-neutral and documented in [`docs/AGENT-READY-SOURCE-RELEASE.md`](./docs/AGENT-READY-SOURCE-RELEASE.md) and [`agent-release.json`](./agent-release.json). It can be followed by a local agent with shell access:
+Giao diện khởi chạy mã nguồn không phụ thuộc nền tảng và được mô tả trong [`docs/AGENT-READY-SOURCE-RELEASE.md`](./docs/AGENT-READY-SOURCE-RELEASE.md) cùng [`agent-release.json`](./agent-release.json). Tác nhân cục bộ có quyền truy cập shell có thể làm theo hướng dẫn:
 
-The lifecycle commands may install only locked project dependencies, build generated code, and start `tauri dev` with the isolated DEV configuration and updater disabled. They never install/remove host toolchains or global packages, change `PATH` or security settings, build a release installer, read provider credentials, upload receipts, or roll back host changes. Remote/cloud agents cannot display the GUI on your computer. There is intentionally no Docker lane.
+Các lệnh vòng đời chỉ có thể cài đặt phần phụ thuộc dự án đã khóa phiên bản, tạo mã sinh tự động và khởi chạy `tauri dev` với cấu hình DEV biệt lập, tắt trình cập nhật. Chúng không bao giờ cài/gỡ bộ công cụ trên máy chủ hoặc gói toàn cục, thay đổi `PATH` hay cài đặt bảo mật, tạo bộ cài phát hành, đọc thông tin xác thực nhà cung cấp, tải biên nhận lên hoặc hoàn tác thay đổi trên máy chủ. Tác nhân từ xa/đám mây không thể hiển thị giao diện đồ họa trên máy tính của bạn. Cố ý không hỗ trợ luồng Docker.
 
-Common prerequisites are **Node.js ^22.13.0 || >=24.0.0**, pnpm/Corepack, stable Rust, and the [Tauri 2 platform prerequisites](https://v2.tauri.app/start/prerequisites/). The first Rust build can take several minutes. The versioned contract is in [`agent-release.json`](./agent-release.json) and [`docs/AGENT-READY-SOURCE-RELEASE.md`](./docs/AGENT-READY-SOURCE-RELEASE.md).
+Các điều kiện tiên quyết thông thường gồm **Node.js ^22.13.0 || >=24.0.0**, pnpm/Corepack, Rust stable và [các điều kiện tiên quyết của Tauri 2](https://v2.tauri.app/start/prerequisites/). Lần dựng Rust đầu tiên có thể mất vài phút. Hợp đồng theo phiên bản được ghi trong [`agent-release.json`](./agent-release.json) và [`docs/AGENT-READY-SOURCE-RELEASE.md`](./docs/AGENT-READY-SOURCE-RELEASE.md).
 
-## Development
+## Phát triển
 
-The control pane architecture is divided into three primary modules. See the [API Reference](./docs/API_REFERENCE.md) for detailed specifications, parameter types, and developer usage examples. Examples in the API reference assume a module running directly under `src/`.
+Kiến trúc khung điều khiển được chia thành ba mô-đun chính. Xem [Tài liệu tham khảo API](./docs/API_REFERENCE.md) để biết thông số chi tiết, kiểu tham số và ví dụ sử dụng dành cho nhà phát triển. Các ví dụ trong tài liệu giả định mô-đun chạy trực tiếp bên dưới `src/`.
 
-### 1. Host API (`src/host`)
-The `host` module provides a secure, typed proxy bridging the React frontend to the Tauri backend. It is the **only** module authorized to call `invoke` and `listen`.
-- Controls webview lifecycles (create, destroy, show, hide, dock).
-- Dispatches raw commands directly to providers (e.g., `host.provider.send`, `host.provider.fill`, `host.provider.newSession`).
-- Reads configuration from the local `settings.json` via Tauri.
+### 1. API máy chủ (`src/host`)
+Mô-đun `host` cung cấp proxy an toàn, có kiểu dữ liệu, kết nối giao diện React với backend Tauri. Đây là mô-đun **duy nhất** được phép gọi `invoke` và `listen`.
+- Điều khiển vòng đời WebView (tạo, hủy, hiện, ẩn, ghim).
+- Gửi lệnh thô trực tiếp đến nhà cung cấp (ví dụ: `host.provider.send`, `host.provider.fill`, `host.provider.newSession`).
+- Đọc cấu hình từ `settings.json` cục bộ thông qua Tauri.
 
-### 2. Automation Bridge (`src/bridge`)
-The `bridge` module manages the internal message bus and asynchronous communication with isolated provider webviews.
-- Ingests native `document.title` events (lightweight STATUS_REPORT hints).
-- Executes polling mechanisms (`startBridgePull`) to retrieve authoritative payloads via callbacks (`RESPONSE_CHUNK` and `RESPONSE_DONE`).
-- Distributes internal React state updates securely, stripping any embedded policies to protect downstream prompts.
+### 2. Cầu nối tự động hóa (`src/bridge`)
+Mô-đun `bridge` quản lý bus thông điệp nội bộ và giao tiếp bất đồng bộ với các WebView nhà cung cấp biệt lập.
+- Tiếp nhận sự kiện `document.title` gốc (gợi ý STATUS_REPORT gọn nhẹ).
+- Thực hiện cơ chế thăm dò (`startBridgePull`) để lấy tải dữ liệu có thẩm quyền qua các lệnh gọi lại (`RESPONSE_CHUNK` và `RESPONSE_DONE`).
+- Phân phối an toàn các cập nhật trạng thái React nội bộ, loại bỏ mọi chính sách được nhúng để bảo vệ các câu lệnh ở bước tiếp theo.
 
-### 3. Workflow Engine (`src/workflow`)
-The `workflow` module orchestrates all multi-provider interactions through `runWorkflow` and its underlying graph-based executor.
-- Enforces strict sequential or parallel dependency chains (Free, Debate, Consult, Coding, Roundtable, Brainstorm).
-- Injects standard human-confirm checkpoints (`FILL_DRAFT`) between automated turns.
-- Generates and writes `ExecutionSnapshot` records to disk for the Replay timeline and diagnostics bundle.
+### 3. Bộ máy quy trình (`src/workflow`)
+Mô-đun `workflow` điều phối mọi tương tác nhiều nhà cung cấp thông qua `runWorkflow` và bộ thực thi dạng đồ thị bên dưới.
+- Áp dụng nghiêm ngặt chuỗi phụ thuộc tuần tự hoặc song song (Free, Debate, Consult, Coding, Roundtable, Brainstorm).
+- Chèn các điểm kiểm tra yêu cầu người dùng xác nhận (`FILL_DRAFT`) giữa những lượt tự động.
+- Tạo và ghi bản ghi `ExecutionSnapshot` xuống đĩa cho dòng thời gian Replay và gói chẩn đoán.
 
 ```sh
-corepack enable # only if pnpm is unavailable
+corepack enable # chỉ khi pnpm chưa khả dụng
 pnpm install --frozen-lockfile
 pnpm verify
 pnpm tauri:dev
 ```
 
-Useful lifecycle checks:
+Các lệnh kiểm tra vòng đời hữu ích:
 
 ```sh
 node scripts/agent/doctor.mjs --json
@@ -187,20 +187,20 @@ node scripts/agent/status.mjs --json --lines 80
 node scripts/agent/stop.mjs --json
 ```
 
-Only the current run's identity-verified `[MAC_AGENT] READY control-pane` marker means the source app is ready. Runtime state and before/after audit receipts stay in ignored `.agent-runtime/` and are not uploaded automatically. `pnpm tauri build` creates packages for the current platform.
+Chỉ dấu `[MAC_AGENT] READY control-pane` đã xác minh danh tính của lần chạy hiện tại mới cho biết ứng dụng mã nguồn đã sẵn sàng. Trạng thái khi chạy và biên nhận kiểm tra trước/sau được giữ trong `.agent-runtime/` bị bỏ qua và không tự động tải lên. `pnpm tauri build` tạo gói cho nền tảng hiện tại.
 
-Read the [specification](./docs/SPEC.md), [architecture](./docs/ARCHITECTURE.md), [release guide](./docs/RELEASE.md), [source-launch contract](./docs/AGENT-READY-SOURCE-RELEASE.md), and [contributing guide](./CONTRIBUTING.md) before changing behavior. Adapter changes must preserve schema and URL boundaries.
+Trước khi thay đổi hành vi, hãy đọc [đặc tả](./docs/SPEC.md), [kiến trúc](./docs/ARCHITECTURE.md), [hướng dẫn phát hành](./docs/RELEASE.md), [điều khoản khởi chạy mã nguồn](./docs/AGENT-READY-SOURCE-RELEASE.md) và [hướng dẫn đóng góp](./CONTRIBUTING.md). Các thay đổi bộ điều hợp phải giữ nguyên lược đồ và ranh giới URL.
 
-## Project and credits
+## Dự án và ghi nhận đóng góp
 
-MultiAIChat-LongLou is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
+MultiAIChat-LongLou là phần mềm theo giấy phép MIT, do **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) tạo ra và được [AI-Sister.com](https://ai-sister.com) tài trợ.
 
-Contributor thanks:
+Xin cảm ơn những người đóng góp:
 
-- [Rumi-3653](https://github.com/Rumi-3653) contributed the ChatGPT v7 logged-out detector repair in [#78](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/78).
-- [George Ku (`@ufgeorge`)](https://github.com/ufgeorge) reported the provider-limit Brainstorm interruption in [#80](https://github.com/TED-H-com/multi-ai-chat-desktop/issues/80), leading to the v1.8.6 recovery flow.
-- [Dave Tseng (`@DaveTseng2019`)](https://github.com/DaveTseng2019) contributed the `v1.3.1` overlay reliability fix; detailed reproductions and proposals in [#10](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/10), [#11](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/11), and [#12](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/12); serializer regression tests in [#14](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/14); Grok challenge and expanded-focus work in [#39](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/39) and [#40](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/40); and the full-width transcript with scroll-linked provider focus in [#51](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/51).
-- [CE Lin (`@ChingEnLin`)](https://github.com/ChingEnLin) provided the provider-status report in [#41](https://github.com/TED-H-com/multi-ai-chat-desktop/issues/41) and contributed ChatGPT, Gemini, and Grok adapter repairs in [#42](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/42).
-- Windows and macOS users shared reproducible reports and sanitized debug logs that improved first-launch packaging, provider automation, session continuity, and release verification.
+- [Rumi-3653](https://github.com/Rumi-3653) đóng góp bản sửa bộ phát hiện trạng thái chưa đăng nhập ChatGPT v7 trong [#78](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/78).
+- [George Ku (`@ufgeorge`)](https://github.com/ufgeorge) báo lỗi Brainstorm bị gián đoạn do giới hạn nhà cung cấp trong [#80](https://github.com/TED-H-com/multi-ai-chat-desktop/issues/80), dẫn đến luồng khôi phục ở v1.8.6.
+- [Dave Tseng (`@DaveTseng2019`)](https://github.com/DaveTseng2019) đóng góp bản sửa độ tin cậy của lớp phủ ở `v1.3.1`; cung cấp bản tái hiện chi tiết và đề xuất trong [#10](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/10), [#11](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/11) và [#12](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/12); kiểm thử hồi quy bộ tuần tự hóa trong [#14](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/14); cải tiến thử thách Grok và mở rộng vùng lấy nét trong [#39](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/39) và [#40](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/40); cùng bản ghi hội thoại toàn chiều rộng với vùng lấy nét nhà cung cấp liên kết theo thao tác cuộn trong [#51](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/51).
+- [CE Lin (`@ChingEnLin`)](https://github.com/ChingEnLin) cung cấp báo cáo trạng thái nhà cung cấp trong [#41](https://github.com/TED-H-com/multi-ai-chat-desktop/issues/41) và đóng góp bản sửa bộ điều hợp ChatGPT, Gemini và Grok trong [#42](https://github.com/TED-H-com/multi-ai-chat-desktop/pull/42).
+- Người dùng Windows và macOS đã chia sẻ báo cáo có thể tái hiện và nhật ký gỡ lỗi đã làm sạch, giúp cải thiện bộ cài khởi chạy lần đầu, tính năng tự động hóa nhà cung cấp, khả năng tiếp nối phiên và việc xác minh phát hành.
 
-Issues and pull requests are welcome within the frozen maintenance scope. Please use [GitHub Issues](https://github.com/TED-H-com/multi-ai-chat-desktop/issues) for reproducible non-security bugs and maintenance questions.
+Chúng tôi hoan nghênh issue và pull request trong phạm vi bảo trì đã đóng băng tính năng. Hãy dùng [GitHub Issues](https://github.com/TED-H-com/multi-ai-chat-desktop/issues) cho lỗi không liên quan đến bảo mật có thể tái hiện và câu hỏi bảo trì.

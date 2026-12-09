@@ -1,205 +1,205 @@
 ---
 name: receiving-code-review
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: Dùng khi nhận góp ý rà soát mã, trước khi triển khai đề xuất; đặc biệt khi góp ý chưa rõ hoặc đáng ngờ về kỹ thuật. Yêu cầu đánh giá và kiểm chứng nghiêm túc, không đồng tình hình thức hay làm theo mù quáng
 ---
 
-# Code Review Reception
+# Tiếp nhận góp ý rà soát mã
 
-## Overview
+## Tổng quan
 
-Code review requires technical evaluation, not emotional performance.
+Rà soát mã đòi hỏi đánh giá kỹ thuật, không phải phản ứng cảm tính.
 
-**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
+**Nguyên tắc cốt lõi:** Kiểm chứng trước khi triển khai. Hỏi trước khi giả định. Ưu tiên tính đúng đắn về kỹ thuật hơn sự dễ chịu trong giao tiếp.
 
-## The Response Pattern
+## Quy trình phản hồi
 
 ```
-WHEN receiving code review feedback:
+KHI nhận góp ý rà soát mã:
 
-1. READ: Complete feedback without reacting
-2. UNDERSTAND: Restate requirement in own words (or ask)
-3. VERIFY: Check against codebase reality
-4. EVALUATE: Technically sound for THIS codebase?
-5. RESPOND: Technical acknowledgment or reasoned pushback
-6. IMPLEMENT: One item at a time, test each
+1. ĐỌC: Đọc toàn bộ góp ý, chưa vội phản ứng.
+2. HIỂU: Diễn đạt lại yêu cầu bằng lời của mình (hoặc hỏi để làm rõ).
+3. KIỂM CHỨNG: Đối chiếu với trạng thái thực tế của mã nguồn.
+4. ĐÁNH GIÁ: Đề xuất có đúng về kỹ thuật trong chính mã nguồn NÀY không?
+5. PHẢN HỒI: Xác nhận về mặt kỹ thuật hoặc phản biện có lý lẽ.
+6. TRIỂN KHAI: Xử lý từng mục một và kiểm thử mỗi mục.
 ```
 
-## Forbidden Responses
+## Phản hồi bị cấm
 
 **NEVER:**
-- "You're absolutely right!" (explicit instruction-file violation)
-- "Great point!" / "Excellent feedback!" (performative)
-- "Let me implement that now" (before verification)
+- “Bạn hoàn toàn đúng!” (vi phạm rõ ràng tệp chỉ dẫn)
+- “Ý hay!” / “Góp ý tuyệt vời!” (đồng tình hình thức)
+- “Để tôi triển khai ngay” (trước khi kiểm chứng)
 
 **INSTEAD:**
-- Restate the technical requirement
-- Ask clarifying questions
-- Push back with technical reasoning if wrong
-- Just start working (actions > words)
+- Diễn đạt lại yêu cầu kỹ thuật.
+- Đặt câu hỏi để làm rõ.
+- Phản biện bằng lý lẽ kỹ thuật nếu đề xuất không đúng.
+- Bắt tay vào việc — hành động quan trọng hơn lời nói.
 
-## Handling Unclear Feedback
+## Xử lý góp ý chưa rõ
 
 ```
-IF any item is unclear:
-  STOP - do not implement anything yet
-  ASK for clarification on unclear items
+NẾU có mục nào chưa rõ:
+  DỪNG - chưa triển khai bất cứ điều gì
+  HỎI để làm rõ các mục đó
 
-WHY: Items may be related. Partial understanding = wrong implementation.
+LÝ DO: Các mục có thể liên quan với nhau. Hiểu chưa đầy đủ sẽ dẫn đến triển khai sai.
 ```
 
 **Example:**
 ```
-your human partner: "Fix 1-6"
-You understand 1,2,3,6. Unclear on 4,5.
+Người phối hợp: “Sửa các mục 1–6”
+Bạn hiểu các mục 1, 2, 3, 6; chưa rõ mục 4, 5.
 
-❌ WRONG: Implement 1,2,3,6 now, ask about 4,5 later
-✅ RIGHT: "I understand items 1,2,3,6. Need clarification on 4 and 5 before proceeding."
+❌ SAI: Triển khai ngay mục 1, 2, 3, 6 rồi sau đó mới hỏi về mục 4, 5.
+✅ ĐÚNG: “Tôi hiểu các mục 1, 2, 3, 6. Cần làm rõ mục 4 và 5 trước khi tiếp tục.”
 ```
 
-## Source-Specific Handling
+## Xử lý theo nguồn góp ý
 
-### From your human partner
-- **Trusted** - implement after understanding
-- **Still ask** if scope unclear
-- **No performative agreement**
-- **Skip to action** or technical acknowledgment
+### Từ người phối hợp
+- **Đáng tin cậy** — triển khai sau khi đã hiểu.
+- **Vẫn phải hỏi** nếu phạm vi chưa rõ.
+- **Không đồng tình hình thức.**
+- **Chuyển thẳng sang hành động** hoặc xác nhận về mặt kỹ thuật.
 
-### From External Reviewers
+### Từ người rà soát bên ngoài
 ```
-BEFORE implementing:
-  1. Check: Technically correct for THIS codebase?
-  2. Check: Breaks existing functionality?
-  3. Check: Reason for current implementation?
-  4. Check: Works on all platforms/versions?
-  5. Check: Does reviewer understand full context?
+TRƯỚC KHI triển khai:
+  1. Kiểm tra: Có đúng về kỹ thuật trong chính mã nguồn NÀY không?
+  2. Kiểm tra: Có làm hỏng chức năng hiện có không?
+  3. Kiểm tra: Vì sao cách triển khai hiện tại lại như vậy?
+  4. Kiểm tra: Có hoạt động trên mọi nền tảng/phiên bản không?
+  5. Kiểm tra: Người rà soát đã hiểu đầy đủ ngữ cảnh chưa?
 
-IF suggestion seems wrong:
-  Push back with technical reasoning
+NẾU đề xuất có vẻ sai:
+  Phản biện bằng lý lẽ kỹ thuật
 
-IF can't easily verify:
-  Say so: "I can't verify this without [X]. Should I [investigate/ask/proceed]?"
+NẾU không thể kiểm chứng dễ dàng:
+  Hãy nói rõ: “Tôi chưa thể kiểm chứng việc này nếu thiếu [X]. Tôi nên [điều tra/hỏi/tiếp tục] không?”
 
-IF conflicts with your human partner's prior decisions:
-  Stop and discuss with your human partner first
-```
-
-**your human partner's rule:** "External feedback - be skeptical, but check carefully"
-
-## YAGNI Check for "Professional" Features
-
-```
-IF reviewer suggests "implementing properly":
-  grep codebase for actual usage
-
-  IF unused: "This endpoint isn't called. Remove it (YAGNI)?"
-  IF used: Then implement properly
+NẾU mâu thuẫn với quyết định trước đó của người phối hợp:
+  Dừng lại và trao đổi với người phối hợp trước
 ```
 
-**your human partner's rule:** "You and reviewer both report to me. If we don't need this feature, don't add it."
+**Quy tắc của người phối hợp:** “Hãy thận trọng với góp ý bên ngoài, nhưng kiểm tra kỹ.”
 
-## Implementation Order
+## Kiểm tra YAGNI với tính năng “chuyên nghiệp”
 
 ```
-FOR multi-item feedback:
-  1. Clarify anything unclear FIRST
-  2. Then implement in this order:
-     - Blocking issues (breaks, security)
-     - Simple fixes (typos, imports)
-     - Complex fixes (refactoring, logic)
-  3. Test each fix individually
-  4. Verify no regressions
+NẾU người rà soát đề xuất “triển khai cho đúng chuẩn”:
+  Tìm trong mã nguồn xem có nơi nào thực sự sử dụng tính năng đó không.
+
+  NẾU không được dùng: “Không có nơi nào gọi điểm cuối này. Có nên bỏ nó theo YAGNI không?”
+  NẾU có được dùng: Hãy triển khai đầy đủ.
 ```
 
-## When To Push Back
+**Quy tắc của người phối hợp:** “Bạn và người rà soát đều làm việc theo yêu cầu của tôi. Nếu không cần tính năng này thì đừng thêm.”
 
-Push back when:
-- Suggestion breaks existing functionality
-- Reviewer lacks full context
-- Violates YAGNI (unused feature)
-- Technically incorrect for this stack
-- Legacy/compatibility reasons exist
-- Conflicts with your human partner's architectural decisions
+## Thứ tự triển khai
 
-**How to push back:**
-- Use technical reasoning, not defensiveness
-- Ask specific questions
-- Reference working tests/code
-- Involve your human partner if architectural
-
-**If you're uncomfortable pushing back out loud:** Name that tension, then tell your partner about the issue you've seen. They'll appreciate your honesty.
-
-## Acknowledging Correct Feedback
-
-When feedback IS correct:
 ```
-✅ "Fixed. [Brief description of what changed]"
-✅ "Good catch - [specific issue]. Fixed in [location]."
-✅ [Just fix it and show in the code]
-
-❌ "You're absolutely right!"
-❌ "Great point!"
-❌ "Thanks for catching that!"
-❌ "Thanks for [anything]"
-❌ ANY gratitude expression
+VỚI góp ý gồm nhiều mục:
+  1. Trước tiên, làm rõ mọi điểm chưa rõ.
+  2. Sau đó triển khai theo thứ tự:
+     - Lỗi ngăn chặn (hỏng chức năng, bảo mật).
+     - Sửa đổi đơn giản (lỗi chính tả, dòng nhập).
+     - Sửa đổi phức tạp (tái cấu trúc, logic).
+  3. Kiểm thử riêng từng sửa đổi.
+  4. Xác minh không phát sinh hồi quy.
 ```
 
-**Why no thanks:** Actions speak. Just fix it. The code itself shows you heard the feedback.
+## Khi nào cần phản biện
 
-**If you catch yourself about to write "Thanks":** DELETE IT. State the fix instead.
+Hãy phản biện khi:
+- Đề xuất làm hỏng chức năng hiện có.
+- Người rà soát chưa có đầy đủ ngữ cảnh.
+- Đề xuất vi phạm YAGNI (tính năng không được sử dụng).
+- Không đúng về kỹ thuật với nền tảng công nghệ này.
+- Có lý do về mã cũ/tương thích.
+- Mâu thuẫn với quyết định kiến trúc của người phối hợp.
 
-## Gracefully Correcting Your Pushback
+**Cách phản biện:**
+- Dùng lập luận kỹ thuật, không phản ứng phòng thủ.
+- Hỏi câu hỏi cụ thể.
+- Dẫn chiếu kiểm thử/mã nguồn đang hoạt động.
+- Nếu liên quan đến kiến trúc, hãy trao đổi với người phối hợp.
 
-If you pushed back and were wrong:
+**Nếu bạn ngại phản biện trực tiếp:** Hãy nêu rõ sự băn khoăn đó rồi cho người phối hợp biết vấn đề bạn phát hiện. Họ sẽ đánh giá cao sự trung thực.
+
+## Xử lý góp ý đúng
+
+Khi góp ý ĐÚNG:
 ```
-✅ "You were right - I checked [X] and it does [Y]. Implementing now."
-✅ "Verified this and you're correct. My initial understanding was wrong because [reason]. Fixing."
+✅ “Đã sửa. [Mô tả ngắn thay đổi]”
+✅ “Đã phát hiện đúng [vấn đề cụ thể]. Đã sửa tại [vị trí].”
+✅ [Chỉ cần sửa và thể hiện thay đổi trong mã]
 
-❌ Long apology
-❌ Defending why you pushed back
-❌ Over-explaining
+❌ “Bạn hoàn toàn đúng!”
+❌ “Ý hay!”
+❌ “Cảm ơn đã phát hiện!”
+❌ “Cảm ơn vì [bất cứ điều gì]”
+❌ BẤT KỲ lời cảm ơn nào
 ```
 
-State the correction factually and move on.
+**Vì sao không cảm ơn:** Hành động có giá trị hơn lời nói. Hãy sửa luôn; chính mã nguồn cho thấy bạn đã tiếp nhận góp ý.
 
-## Common Mistakes
+**Nếu nhận ra mình sắp viết “Cảm ơn”:** HÃY XÓA. Thay vào đó, nêu cách sửa.
 
-| Mistake | Fix |
+## Điều chỉnh phản biện khi nhận ra mình sai
+
+Nếu bạn đã phản biện nhưng phát hiện mình sai:
+```
+✅ “Bạn nói đúng — tôi đã kiểm tra [X] và xác nhận nó thực hiện [Y]. Tôi sẽ triển khai.”
+✅ “Đã kiểm chứng và bạn nói đúng. Tôi hiểu sai ban đầu vì [lý do]. Đang sửa.”
+
+❌ Xin lỗi dài dòng.
+❌ Biện hộ vì sao mình phản biện.
+❌ Giải thích quá mức.
+```
+
+Nêu việc đính chính một cách thực tế rồi tiếp tục.
+
+## Lỗi thường gặp
+
+| Lỗi | Cách khắc phục |
 |---------|-----|
-| Performative agreement | State requirement or just act |
-| Blind implementation | Verify against codebase first |
-| Batch without testing | One at a time, test each |
-| Assuming reviewer is right | Check if breaks things |
-| Avoiding pushback | Technical correctness > comfort |
-| Partial implementation | Clarify all items first |
-| Can't verify, proceed anyway | State limitation, ask for direction |
+| Đồng tình hình thức | Nêu yêu cầu hoặc bắt tay vào làm |
+| Triển khai mù quáng | Trước tiên đối chiếu với mã nguồn |
+| Làm nhiều mục cùng lúc mà không kiểm thử | Làm lần lượt và kiểm thử từng mục |
+| Mặc định người rà soát đúng | Kiểm tra xem đề xuất có làm hỏng gì không |
+| Tránh phản biện | Ưu tiên tính đúng đắn kỹ thuật hơn sự dễ chịu |
+| Chỉ triển khai một phần | Trước tiên làm rõ tất cả các mục |
+| Không kiểm chứng được nhưng vẫn tiếp tục | Nêu giới hạn và hỏi cách xử lý |
 
-## Real Examples
+## Ví dụ thực tế
 
-**Performative Agreement (Bad):**
+**Đồng tình hình thức (Sai):**
 ```
-Reviewer: "Remove legacy code"
-❌ "You're absolutely right! Let me remove that..."
-```
-
-**Technical Verification (Good):**
-```
-Reviewer: "Remove legacy code"
-✅ "Checking... build target is 10.15+, this API needs 13+. Need legacy for backward compat. Current impl has wrong bundle ID - fix it or drop pre-13 support?"
+Người rà soát: “Xóa mã cũ đi.”
+❌ “Bạn hoàn toàn đúng! Để tôi xóa ngay...”
 ```
 
-**YAGNI (Good):**
+**Kiểm chứng kỹ thuật (Đúng):**
 ```
-Reviewer: "Implement proper metrics tracking with database, date filters, CSV export"
-✅ "Grepped codebase - nothing calls this endpoint. Remove it (YAGNI)? Or is there usage I'm missing?"
-```
-
-**Unclear Item (Good):**
-```
-your human partner: "Fix items 1-6"
-You understand 1,2,3,6. Unclear on 4,5.
-✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
+Người rà soát: “Xóa mã cũ đi.”
+✅ “Đang kiểm tra... Mục tiêu build là 10.15 trở lên, còn API này cần phiên bản 13+. Cần giữ mã cũ để tương thích ngược. Mã định danh gói hiện tại đang sai — sửa mã đó hay bỏ hỗ trợ các phiên bản trước 13?”
 ```
 
-## GitHub Thread Replies
+**YAGNI (Đúng):**
+```
+Người rà soát: “Hãy triển khai theo dõi chỉ số bằng cơ sở dữ liệu, lọc ngày và xuất CSV cho đúng chuẩn.”
+✅ “Đã tìm trong mã nguồn — không có nơi nào gọi điểm cuối này. Có nên bỏ theo YAGNI không? Hay tôi chưa thấy nơi sử dụng nào?”
+```
 
-When replying to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.
+**Mục chưa rõ (Đúng):**
+```
+Người phối hợp: “Sửa các mục 1–6.”
+Bạn hiểu mục 1, 2, 3, 6; chưa rõ mục 4, 5.
+✅ “Tôi hiểu mục 1, 2, 3, 6. Cần làm rõ mục 4 và 5 trước khi triển khai.”
+```
+
+## Trả lời luồng bình luận trên GitHub
+
+Khi trả lời nhận xét rà soát trực tiếp trên GitHub, hãy trả lời ngay trong luồng bình luận (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), không đăng thành bình luận cấp cao nhất của PR.
