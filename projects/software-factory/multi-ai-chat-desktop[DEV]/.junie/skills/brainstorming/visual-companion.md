@@ -1,74 +1,65 @@
-# Visual Companion Guide
+# Hướng dẫn dùng công cụ minh họa trực quan
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+Công cụ tìm ý tưởng bằng hình ảnh chạy trên trình duyệt, dùng để trình bày bản mẫu, sơ đồ và các phương án.
 
-## When to Use
+## Khi nào nên dùng
 
-Decide per-question, not per-session. The test: **would the user understand this better by seeing it than reading it?**
+Quyết định cho từng câu hỏi, không phải cho cả phiên. Hãy tự hỏi: **người dùng có hiểu rõ hơn khi xem trực quan thay vì đọc không?**
 
-**Use a browser preview** only when the user agrees and the current environment
-can run the preview and make it accessible to the user. When that is not
-available, use a text sketch, table, or diagram instead. Use a browser preview
-when the content itself is visual:
+**Chỉ dùng bản xem trước trong trình duyệt** khi người dùng đồng ý và môi trường hiện tại có thể chạy bản xem trước, đồng thời giúp người dùng truy cập được. Nếu không, hãy dùng phác họa bằng văn bản, bảng hoặc sơ đồ. Dùng bản xem trước trình duyệt khi bản thân nội dung có tính trực quan:
 
-- **UI mockups** — wireframes, layouts, navigation structures, component designs
-- **Architecture diagrams** — system components, data flow, relationship maps
-- **Side-by-side visual comparisons** — comparing two layouts, two color schemes, two design directions
-- **Design polish** — when the question is about look and feel, spacing, visual hierarchy
-- **Spatial relationships** — state machines, flowcharts, entity relationships rendered as diagrams
+- **Bản mẫu giao diện** — khung sườn, bố cục, cấu trúc điều hướng, thiết kế thành phần
+- **Sơ đồ kiến trúc** — thành phần hệ thống, luồng dữ liệu, sơ đồ quan hệ
+- **So sánh trực quan cạnh nhau** — so sánh hai bố cục, bảng màu hoặc hướng thiết kế
+- **Tinh chỉnh thiết kế** — khi câu hỏi liên quan đến diện mạo, khoảng cách hoặc thứ bậc thị giác
+- **Quan hệ không gian** — máy trạng thái, lưu đồ, quan hệ thực thể được thể hiện bằng sơ đồ
 
-**Use the terminal** when the content is text or tabular:
+**Dùng cửa sổ dòng lệnh** khi nội dung là văn bản hoặc bảng:
 
-- **Requirements and scope questions** — "what does X mean?", "which features are in scope?"
-- **Conceptual A/B/C choices** — picking between approaches described in words
-- **Tradeoff lists** — pros/cons, comparison tables
-- **Technical decisions** — API design, data modeling, architectural approach selection
-- **Clarifying questions** — anything where the answer is words, not a visual preference
+- **Câu hỏi về yêu cầu và phạm vi** — “X có nghĩa là gì?”, “những tính năng nào nằm trong phạm vi?”
+- **Lựa chọn khái niệm A/B/C** — chọn giữa các cách tiếp cận được mô tả bằng lời
+- **Danh sách đánh đổi** — ưu/nhược điểm, bảng so sánh
+- **Quyết định kỹ thuật** — thiết kế API, mô hình hóa dữ liệu, chọn hướng kiến trúc
+- **Câu hỏi làm rõ** — câu hỏi cần trả lời bằng lời, không phải bằng sở thích trực quan
 
-A question *about* a UI topic is not automatically a visual question. "What kind of wizard do you want?" is conceptual — use the terminal. "Which of these wizard layouts feels right?" is visual — use the browser.
+Câu hỏi *về* giao diện không mặc nhiên là câu hỏi trực quan. “Bạn muốn loại trình hướng dẫn nào?” là câu hỏi khái niệm — dùng cửa sổ dòng lệnh. “Bạn thích bố cục trình hướng dẫn nào trong các lựa chọn này?” là câu hỏi trực quan — dùng trình duyệt.
 
-## How It Works
+## Cách hoạt động
 
-The server watches a directory for HTML files and serves the newest one to the browser. You write HTML content to `screen_dir`, the user sees it in their browser and can click to select options. Selections are recorded to `state_dir/events` that you read on your next turn.
+Máy chủ theo dõi một thư mục để tìm tệp HTML và cung cấp tệp mới nhất cho trình duyệt. Bạn ghi nội dung HTML vào `screen_dir`; người dùng xem nội dung đó trong trình duyệt và có thể nhấp để chọn phương án. Các lựa chọn được ghi vào `state_dir/events` để bạn đọc ở lượt tiếp theo.
 
-**Content fragments vs full documents:** If your HTML file starts with `<!DOCTYPE` or `<html`, the server serves it as-is (just injects the helper script). Otherwise, the server automatically wraps your content in the frame template — adding the header, CSS theme, connection status, and all interactive infrastructure. **Write content fragments by default.** Only write full documents when you need complete control over the page.
+**Đoạn nội dung và tài liệu HTML hoàn chỉnh:** Nếu tệp HTML bắt đầu bằng `<!DOCTYPE` hoặc `<html`, máy chủ sẽ cung cấp nguyên trạng (chỉ chèn thêm tập lệnh hỗ trợ). Nếu không, máy chủ tự bọc nội dung bằng mẫu khung — thêm đầu trang, giao diện CSS, trạng thái kết nối và toàn bộ hạ tầng tương tác. **Mặc định hãy viết các đoạn nội dung.** Chỉ viết tài liệu HTML hoàn chỉnh khi cần kiểm soát toàn bộ trang.
 
-## Starting a Session
+## Bắt đầu phiên
 
 ```bash
-# Start AFTER the user approves the companion. --open auto-opens their browser on
-# the first screen; --project-dir persists mockups and enables same-port restart.
+# Chỉ khởi chạy SAU KHI người dùng duyệt dùng công cụ. --open tự mở trình duyệt ở
+# màn hình đầu tiên; --project-dir lưu bản mẫu và cho phép khởi động lại cùng cổng.
 bash scripts/start-server.sh --project-dir /path/to/project --open
 
-# Returns: {"type":"server-started","port":52341,
+# Trả về: {"type":"server-started","port":52341,
 #           "url":"http://localhost:52341/?key=ab12…",
 #           "screen_dir":"/path/to/project/.superpowers/brainstorm/12345-1706000000/content",
 #           "state_dir":"/path/to/project/.superpowers/brainstorm/12345-1706000000/state"}
 ```
 
-Save `screen_dir` and `state_dir` from the response. With `--open`, the browser opens itself when you push the first screen — you don't need to ask the user to open it, but still share the URL as a fallback (headless/remote setups won't auto-open).
+Lưu `screen_dir` và `state_dir` từ kết quả trả về. Khi dùng `--open`, trình duyệt sẽ tự mở lúc bạn đưa màn hình đầu tiên lên — không cần yêu cầu người dùng tự mở, nhưng vẫn cung cấp URL dự phòng (môi trường không giao diện/điều khiển từ xa sẽ không tự mở).
 
-**The URL contains a session key (`?key=…`).** The server rejects any request
-without it, so always give the user the **complete** URL from the `url` field —
-never strip the query string, and never hand out a bare `http://host:port`. The
-key gates HTTP and WebSocket access so a stray browser tab or another machine on
-the network can't read the screens or inject events. After the first load the
-browser remembers the key via a cookie, so reloads and `/files/*` assets work
-without repeating it.
+**URL có chứa khóa phiên (`?key=…`).** Máy chủ từ chối mọi yêu cầu không có khóa, vì vậy luôn cung cấp cho người dùng URL **đầy đủ** trong trường `url` — không bao giờ bỏ phần truy vấn và không bao giờ chỉ đưa địa chỉ dạng `http://host:port`. Khóa này kiểm soát quyền truy cập HTTP và WebSocket, ngăn thẻ trình duyệt ngoài ý muốn hoặc máy khác trong mạng đọc màn hình hay chèn sự kiện. Sau lần tải đầu tiên, trình duyệt ghi nhớ khóa bằng cookie nên có thể tải lại trang và tài nguyên `/files/*` mà không cần gửi lại khóa.
 
-**Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.superpowers/brainstorm/` for the session directory.
+**Tìm thông tin kết nối:** Máy chủ ghi dữ liệu JSON lúc khởi động vào `$STATE_DIR/server-info`. Nếu khởi chạy máy chủ ở chế độ nền và không lưu đầu ra chuẩn, hãy đọc tệp đó để lấy URL và cổng. Khi dùng `--project-dir`, hãy tìm thư mục phiên trong `<project>/.superpowers/brainstorm/`.
 
-**Note:** Pass the project root as `--project-dir` so mockups persist in `.superpowers/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.superpowers/` to `.gitignore` if it's not already there.
+**Lưu ý:** Truyền thư mục gốc của dự án qua `--project-dir` để bản mẫu được lưu trong `.superpowers/brainstorm/` và còn nguyên sau khi khởi động lại máy chủ. Nếu không, tệp được lưu trong `/tmp` và sẽ bị dọn. Nhắc người dùng thêm `.superpowers/` vào `.gitignore` nếu chưa có.
 
-**Starting the server:** The example launcher is a Bash script. Run it only if
-Bash and a supported process-lifecycle mechanism are actually available; adapt
-the command to the current shell rather than pasting Bash syntax into another
-shell. Do not install another shell or assume a background-process tool exists
-just for this optional preview. If the server cannot safely remain available,
-use a text sketch instead. If the server starts but the assistant cannot
-control a browser, give the user the complete session URL to open themselves.
+**Khởi chạy máy chủ:** Trình khởi chạy mẫu là tập lệnh Bash. Chỉ chạy khi Bash
+và cơ chế quản lý tiến trình được hỗ trợ thực sự có sẵn; điều chỉnh lệnh cho
+trình bao hiện tại thay vì dán cú pháp Bash vào một trình bao khác. Không cài
+thêm trình bao hoặc giả định có công cụ chạy nền chỉ để phục vụ bản xem trước
+tùy chọn này. Nếu không thể duy trì máy chủ một cách an toàn, hãy dùng phác họa
+bằng văn bản. Nếu máy chủ đã chạy nhưng trợ lý không thể điều khiển trình duyệt,
+hãy cung cấp cho người dùng URL phiên đầy đủ để họ tự mở.
 
-If the URL is unreachable from your browser (common in remote/containerized setups), bind a non-loopback host:
+Nếu trình duyệt không truy cập được URL (thường gặp trong môi trường từ xa hoặc vùng chứa), hãy liên kết với máy chủ không phải địa chỉ vòng lặp nội bộ:
 
 ```bash
 bash scripts/start-server.sh \
@@ -77,201 +68,202 @@ bash scripts/start-server.sh \
   --url-host localhost
 ```
 
-Use `--url-host` to control what hostname is printed in the returned URL JSON.
-The commands in this guide are Bash examples; translate them for the current
-shell and never claim the preview is live until the server confirms it.
+Dùng `--url-host` để chọn tên máy chủ được in trong JSON URL trả về.
+Câu lệnh trong hướng dẫn này là ví dụ Bash; hãy chuyển đổi chúng cho trình bao
+hiện tại và không bao giờ khẳng định bản xem trước đang hoạt động trước khi máy
+chủ xác nhận.
 
-## The Loop
+## Quy trình lặp
 
-1. **Check server is alive**, then **write HTML** to a new file in `screen_dir`:
-   - **Required: confirm the server is alive before referring to the URL or pushing a screen.** Check that `$STATE_DIR/server-info` exists and `$STATE_DIR/server-stopped` does not. If it has shut down, restart it with `start-server.sh` using the **same `--project-dir`** — it reuses the same port, so the user's open tab reconnects on its own (it shows a "paused" overlay while the server is down) and you don't need to send a new URL. The server auto-exits after 4 hours idle (configurable with `--idle-timeout-minutes`).
-   - Use semantic filenames: `platform.html`, `visual-style.html`, `layout.html`
-   - **Never reuse filenames** — each screen gets a fresh file
-   - Use your file-creation tool — **never use cat/heredoc** (dumps noise into terminal)
-   - Server automatically serves the newest file
+1. **Kiểm tra máy chủ còn hoạt động**, sau đó **ghi HTML** vào tệp mới trong `screen_dir`:
+   - **Bắt buộc: xác nhận máy chủ còn hoạt động trước khi nhắc đến URL hoặc đưa màn hình lên.** Kiểm tra `$STATE_DIR/server-info` có tồn tại và `$STATE_DIR/server-stopped` không tồn tại. Nếu máy chủ đã tắt, khởi động lại bằng `start-server.sh` với **cùng `--project-dir`** — máy chủ dùng lại cổng cũ, vì vậy thẻ đang mở của người dùng sẽ tự kết nối lại (hiện lớp phủ “tạm dừng” khi máy chủ ngừng hoạt động); không cần gửi URL mới. Máy chủ tự thoát sau 4 giờ không hoạt động (có thể cấu hình bằng `--idle-timeout-minutes`).
+   - Dùng tên tệp có ý nghĩa: `platform.html`, `visual-style.html`, `layout.html`.
+   - **Không bao giờ dùng lại tên tệp** — mỗi màn hình phải nằm trong một tệp mới.
+   - Dùng công cụ tạo tệp — **không dùng cat/heredoc** (làm cửa sổ dòng lệnh rối).
+   - Máy chủ tự động cung cấp tệp mới nhất.
 
-2. **Tell user what to expect and end your turn:**
-   - Remind them of the URL (every step, not just first)
-   - Give a brief text summary of what's on screen (e.g., "Showing 3 layout options for the homepage")
-   - Ask them to respond in the terminal: "Take a look and let me know what you think. Click to select an option if you'd like."
+2. **Cho người dùng biết điều gì sẽ xuất hiện rồi kết thúc lượt:**
+   - Nhắc lại URL cho họ ở mỗi bước, không chỉ ở bước đầu.
+   - Tóm tắt ngắn nội dung trên màn hình (ví dụ: “Đang hiển thị 3 phương án bố cục trang chủ”).
+   - Đề nghị họ phản hồi trong cửa sổ dòng lệnh: “Hãy xem thử rồi cho tôi biết ý kiến. Nếu muốn, hãy nhấp để chọn một phương án.”
 
-3. **On your next turn** — after the user responds in the terminal:
-   - Read `$STATE_DIR/events` if it exists — this contains the user's browser interactions (clicks, selections) as JSON lines
-   - Merge with the user's terminal text to get the full picture
-   - The terminal message is the primary feedback; `state_dir/events` provides structured interaction data
+3. **Ở lượt kế tiếp** — sau khi người dùng phản hồi trong cửa sổ dòng lệnh:
+   - Đọc `$STATE_DIR/events` nếu tệp tồn tại — tệp chứa tương tác của người dùng trong trình duyệt (nhấp, lựa chọn) theo từng dòng JSON.
+   - Kết hợp nội dung này với tin nhắn trong cửa sổ dòng lệnh để có đủ thông tin.
+   - Tin nhắn trong cửa sổ dòng lệnh là phản hồi chính; `state_dir/events` cung cấp dữ liệu tương tác có cấu trúc.
 
-4. **Iterate or advance** — if feedback changes current screen, write a new file (e.g., `layout-v2.html`). Only move to the next question when the current step is validated.
+4. **Lặp lại hoặc chuyển tiếp** — nếu phản hồi khiến màn hình hiện tại cần thay đổi, hãy ghi vào tệp mới (ví dụ: `layout-v2.html`). Chỉ chuyển sang câu hỏi tiếp theo sau khi bước hiện tại đã được xác nhận.
 
-5. **Unload when returning to terminal** — when the next step doesn't need the browser (e.g., a clarifying question, a tradeoff discussion), push a waiting screen to clear the stale content:
+5. **Dọn màn hình khi quay lại cửa sổ dòng lệnh** — nếu bước tiếp theo không cần trình duyệt (ví dụ: câu hỏi làm rõ, thảo luận về sự đánh đổi), hãy đưa màn hình chờ lên để xóa nội dung cũ:
 
    ```html
-   <!-- filename: waiting.html (or waiting-2.html, etc.) -->
+   <!-- tên tệp: waiting.html (hoặc waiting-2.html, v.v.) -->
    <div style="display:flex;align-items:center;justify-content:center;min-height:60vh">
-     <p class="subtitle">Continuing in terminal...</p>
+     <p class="subtitle">Tiếp tục trong cửa sổ dòng lệnh...</p>
    </div>
    ```
 
-   This prevents the user from staring at a resolved choice while the conversation has moved on. When the next visual question comes up, push a new content file as usual.
+   Việc này giúp người dùng không còn nhìn vào lựa chọn đã được chốt trong khi cuộc trò chuyện đã chuyển chủ đề. Khi có câu hỏi trực quan tiếp theo, hãy đưa tệp nội dung mới lên như thường lệ.
 
-6. Repeat until done.
+6. Lặp lại cho đến khi hoàn tất.
 
-## Writing Content Fragments
+## Viết các đoạn nội dung
 
-Write just the content that goes inside the page. The server wraps it in the frame template automatically (header, theme CSS, connection status, and all interactive infrastructure).
+Chỉ viết nội dung sẽ nằm bên trong trang. Máy chủ tự động bọc nội dung bằng mẫu khung (đầu trang, giao diện CSS, trạng thái kết nối và toàn bộ hạ tầng tương tác).
 
-**Minimal example:**
+**Ví dụ tối giản:**
 
 ```html
-<h2>Which layout works better?</h2>
-<p class="subtitle">Consider readability and visual hierarchy</p>
+<h2>Bố cục nào phù hợp hơn?</h2>
+<p class="subtitle">Hãy cân nhắc khả năng đọc và thứ bậc thị giác</p>
 
 <div class="options">
   <div class="option" data-choice="a" onclick="toggleSelect(this)">
     <div class="letter">A</div>
     <div class="content">
-      <h3>Single Column</h3>
-      <p>Clean, focused reading experience</p>
+      <h3>Một cột</h3>
+      <p>Trải nghiệm đọc gọn gàng, tập trung</p>
     </div>
   </div>
   <div class="option" data-choice="b" onclick="toggleSelect(this)">
     <div class="letter">B</div>
     <div class="content">
-      <h3>Two Column</h3>
-      <p>Sidebar navigation with main content</p>
+      <h3>Hai cột</h3>
+      <p>Thanh điều hướng bên cạnh nội dung chính</p>
     </div>
   </div>
 </div>
 ```
 
-That's it. No `<html>`, no CSS, no `<script>` tags needed. The server provides all of that.
+Chỉ cần vậy. Không cần thẻ `<html>`, CSS hay `<script>`. Máy chủ cung cấp tất cả những thành phần đó.
 
-## CSS Classes Available
+## Các lớp CSS có sẵn
 
-The frame template provides these CSS classes for your content:
+Mẫu khung cung cấp các lớp CSS sau cho nội dung:
 
-### Options (A/B/C choices)
+### Phương án (lựa chọn A/B/C)
 
 ```html
 <div class="options">
   <div class="option" data-choice="a" onclick="toggleSelect(this)">
     <div class="letter">A</div>
     <div class="content">
-      <h3>Title</h3>
-      <p>Description</p>
+      <h3>Tiêu đề</h3>
+      <p>Mô tả</p>
     </div>
   </div>
 </div>
 ```
 
-**Multi-select:** Add `data-multiselect` to the container to let users select multiple options. Each click toggles the item's selected styling.
+**Chọn nhiều phương án:** Thêm `data-multiselect` vào vùng chứa để cho phép người dùng chọn nhiều phương án. Mỗi lần nhấp sẽ bật/tắt kiểu hiển thị đã chọn của mục đó.
 
 ```html
 <div class="options" data-multiselect>
-  <!-- same option markup — users can select/deselect multiple -->
+  <!-- cùng cấu trúc phương án — người dùng có thể chọn/bỏ chọn nhiều mục -->
 </div>
 ```
 
-### Cards (visual designs)
+### Thẻ (thiết kế trực quan)
 
 ```html
 <div class="cards">
   <div class="card" data-choice="design1" onclick="toggleSelect(this)">
-    <div class="card-image"><!-- mockup content --></div>
+    <div class="card-image"><!-- nội dung bản mẫu --></div>
     <div class="card-body">
-      <h3>Name</h3>
-      <p>Description</p>
+      <h3>Tên</h3>
+      <p>Mô tả</p>
     </div>
   </div>
 </div>
 ```
 
-### Mockup container
+### Vùng chứa bản mẫu
 
 ```html
 <div class="mockup">
-  <div class="mockup-header">Preview: Dashboard Layout</div>
-  <div class="mockup-body"><!-- your mockup HTML --></div>
+  <div class="mockup-header">Xem trước: Bố cục bảng điều khiển</div>
+  <div class="mockup-body"><!-- mã HTML bản mẫu của bạn --></div>
 </div>
 ```
 
-### Split view (side-by-side)
+### Chế độ xem chia đôi (cạnh nhau)
 
 ```html
 <div class="split">
-  <div class="mockup"><!-- left --></div>
-  <div class="mockup"><!-- right --></div>
+  <div class="mockup"><!-- bên trái --></div>
+  <div class="mockup"><!-- bên phải --></div>
 </div>
 ```
 
-### Pros/Cons
+### Ưu/nhược điểm
 
 ```html
 <div class="pros-cons">
-  <div class="pros"><h4>Pros</h4><ul><li>Benefit</li></ul></div>
-  <div class="cons"><h4>Cons</h4><ul><li>Drawback</li></ul></div>
+  <div class="pros"><h4>Ưu điểm</h4><ul><li>Lợi ích</li></ul></div>
+  <div class="cons"><h4>Nhược điểm</h4><ul><li>Bất lợi</li></ul></div>
 </div>
 ```
 
-### Mock elements (wireframe building blocks)
+### Thành phần mô phỏng (khối cấu tạo khung sườn)
 
 ```html
-<div class="mock-nav">Logo | Home | About | Contact</div>
+<div class="mock-nav">Logo | Trang chủ | Giới thiệu | Liên hệ</div>
 <div style="display: flex;">
-  <div class="mock-sidebar">Navigation</div>
-  <div class="mock-content">Main content area</div>
+  <div class="mock-sidebar">Điều hướng</div>
+  <div class="mock-content">Vùng nội dung chính</div>
 </div>
-<button class="mock-button">Action Button</button>
-<input class="mock-input" placeholder="Input field">
-<div class="placeholder">Placeholder area</div>
+<button class="mock-button">Nút thao tác</button>
+<input class="mock-input" placeholder="Trường nhập liệu">
+<div class="placeholder">Vùng giữ chỗ</div>
 ```
 
-### Typography and sections
+### Kiểu chữ và phân đoạn
 
-- `h2` — page title
-- `h3` — section heading
-- `.subtitle` — secondary text below title
-- `.section` — content block with bottom margin
-- `.label` — small uppercase label text
+- `h2` — tiêu đề trang
+- `h3` — tiêu đề phân đoạn
+- `.subtitle` — dòng chữ phụ bên dưới tiêu đề
+- `.section` — khối nội dung có lề dưới
+- `.label` — nhãn nhỏ viết hoa
 
-## Browser Events Format
+## Định dạng sự kiện trình duyệt
 
-When the user clicks options in the browser, their interactions are recorded to `$STATE_DIR/events` (one JSON object per line). The file is cleared automatically when you push a new screen.
+Khi người dùng nhấp vào các phương án trong trình duyệt, tương tác của họ được ghi vào `$STATE_DIR/events` (mỗi dòng là một đối tượng JSON). Tệp sẽ tự động được xóa khi bạn đưa màn hình mới lên.
 
 ```jsonl
-{"type":"click","choice":"a","text":"Option A - Simple Layout","timestamp":1706000101}
-{"type":"click","choice":"c","text":"Option C - Complex Grid","timestamp":1706000108}
-{"type":"click","choice":"b","text":"Option B - Hybrid","timestamp":1706000115}
+{"type":"click","choice":"a","text":"Phương án A - Bố cục đơn giản","timestamp":1706000101}
+{"type":"click","choice":"c","text":"Phương án C - Lưới phức tạp","timestamp":1706000108}
+{"type":"click","choice":"b","text":"Phương án B - Kết hợp","timestamp":1706000115}
 ```
 
-The full event stream shows the user's exploration path — they may click multiple options before settling. The last `choice` event is typically the final selection, but the pattern of clicks can reveal hesitation or preferences worth asking about.
+Toàn bộ luồng sự kiện cho thấy quá trình người dùng xem xét các phương án — họ có thể nhấp vào nhiều phương án trước khi quyết định. Sự kiện `choice` cuối cùng thường là lựa chọn chốt, nhưng cách họ nhấp có thể cho thấy sự do dự hoặc sở thích đáng để hỏi thêm.
 
-If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser — use only their terminal text.
+Nếu `$STATE_DIR/events` không tồn tại, người dùng chưa tương tác với trình duyệt — chỉ sử dụng nội dung họ gửi trong cửa sổ dòng lệnh.
 
-## Design Tips
+## Mẹo thiết kế
 
-- **Scale fidelity to the question** — wireframes for layout, polish for polish questions
-- **Explain the question on each page** — "Which layout feels more professional?" not just "Pick one"
-- **Iterate before advancing** — if feedback changes current screen, write a new version
-- **2-4 options max** per screen
-- **Use real content when it matters** — for a photography portfolio, use actual images (Unsplash). Placeholder content obscures design issues.
-- **Keep mockups simple** — focus on layout and structure, not pixel-perfect design
+- **Điều chỉnh độ hoàn thiện theo câu hỏi** — dùng khung sườn cho câu hỏi bố cục, dùng bản trau chuốt cho câu hỏi về độ trau chuốt.
+- **Giải thích câu hỏi trên mỗi trang** — chẳng hạn “Bố cục nào trông chuyên nghiệp hơn?” thay vì chỉ nói “Hãy chọn một”.
+- **Lặp lại trước khi chuyển tiếp** — nếu phản hồi làm thay đổi màn hình hiện tại, hãy tạo phiên bản mới.
+- Mỗi màn hình tối đa **2–4 phương án**.
+- **Dùng nội dung thật khi cần thiết** — với danh mục ảnh, hãy dùng ảnh thực tế (Unsplash). Nội dung giữ chỗ có thể che khuất vấn đề thiết kế.
+- **Giữ bản mẫu đơn giản** — tập trung vào bố cục và cấu trúc, không cần chính xác đến từng điểm ảnh.
 
-## File Naming
+## Đặt tên tệp
 
-- Use semantic names: `platform.html`, `visual-style.html`, `layout.html`
-- Never reuse filenames — each screen must be a new file
-- For iterations: append version suffix like `layout-v2.html`, `layout-v3.html`
-- Server serves newest file by modification time
+- Dùng tên có ý nghĩa: `platform.html`, `visual-style.html`, `layout.html`.
+- Không bao giờ dùng lại tên tệp — mỗi màn hình phải là một tệp mới.
+- Với các lần lặp, thêm hậu tố phiên bản như `layout-v2.html`, `layout-v3.html`.
+- Máy chủ cung cấp tệp có thời gian sửa đổi mới nhất.
 
-## Cleaning Up
+## Dọn dẹp
 
 ```bash
 bash scripts/stop-server.sh $SESSION_DIR
 ```
 
-If the session used `--project-dir`, mockup files persist in `.superpowers/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
+Nếu phiên dùng `--project-dir`, các tệp bản mẫu được lưu trong `.superpowers/brainstorm/` để tham khảo sau này. Chỉ các phiên trong `/tmp` mới bị xóa khi dừng.
 
-## Reference
+## Tài liệu tham khảo
 
-- Frame template (CSS reference): `scripts/frame-template.html`
-- Helper script (client-side): `scripts/helper.js`
+- Mẫu khung (tài liệu tham khảo CSS): `scripts/frame-template.html`
+- Tập lệnh hỗ trợ (phía trình duyệt): `scripts/helper.js`
