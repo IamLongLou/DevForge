@@ -1,0 +1,256 @@
+name: MultiAIChat Release
+
+on:
+  push:
+    tags:
+      - 'multi-ai-chat-desktop-v*'
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  APP_PATH: projects/software-factory/multi-ai-chat-desktop-v2
+  MANIFEST_TAG: multi-ai-chat-desktop-updates
+
+jobs:
+  verify:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Verify frontend and agent contracts
+        run: pnpm verify
+        working-directory: ${{ env.APP_PATH }}
+
+  build:
+    if: github.event_name == 'push'
+    needs: verify
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            args: ''
+          - os: macos-latest
+            platform: macos
+            target: aarch64-apple-darwin
+            args: --target aarch64-apple-darwin
+          - os: macos-15-intel
+            platform: macos
+            target: x86_64-apple-darwin
+            args: --target x86_64-apple-darwin
+          - os: ubuntu-latest
+            platform: linux
+            args: ''
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable 2026-07-16
+        with:
+          components: clippy
+
+      - name: Install macOS Rust target
+        if: matrix.platform == 'macos'
+        run: rustup target add '${{ matrix.target }}'
+
+      - name: Install Linux WebKitGTK build dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Validate release tag and extract version
+        id: version
+        shell: bash
+        run: |
+          prefix='multi-ai-chat-desktop-v'
+          version="${RELEASE_TAG#"$prefix"}"
+          if [[ -z "$version" || "$version" == "$RELEASE_TAG" ]]; then
+            echo "Release tag must start with ${prefix}, got: ${RELEASE_TAG}" >&2
+            exit 1
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(pre|beta)(\.[0-9A-Za-z-]+)?)?$ ]]; then
+            echo "Release version must be X.Y.Z or X.Y.Z-pre[.N]/X.Y.Z-beta[.N], got: ${version}" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Inject release version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node -e "const fs = require('fs'); for (const file of ['package.json', 'src-tauri/tauri.conf.json']) { const data = JSON.parse(fs.readFileSync(file, 'utf8')); data.version = process.env.VERSION; fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n'); }"
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Run Rust lint
+        run: cargo clippy --release --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Require updater signing key
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          if [[ -z "$TAURI_SIGNING_PRIVATE_KEY" ]]; then
+            echo '::error::Configure the TAURI_SIGNING_PRIVATE_KEY repository secret before building release artifacts.'
+            exit 1
+          fi
+
+      - name: Build signed Tauri release and draft
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        with:
+          projectPath: ${{ env.APP_PATH }}
+          tauriScript: pnpm tauri
+          args: ${{ matrix.args }}
+          tagName: ${{ env.RELEASE_TAG }}
+          releaseName: MultiAIChat v__VERSION__
+          releaseBody: Review the signed installers and updater assets before publishing this release.
+          releaseDraft: true
+          prerelease: ${{ contains(env.RELEASE_TAG, '-pre') || contains(env.RELEASE_TAG, '-beta') }}
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+          uploadUpdaterSignatures: true
+          generateReleaseNotes: true
+
+      - name: Verify macOS app signature inside DMG
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="$(find "${APP_PATH}/src-tauri/target/${{ matrix.target }}/release/bundle/dmg" -maxdepth 1 -type f -name '*.dmg' -print -quit)"
+          if [[ -z "$dmg" ]]; then
+            echo "No macOS DMG found" >&2
+            exit 1
+          fi
+
+          mount_dir="$(mktemp -d)"
+          cleanup() {
+            hdiutil detach "$mount_dir" -quiet >/dev/null 2>&1 || true
+            rmdir "$mount_dir" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount_dir"
+          app="$(find "$mount_dir" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          if [[ -z "$app" ]]; then
+            echo "No .app bundle found inside $dmg" >&2
+            exit 1
+          fi
+
+          codesign --verify --deep --strict --verbose=2 "$app"
+          signature="$(codesign --display --verbose=4 "$app" 2>&1)"
+          printf '%s\n' "$signature"
+          if ! grep -Eq '^(Signature=adhoc|Authority=Developer ID Application:)' <<<"$signature"; then
+            echo "macOS app is neither ad-hoc nor Developer ID signed" >&2
+            exit 1
+          fi
+
+      - name: Build Windows portable ZIP
+        if: matrix.platform == 'windows'
+        run: pnpm pack:portable -- --input src-tauri/target/release --out dist/portable --name "MultiAIChat-${{ steps.version.outputs.version }}-windows-portable.zip"
+        working-directory: ${{ env.APP_PATH }}
+
+      - name: Upload Windows portable ZIP
+        if: matrix.platform == 'windows'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ env.RELEASE_TAG }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: gh release upload "$RELEASE_TAG" "${APP_PATH}/dist/portable/MultiAIChat-${VERSION}-windows-portable.zip" --repo "$GITHUB_REPOSITORY" --clobber
+
+  publish-updater-manifest:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'multi-ai-chat-desktop-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      MANIFEST_TAG: multi-ai-chat-desktop-updates
+
+    steps:
+      - name: Download versioned updater manifest
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/updater-manifest"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir "$RUNNER_TEMP/updater-manifest"
+          test -s "$RUNNER_TEMP/updater-manifest/latest.json"
+
+      - name: Publish latest updater manifest
+        shell: bash
+        run: |
+          manifest="$RUNNER_TEMP/updater-manifest/latest.json"
+          if gh release view "$MANIFEST_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$MANIFEST_TAG" "$manifest" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$MANIFEST_TAG" "$manifest" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title 'MultiAIChat updater manifest' \
+              --notes 'Static updater manifest for the MultiAIChat release channel.' \
+              --prerelease \
+              --target "$GITHUB_SHA"
+          fi
