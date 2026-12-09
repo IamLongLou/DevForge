@@ -6,6 +6,10 @@ const projectPaths = {
   dev: 'projects/software-factory/multi-ai-chat-desktop[DEV]',
   v2: 'projects/software-factory/multi-ai-chat-desktop-v2',
 };
+const cacheDependencyPaths = {
+  dev: 'projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml',
+  v2: 'projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml',
+};
 
 export function validateQaInputs(qaMode, qaTarget) {
   if (qaMode !== 'full' && qaMode !== 'affected') {
@@ -18,9 +22,10 @@ export function validateQaInputs(qaMode, qaTarget) {
   return projectPaths[qaTarget];
 }
 
-function writeProjectPath() {
-  const projectPath = validateQaInputs(process.env.QA_MODE, process.env.QA_TARGET);
-  const output = `project_path=${projectPath}\n`;
+function writeValidationOutputs() {
+  const { QA_MODE, QA_TARGET } = process.env;
+  const projectPath = validateQaInputs(QA_MODE, QA_TARGET);
+  const output = `project_path=${projectPath}\ncache_dependency_path=${cacheDependencyPaths[QA_TARGET]}\n`;
 
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, output);
   else process.stdout.write(output);
@@ -28,7 +33,7 @@ function writeProjectPath() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    writeProjectPath();
+    writeValidationOutputs();
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;

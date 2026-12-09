@@ -50,6 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       project_path: ${{ steps.validate.outputs.project_path }}
+      cache_dependency_path: ${{ steps.validate.outputs.cache_dependency_path }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -106,7 +107,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: ${{ needs.validate-inputs.outputs.project_path }}/pnpm-lock.yaml
+          cache-dependency-path: ${{ needs.validate-inputs.outputs.cache_dependency_path }}
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-adapters.mjs
 
@@ -128,7 +129,7 @@ jobs:
         with:
           node-version: 22.13
           cache: pnpm
-          cache-dependency-path: ${{ needs.validate-inputs.outputs.project_path }}/pnpm-lock.yaml
+          cache-dependency-path: ${{ needs.validate-inputs.outputs.cache_dependency_path }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
 
@@ -164,7 +165,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: ${{ needs.validate-inputs.outputs.project_path }}/pnpm-lock.yaml
+          cache-dependency-path: ${{ needs.validate-inputs.outputs.cache_dependency_path }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm agent:verify
       - run: pnpm build:injected
@@ -193,7 +194,7 @@ jobs:
         with:
           node-version: 22.13
           cache: pnpm
-          cache-dependency-path: ${{ needs.validate-inputs.outputs.project_path }}/pnpm-lock.yaml
+          cache-dependency-path: ${{ needs.validate-inputs.outputs.cache_dependency_path }}
       - run: pnpm install --frozen-lockfile
       - name: Launch app and wait for control-pane readiness
         id: launch

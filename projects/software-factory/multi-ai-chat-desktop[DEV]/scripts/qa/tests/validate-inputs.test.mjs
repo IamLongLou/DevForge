@@ -35,10 +35,13 @@ test('rejects unsupported QA modes and targets instead of falling back to DEV', 
   assert.throws(() => validateQaInputs('full', 'unexpected'), /QA_TARGET must be either "dev" or "v2"/);
 });
 
-test('writes the resolved project path when invoked as the workflow validator', () => {
+test('writes project and cache paths when invoked as the workflow validator', () => {
   requireValidator();
-  const result = runValidator('full', 'v2');
+  const dev = runValidator('full', 'dev');
+  const v2 = runValidator('full', 'v2');
 
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout, 'project_path=projects/software-factory/multi-ai-chat-desktop-v2\n');
+  assert.equal(dev.status, 0, dev.stderr);
+  assert.equal(dev.stdout, 'project_path=projects/software-factory/multi-ai-chat-desktop[DEV]\ncache_dependency_path=projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml\n');
+  assert.equal(v2.status, 0, v2.stderr);
+  assert.equal(v2.stdout, 'project_path=projects/software-factory/multi-ai-chat-desktop-v2\ncache_dependency_path=projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml\n');
 });
