@@ -1,0 +1,216 @@
+name: Headless QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      qa_mode:
+        description: Select the checks to run
+        type: choice
+        required: true
+        default: full
+        options:
+          - affected
+          - full
+      base_sha:
+        description: Optional full commit ID for an affected manual run; empty means full QA
+        required: false
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      qa_mode:
+        description: Select the checks to run
+        required: false
+        type: string
+        default: full
+      base_sha:
+        description: Full commit ID to compare in affected mode; empty means run full QA
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_PATH: projects/software-factory/multi-ai-chat-desktop[DEV]
+
+jobs:
+  scope:
+    if: ${{ inputs.qa_mode == 'affected' && inputs.base_sha != '' }}
+    runs-on: ubuntu-latest
+    outputs:
+      adapters: ${{ steps.changes.outputs.adapters }}
+      app: ${{ steps.changes.outputs.app }}
+    defaults:
+      run:
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Classify changed files
+        id: changes
+        env:
+          QA_BASE_SHA: ${{ inputs.base_sha }}
+          QA_HEAD_SHA: ${{ github.sha }}
+          QA_PROJECT_PATH: ${{ env.PROJECT_PATH }}
+        run: node scripts/qa/classify-changes.mjs
+
+  adapters:
+    needs: scope
+    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.adapters == 'true') }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-adapters.mjs
+
+  frontend:
+    needs: scope
+    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.13
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+
+  cargo-clippy:
+    needs: scope
+    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_BUILD_JOBS: 2
+    defaults:
+      run:
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Linux WebKitGTK build dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable 2026-07-16
+        with:
+          components: clippy
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm agent:verify
+      - run: pnpm build:injected
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+      - run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+  desktop-smoke:
+    needs: [scope, frontend]
+    if: ${{ !cancelled() && needs.scope.result != 'failure' && needs.frontend.result == 'success' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: 2
+    defaults:
+      run:
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable 2026-07-16
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.13
+          cache: pnpm
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop*/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Launch DEV app and wait for control-pane readiness
+        id: launch
+        run: node scripts/agent/launch.mjs --wait --timeout-ms 300000
+      - name: Stop the verified DEV process tree
+        if: ${{ always() && steps.launch.outcome != 'skipped' }}
+        run: node scripts/agent/stop.mjs
+
+  report:
+    if: ${{ always() }}
+    needs: [scope, adapters, frontend, cargo-clippy, desktop-smoke]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write QA status summary
+        env:
+          QA_MODE: ${{ inputs.qa_mode }}
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          ADAPTERS_RESULT: ${{ needs.adapters.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          CARGO_RESULT: ${{ needs['cargo-clippy'].result }}
+          DESKTOP_RESULT: ${{ needs['desktop-smoke'].result }}
+        run: |
+          status_for() {
+            case "$1" in
+              success) printf 'PASS' ;;
+              failure|cancelled) printf 'FAIL' ;;
+              *) printf 'SKIPPED' ;;
+            esac
+          }
+
+          {
+            echo '# Headless QA report'
+            echo
+            printf 'Mode: `%s`\n\n' "$QA_MODE"
+            echo '| Check | Status | Scope |'
+            echo '|---|---|---|'
+            printf '| Change classification | %s | Determines affected suites; skipped for full mode or missing base SHA. |\n' "$(status_for "$SCOPE_RESULT")"
+            printf '| Adapter validation | %s | Adapter schema and seed checks. |\n' "$(status_for "$ADAPTERS_RESULT")"
+            printf '| Frontend and agent verification | %s | Build, typecheck, lint, Vitest, agent contracts, and QA routing tests. |\n' "$(status_for "$FRONTEND_RESULT")"
+            printf '| Agent contracts, Rust tests, and Clippy | %s | Windows, macOS, and Linux verification matrix. |\n' "$(status_for "$CARGO_RESULT")"
+            printf '| DEV startup smoke | %s | Windows app reaches the control-pane READY marker; not a visual UI test. |\n' "$(status_for "$DESKTOP_RESULT")"
+            echo '| Live provider login/send/receive | UNVERIFIED | Requires real accounts and provider pages; not automated here. |'
+            echo '| Updater installation on a user device | UNVERIFIED | Requires a published signed release and device-level validation. |'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for result in "$SCOPE_RESULT" "$ADAPTERS_RESULT" "$FRONTEND_RESULT" "$CARGO_RESULT" "$DESKTOP_RESULT"; do
+            if [[ "$result" == 'failure' || "$result" == 'cancelled' ]]; then
+              exit 1
+            fi
+          done
