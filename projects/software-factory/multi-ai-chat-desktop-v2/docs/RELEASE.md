@@ -29,7 +29,7 @@ Trình cập nhật Tauri nhắc người dùng đã cài ứng dụng khi khở
 
 ## Thiết lập khóa ký updater
 
-Trước khi đẩy tag phát hành, hãy cấu hình Actions secret `TAURI_SIGNING_PRIVATE_KEY` trong repository `IamLongLou/DevForge`. Secret phải chứa private key khớp với public key trong `src-tauri/tauri.conf.json`. Workflow sẽ dừng trước khi đóng gói nếu secret trống. Không commit hoặc tiết lộ private key; khóa này không có trong checkout để kiểm tra.
+Trước khi đẩy tag phát hành, hãy cấu hình Actions secret `TAURI_SIGNING_PRIVATE_KEY` trong repository `IamLongLou/DevForge`. Secret phải chứa private key khớp với public key trong `src-tauri/tauri.conf.json`. Workflow sẽ dừng trước khi đóng gói nếu secret trống. Không commit hoặc tiết lộ private key; hãy giữ một bản sao an toàn bên ngoài Git vì không thể đọc lại giá trị từ GitHub Secret.
 
 ## Lưu ý cho người dùng
 
