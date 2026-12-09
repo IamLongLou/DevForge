@@ -25,8 +25,9 @@
     "tauri:build:dev": "tauri build --config src-tauri/tauri.dev.conf.json --features dev",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
-    "verify": "pnpm build:injected && pnpm typecheck && pnpm lint && pnpm test && pnpm agent:verify && node scripts/check-adapters.mjs"
+    "test": "vitest run --maxWorkers=2",
+    "qa:verify": "node --test scripts/qa/tests/*.test.mjs",
+    "verify": "pnpm build:injected && pnpm typecheck && pnpm lint && pnpm test && pnpm agent:verify && pnpm qa:verify && node scripts/check-adapters.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "2.11.1",

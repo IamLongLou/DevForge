@@ -1,0 +1,16 @@
+name: MultiAIChat DEV CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  headless-qa:
+    uses: ./.github/workflows/headless-qa.yml
+    with:
+      qa_mode: affected
+      base_sha: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
