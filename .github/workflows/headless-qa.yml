@@ -36,7 +36,23 @@ env:
   PROJECT_PATH: projects/software-factory/multi-ai-chat-desktop[DEV]
 
 jobs:
+  validate-inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Validate QA mode
+        run: node scripts/qa/validate-mode.mjs
+        working-directory: projects/software-factory/multi-ai-chat-desktop[DEV]
+        env:
+          QA_MODE: ${{ inputs.qa_mode }}
+
   scope:
+    needs: validate-inputs
     if: ${{ inputs.qa_mode == 'affected' && inputs.base_sha != '' }}
     runs-on: ubuntu-latest
     outputs:
@@ -59,8 +75,8 @@ jobs:
         run: node scripts/qa/classify-changes.mjs
 
   adapters:
-    needs: scope
-    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.adapters == 'true') }}
+    needs: [validate-inputs, scope]
+    if: ${{ !cancelled() && needs['validate-inputs'].result == 'success' && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.adapters == 'true') }}
     runs-on: windows-latest
     defaults:
       run:
@@ -81,8 +97,8 @@ jobs:
       - run: node scripts/check-adapters.mjs
 
   frontend:
-    needs: scope
-    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    needs: [validate-inputs, scope]
+    if: ${{ !cancelled() && needs['validate-inputs'].result == 'success' && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
     runs-on: windows-latest
     defaults:
       run:
@@ -103,8 +119,8 @@ jobs:
       - run: pnpm verify
 
   cargo-clippy:
-    needs: scope
-    if: ${{ !cancelled() && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    needs: [validate-inputs, scope]
+    if: ${{ !cancelled() && needs['validate-inputs'].result == 'success' && needs.scope.result != 'failure' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
     strategy:
       fail-fast: false
       matrix:
@@ -142,8 +158,8 @@ jobs:
       - run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 
   desktop-smoke:
-    needs: [scope, frontend]
-    if: ${{ !cancelled() && needs.scope.result != 'failure' && needs.frontend.result == 'success' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
+    needs: [validate-inputs, scope, frontend]
+    if: ${{ !cancelled() && needs['validate-inputs'].result == 'success' && needs.scope.result != 'failure' && needs.frontend.result == 'success' && (inputs.qa_mode == 'full' || inputs.base_sha == '' || needs.scope.outputs.app == 'true') }}
     runs-on: windows-latest
     timeout-minutes: 30
     env:
@@ -174,12 +190,13 @@ jobs:
 
   report:
     if: ${{ always() }}
-    needs: [scope, adapters, frontend, cargo-clippy, desktop-smoke]
+    needs: [validate-inputs, scope, adapters, frontend, cargo-clippy, desktop-smoke]
     runs-on: ubuntu-latest
     steps:
       - name: Write QA status summary
         env:
           QA_MODE: ${{ inputs.qa_mode }}
+          VALIDATION_RESULT: ${{ needs['validate-inputs'].result }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           ADAPTERS_RESULT: ${{ needs.adapters.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
@@ -200,6 +217,7 @@ jobs:
             printf 'Mode: `%s`\n\n' "$QA_MODE"
             echo '| Check | Status | Scope |'
             echo '|---|---|---|'
+            printf '| QA mode validation | %s | Accepts `full` and `affected`; invalid modes stop QA before suites run. |\n' "$(status_for "$VALIDATION_RESULT")"
             printf '| Change classification | %s | Determines affected suites; skipped for full mode or missing base SHA. |\n' "$(status_for "$SCOPE_RESULT")"
             printf '| Adapter validation | %s | Adapter schema and seed checks. |\n' "$(status_for "$ADAPTERS_RESULT")"
             printf '| Frontend and agent verification | %s | Build, typecheck, lint, Vitest, agent contracts, and QA routing tests. |\n' "$(status_for "$FRONTEND_RESULT")"
@@ -209,7 +227,7 @@ jobs:
             echo '| Updater installation on a user device | UNVERIFIED | Requires a published signed release and device-level validation. |'
           } >> "$GITHUB_STEP_SUMMARY"
 
-          for result in "$SCOPE_RESULT" "$ADAPTERS_RESULT" "$FRONTEND_RESULT" "$CARGO_RESULT" "$DESKTOP_RESULT"; do
+          for result in "$VALIDATION_RESULT" "$SCOPE_RESULT" "$ADAPTERS_RESULT" "$FRONTEND_RESULT" "$CARGO_RESULT" "$DESKTOP_RESULT"; do
             if [[ "$result" == 'failure' || "$result" == 'cancelled' ]]; then
               exit 1
             fi

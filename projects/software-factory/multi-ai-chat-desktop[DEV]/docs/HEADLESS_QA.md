@@ -7,6 +7,7 @@ Headless QA runs project checks on GitHub-hosted runners, keeping test and compi
 - Pull requests call the [DEV CI workflow](../../../../.github/workflows/multi-ai-chat-dev-ci.yml) in `affected` mode. Changes outside this DEV project select no DEV suite.
 - Pushes to `main` run full QA. A PR with an adapter-only change runs adapter validation; app changes run frontend/agent verification, Rust tests and Clippy on Windows, macOS, and Linux, plus the Windows DEV startup smoke.
 - The [Headless QA workflow](../../../../.github/workflows/headless-qa.yml) can be started manually from **Actions → Headless QA → Run workflow**. Choose `full` for the complete check set. `affected` without a full base commit ID deliberately falls back to full QA.
+- The reusable workflow validates `qa_mode` before starting checks; only `full` and `affected` are accepted. An unsupported value fails the run instead of reporting a green result with every suite skipped.
 - Pushing a `v*` tag runs the [DEV release workflow](../../../../.github/workflows/multi-ai-chat-dev-release.yml): full QA must pass before the platform build matrix starts. The workflow creates a draft release for maintainer review; it does not publish automatically. The existing V2 release remains on its separate `multi-ai-chat-desktop-v*` tags.
 
 ## What the results mean
@@ -15,6 +16,8 @@ Headless QA runs project checks on GitHub-hosted runners, keeping test and compi
 - `FAIL`: a required check failed or was cancelled; inspect that job's log before deciding what to change.
 - `SKIPPED`: the selected change scope did not require that suite, or the scope router is unnecessary for a full run. It is not a pass for that check.
 - `UNVERIFIED`: the check needs evidence this workflow cannot safely produce, such as a real provider account or installing an updater on a user's device.
+
+The report includes a separate QA mode validation row. Its failure blocks all suites and fails the reusable workflow.
 
 The Windows startup smoke uses the existing agent launcher, which builds injected scripts, waits up to five minutes for the current run's `[MAC_AGENT] READY control-pane` marker, then asks the identity-checking stop helper to terminate that run. It confirms startup readiness only; it does not assess visual layout, provider login/send/receive, complete IPC behavior, or updater installation.
 
