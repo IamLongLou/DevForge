@@ -58,7 +58,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGNjM5Qjc2RTA1Q0IxRDAKUldUUXNWemdkcHRqYjF2eFIwZW1kSnBGN0N3cXVkRVlJbnBBZEtmSFpITUExdWhMTVZVQVBmU28K",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRFODdCN0JGNjMyOTk5RTQKUldUa21TbGp2N2VIVGxUNzB5SUc2WnpwUGFBZmlBOHFDV3VETjZIdlBkV2lrUmVYMXRma09xajMK",
       "endpoints": [
         "https://github.com/IamLongLou/DevForge/releases/download/multi-ai-chat-desktop-updates/latest.json"
       ]
