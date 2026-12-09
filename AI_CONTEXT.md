@@ -2,7 +2,7 @@
 
 DevForge là hệ sinh thái gồm hai phân hệ có thể hoạt động độc lập và liên kết với nhau:
 
-- **Software Factory:** nghiên cứu, phân tích, tái tạo và phát triển phần mềm. MultiAiChat và Telegram Auto Backup thuộc phân hệ này.
+- **Software Factory:** nghiên cứu, phân tích, tái tạo và phát triển phần mềm. MultiAiChat thuộc phân hệ này.
 - **Open Science:** khám phá, tiếp cận, tổ chức và trích dẫn tri thức khoa học mở. Hiện có tài liệu định hướng; chưa xác minh sản phẩm đã triển khai.
 
 **Agent-Skills/** là thư viện Skills đã được tuyển chọn cho AI Agent; đây là tài nguyên dùng chung, không phải phân hệ sản phẩm.
