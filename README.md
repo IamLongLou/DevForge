@@ -22,6 +22,14 @@ Nghiên cứu cách sử dụng AI và Agents trong công việc kỹ thuật. T
 
 Xây dựng và cải tiến các bộ Skills cho AI và Agents, đồng thời thử nghiệm các quy trình làm việc phù hợp với từng nhiệm vụ.
 
+### Nghiên cứu khả năng tự xây dựng và thay thế phần mềm
+
+Tìm hiểu khả năng sử dụng AI/Agents để xây dựng, tùy chỉnh hoặc thay thế các phần mềm và dịch vụ có sẵn.
+
+Thử nghiệm tái tạo chức năng của các phần mềm hiện có; so sánh giữa việc tự xây dựng, sử dụng giải pháp nguồn mở và sử dụng dịch vụ có sẵn. Quan tâm đến sự khác biệt về chi phí, chất lượng, khả năng mở rộng, bảo trì và vận hành lâu dài.
+
+Tìm hiểu những trường hợp phù hợp để tự phát triển phần mềm và những trường hợp nên tận dụng các giải pháp đã có.
+
 ## 2. Triết lý học tập và phát triển
 
 **DevForge hướng đến một mục tiêu:**
@@ -39,5 +47,3 @@ Trong giai đoạn trước mắt, DevForge tập trung vào học tập, nghiê
 Các dự án chủ yếu nhằm giải quyết vấn đề cụ thể, kiểm chứng kiến thức, thử nghiệm phương pháp hoặc tạo ra công cụ phục vụ quá trình học tập và làm việc.
 
 Chưa đặt mục tiêu phát triển DevForge thành sản phẩm thương mại trong tương lai gần. Những định hướng dài hạn sẽ được xem xét dựa trên kiến thức, kinh nghiệm và kết quả thực tế tích lũy trong quá trình thực hiện.
-
-
