@@ -16,6 +16,10 @@ Phân hệ DevForge phục vụ nghiên cứu, phân tích, tái tạo, xây d�
 
 Danh mục hiện khai báo 13 dịch vụ: Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM và SciSpace. Mức độ tương thích không đồng đều; một số tích hợp mới vẫn cần kiểm tra đăng nhập, gửi và nhận phản hồi trực tiếp.
 
+### Junie MCP Broker (PoC)
+
+Công cụ MCP cục bộ thử nghiệm để nhiều phiên Junie trên cùng một máy chia sẻ task, tiến độ và kết quả qua SQLite. Worker chỉ nhận task sau khi Owner duyệt bằng CLI tương tác; broker không tự gửi prompt, đánh thức agent hoặc merge code. Xem [hướng dẫn broker](junie-mcp-broker/README.md).
+
 ## Luồng hoạt động
 
 ```mermaid
