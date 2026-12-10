@@ -1,0 +1,13 @@
+{
+  "name": "devforge-junie-mcp-broker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node broker.mjs",
+    "test": "node --test"
+  }
+}
