@@ -8,6 +8,8 @@
   },
   "scripts": {
     "start": "node broker.mjs",
+    "dispatch": "node dispatcher.mjs",
+    "dashboard": "node dashboard.mjs",
     "test": "node --test"
   }
 }

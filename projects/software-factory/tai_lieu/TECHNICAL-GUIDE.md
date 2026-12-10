@@ -1,6 +1,6 @@
-# Hướng dẫn kỹ thuật MultiAIChat — dòng thời gian phát triển, vận hành, QA và phát hành
+# Hướng dẫn kỹ thuật Software Factory — MultiAIChat và Junie MCP Broker
 
-> Rà soát mã nguồn: 2026-12-09. Phạm vi là `projects/software-factory/multi-ai-chat-desktop-v2/`; phiên bản trong `package.json`, `Cargo.toml` và `tauri.conf.json` là `1.9.9-beta.5`. [`docs/RELEASE.md`](../multi-ai-chat-desktop-v2/docs/RELEASE.md) đánh dấu sản phẩm đang **đóng băng tính năng**: thay đổi tiếp theo chỉ nhằm duy trì tương thích provider, bảo mật, sửa lỗi build hoặc vấn đề thiết yếu cho phát hành. Tài liệu này giải thích cơ chế kỹ thuật và bằng chứng triển khai, không thay thế README, hướng dẫn sử dụng hay tài liệu Headless QA.
+> Phần MultiAIChat phản ánh snapshot rà soát ngày 2026-12-09 (phiên bản `1.9.9-beta.5`; lúc khảo sát mã nằm ở `multi-ai-chat-desktop-v2`). Phần Junie MCP Broker được cập nhật ngày 2026-12-10 và mô tả một PoC điều phối cục bộ riêng, không phải runtime của desktop app. Tài liệu giải thích cơ chế kỹ thuật và bằng chứng triển khai, không thay thế README, hướng dẫn sử dụng hay tài liệu Headless QA.
 
 ## Cách đọc trạng thái và bằng chứng
 
@@ -24,6 +24,7 @@ Mã nguồn và cấu hình được ưu tiên hơn bản thiết kế cũ. [`PR
 | QA | Vitest, Node test, Rust unit tests, TypeScript/ESLint/Clippy | Đang dùng; phần lớn kiểm tra provider là mô phỏng |
 | CI/phát hành | GitHub Actions ở gốc DevForge; release matrix đa nền tảng | Đã cấu hình; trạng thái từng lần chạy phải kiểm tra riêng |
 | Agent | doctor/audit/launch/status/stop/verify và Agent Skills | Có code; không phải sandbox hay đảm bảo auto-discovery |
+| Điều phối phiên Junie | Junie MCP Broker (Node.js, SQLite), dispatcher CLI tùy chọn, dashboard local chỉ đọc | PoC cùng máy; không điều khiển panel IDE và không sandbox worker |
 | Security scanning | `pnpm audit`, `cargo audit`, Dependency Review | Được ghi nhận trong hồ sơ QA lịch sử của `Dev_Forge-`; không thấy job này trong workflow gốc DevForge hiện tại |
 
 ## Dòng thời gian: từ checkout đến cập nhật ứng dụng
@@ -491,6 +492,7 @@ flowchart LR
 | Persistence/privacy | `src/ui/conversationSessions.ts`, `src-tauri/src/settings.rs`, `src/workflow/snapshot/*`, `src-tauri/src/snapshots.rs`, `src/diagnostics/*` |
 | QA and build | `scripts/verify.mjs`, `src/__tests__/**`, `src-tauri/src/**` tests, `.github/workflows/*` |
 | Agent lifecycle/Skills | `scripts/agent/*`, `agent-release.json`, `AGENTS.md`, `.junie/guidelines.md`, `.agents/skills`, `.junie/skills` |
+| Junie MCP Broker | `../junie-mcp-broker/broker.mjs`, `dispatcher.mjs`, `dashboard.mjs`, `broker.test.mjs`, `README.md` |
 
 ## 13. Khoảng trống và điểm cần maintainer xác minh
 
@@ -503,7 +505,34 @@ flowchart LR
 - **Nền tảng:** workflow có thể compile/package trên macOS/Linux nhưng không tương đương smoke trực tiếp trên thiết bị. macOS hiện ad-hoc, chưa notarize; Linux được ghi nhận chủ yếu là CI trong ma trận tương thích.
 - **Cô lập Agent:** lifecycle script xác minh runtime do script khởi chạy nhưng không sandbox mã đã checkout và không rollback thay đổi app/server. Agent Skills là hướng dẫn; quyền thực thi thực tế phụ thuộc host/OS.
 
-## 14. Tài liệu tham khảo chính thức
+## 14. Junie MCP Broker: điều phối Junie cục bộ
+
+Broker là dịch vụ MCP Node.js độc lập với ứng dụng Tauri. Các phiên Junie kết nối qua `stdio` và chia sẻ task, trạng thái worker, câu hỏi, tiến độ và kết quả trong một SQLite cục bộ; mặc định trên Windows là `%LOCALAPPDATA%\DevForge\JunieMcpBroker\broker.sqlite`. Yêu cầu Node.js `22.13.0+` có `node:sqlite`; broker không gửi prompt đến dịch vụ AI từ riêng nó, không đồng bộ dữ liệu giữa máy và không điều khiển panel IDE đang mở.
+
+### Luồng manager và worker
+
+1. Manager gọi `manager_create_plan` để lưu orchestration và 1–12 task con ở trạng thái `proposed`.
+2. Manager trình bày kế hoạch cho người dùng. Sau khi nhận đồng ý rõ ràng trong chat, manager mới gọi `manager_approve_plan`; broker chuyển task con sang `approved` để worker có thể nhận.
+3. Worker cập nhật tiến độ, có thể hỏi manager, rồi nộp kết quả vào broker. Manager đang hoạt động có thể chờ cập nhật, trả lời câu hỏi và lưu bản tổng hợp cuối bằng `manager_complete_orchestration`.
+4. Chấp nhận kết quả không tự merge/publish code. Worker không được dùng broker để approve kết quả hay triển khai thay owner.
+
+Đây là **workflow gate**, không phải cơ chế xác thực: broker không thể biết người dùng có thật sự đồng ý trong chat hay không, và tool `manager_approve_plan` không thay thế kiểm soát quyền ở tầng hệ điều hành. Panel manager phải còn chạy để tự trả lời câu hỏi và tổng hợp; broker không đánh thức nó. Một kế hoạch có tối đa 12 task con; worker heartbeat mỗi 15 giây và được xem là online trong vòng 45 giây gần nhất.
+
+### Dispatcher Junie CLI
+
+`dispatcher.mjs` là tùy chọn: nó thăm dò task đã duyệt và khởi chạy **tiến trình Junie CLI mới**, không gửi việc vào panel Junie Lite đang mở. Model ID phải được chỉ định tường minh; workspace riêng và cờ `--acknowledge-cli-terminal-access` cũng bắt buộc. Cờ này chỉ xác nhận người vận hành đã đọc cảnh báo, không giới hạn quyền của CLI, không tắt terminal tools và không tạo sandbox.
+
+Junie CLI non-interactive có thể sử dụng terminal tools độc lập với RustRover; hộp xác nhận lệnh của IDE không áp dụng cho worker CLI. Worktree riêng chỉ tách file, không ngăn truy cập credential hay quyền OS. Vì vậy không bật dispatcher tự động trong workspace có dữ liệu nhạy cảm nếu chưa chạy worker trong môi trường cách ly ở cấp hệ điều hành. Trên Windows, dispatcher gọi `.bat`/`.cmd` qua `cmd.exe` với `shell: false` để tránh cảnh báo Node `DEP0190`.
+
+### Dashboard và bằng chứng
+
+`npm run dashboard` mở dashboard chỉ đọc tại loopback, mặc định `http://127.0.0.1:4317`; giao diện tự làm mới mỗi 5 giây để hiển thị orchestration, workers, câu hỏi, kết quả và bản tổng hợp đã lưu. Endpoint chỉ nhận `GET`, không duyệt task, chạy lệnh, gửi thông báo hay đánh thức manager. Nếu manager chưa tổng hợp, dashboard vẫn cho xem kết quả worker đã nộp.
+
+Chạy kiểm thử broker bằng `npm test` từ `junie-mcp-broker`. Test bao phủ trạng thái task, luồng MCP, kế hoạch manager, dispatcher và dashboard; test không thay thế xác minh quota, đăng nhập, hành vi provider hay quyền thực tế của Junie CLI trên máy người dùng.
+
+Nguồn triển khai: [`README.md`](../junie-mcp-broker/README.md), [`broker.mjs`](../junie-mcp-broker/broker.mjs), [`dispatcher.mjs`](../junie-mcp-broker/dispatcher.mjs), [`dashboard.mjs`](../junie-mcp-broker/dashboard.mjs), [`broker.test.mjs`](../junie-mcp-broker/broker.test.mjs).
+
+## 15. Tài liệu tham khảo chính thức
 
 Các nguồn sau giải thích nguyên lý chung; cách triển khai MultiAIChat được dẫn bằng đường dẫn mã nguồn phía trên.
 
@@ -515,3 +544,4 @@ Các nguồn sau giải thích nguyên lý chung; cách triển khai MultiAIChat
 - [MDN `MutationObserver`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver), [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API).
 - [Microsoft WebView2 user-data folder](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder).
 - [GitHub Actions workflow syntax and token permissions](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions), [dependency review](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review).
+- [Junie Lite](https://junie.jetbrains.com/docs/junie-lite.html), [Junie headless mode](https://junie.jetbrains.com/docs/junie-headless.html), [Junie CLI parameters](https://junie.jetbrains.com/docs/parameters.html).
