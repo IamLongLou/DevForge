@@ -15,8 +15,15 @@ env:
   MANIFEST_TAG: multi-ai-chat-desktop-updates
 
 jobs:
+  headless-qa:
+    uses: ./.github/workflows/headless-qa.yml
+    with:
+      qa_mode: full
+      qa_target: v2
+
   verify:
     if: github.event_name == 'push'
+    needs: headless-qa
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -223,6 +230,7 @@ jobs:
 
   publish-updater-manifest:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'multi-ai-chat-desktop-v')
+    needs: headless-qa
     runs-on: ubuntu-latest
     permissions:
       contents: write
