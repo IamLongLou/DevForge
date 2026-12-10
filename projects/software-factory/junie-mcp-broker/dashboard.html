@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng điều khiển DevForge Broker</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+    body { margin: 0 auto; max-width: 1280px; padding: 1.5rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .layout { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2fr); gap: 1.25rem; margin-top: 1rem; }
+    aside, main, .panel { border: 1px solid #8886; border-radius: 10px; padding: 1rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li + li { margin-top: 0.5rem; }
+    button { cursor: pointer; font: inherit; }
+    .plan-button { display: block; width: 100%; padding: 0.7rem; text-align: left; border: 1px solid #8886; border-radius: 7px; background: transparent; }
+    .plan-button[aria-current="true"] { outline: 2px solid #5689ff; }
+    .muted, time { opacity: 0.72; }
+    .status { display: inline-block; border: 1px solid #8888; border-radius: 99px; padding: 0.1rem 0.55rem; font-size: 0.85rem; }
+    .task { border-top: 1px solid #8885; padding: 0.75rem 0; }
+    .task h4 { margin: 0 0 0.25rem; }
+    pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .error { color: #d33; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Bảng điều khiển DevForge Broker</h1>
+      <p class="muted">Theo dõi tiến độ, câu hỏi, worker và kết quả; giao diện chỉ đọc trên máy này.</p>
+    </div>
+    <button id="refresh" type="button">Làm mới</button>
+  </header>
+  <p id="connection" role="status" class="muted">Đang kết nối…</p>
+  <div class="layout">
+    <aside>
+      <h2>Kế hoạch</h2>
+      <ul id="plans"></ul>
+      <h2>Worker</h2>
+      <ul id="workers"></ul>
+    </aside>
+    <main id="details"><p class="muted">Chọn một kế hoạch để xem chi tiết.</p></main>
+  </div>
+</body>
+</html>
