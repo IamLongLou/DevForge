@@ -34,6 +34,12 @@ Thư viện Skills đã được nghiên cứu, tuyển chọn và điều chỉ
 | [writing-plans](./core/writing-plans/SKILL.md) | Chuyển yêu cầu/thiết kế thành kế hoạch triển khai cụ thể, chia nhỏ nhiệm vụ, nêu file và cách kiểm thử. | Khi đã có yêu cầu hoặc đặc tả cho công việc nhiều bước, trước khi sửa code. |
 | [writing-skills](./core/writing-skills/SKILL.md) | Tạo mới, chỉnh sửa và kiểm chứng chất lượng Skill; bảo đảm hướng dẫn rõ, có trigger và dùng được trong thực tế. | Khi xây dựng Skill mới, cập nhật Skill hiện có hoặc chuẩn bị phát hành Skill. |
 
+### VMAX — Nguyên tắc làm việc tổng quát
+
+| Skill | Chức năng | Khi nào sử dụng |
+|---|---|---|
+| [vmax-workflow](./core/vmax-workflow/SKILL.md) | Bộ nguyên tắc làm việc về giao tiếp, độ tin cậy, nghiên cứu, lập trình, chất lượng, điều phối Agent và báo cáo trạng thái. | Khi cần áp dụng phương pháp làm việc VMAX trong DevForge hoặc khi người dùng yêu cầu. |
+
 ### Frontend — Giao diện và trải nghiệm người dùng
 
 | Skill | Chức năng | Khi nào sử dụng |
