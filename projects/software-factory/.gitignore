@@ -1,0 +1,5 @@
+# Local IDE workspace state
+**/.idea/workspace.xml
+
+# Installed dependencies and generated caches
+node_modules/
