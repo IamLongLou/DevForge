@@ -65,7 +65,7 @@ flowchart TB
 
 ## Tài liệu sản phẩm
 
-- [README và hướng dẫn sử dụng](multi-ai-chat-desktop-v2/README.md)
-- [Trạng thái dự án](multi-ai-chat-desktop-v2/PROJECT_STATE.md)
-- [Ngữ cảnh kỹ thuật và ràng buộc](multi-ai-chat-desktop-v2/AI_CONTEXT.md)
-- [Kiến trúc kỹ thuật](multi-ai-chat-desktop-v2/docs/ARCHITECTURE.md)
+- [README và hướng dẫn sử dụng](multi-ai-chat-desktop[RELEASE]/README.md)
+- [Trạng thái dự án](multi-ai-chat-desktop[RELEASE]/PROJECT_STATE.md)
+- [Ngữ cảnh kỹ thuật và ràng buộc](multi-ai-chat-desktop[RELEASE]/AI_CONTEXT.md)
+- [Kiến trúc kỹ thuật](multi-ai-chat-desktop[RELEASE]/docs/ARCHITECTURE.md)
