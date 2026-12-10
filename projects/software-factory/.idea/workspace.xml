@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000005118393498" />
+      <entry key="S5" value="1.0049957677680919" />
+      <entry key="S10" value="1.1306892500860433" />
+      <entry key="S30" value="2.2555465444535643" />
+      <entry key="S60" value="3.235911741748022" />
+      <entry key="M2" value="3.9889025849022595" />
+      <entry key="M5" value="4.574029024645149" />
+      <entry key="M10" value="5.039732047866753" />
+      <entry key="M15" value="5.660564522582236" />
+      <entry key="M30" value="8.584504394944833" />
+      <entry key="H1" value="18.184766072284475" />
+      <entry key="H2" value="36.506979340753716" />
+      <entry key="H4" value="56.302604487656765" />
+      <entry key="D1" value="83.76204925353036" />
+      <entry key="W1" value="89.92309580639893" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.0476269878269285E-307" />
+      <entry key="S10" value="3.236706640749094E-154" />
+      <entry key="S30" value="6.865957534121169E-52" />
+      <entry key="S60" value="2.620321659144482E-26" />
+      <entry key="M2" value="1.62367657260901E-13" />
+      <entry key="M5" value="8.404565199291387E-6" />
+      <entry key="M10" value="0.003634460115575389" />
+      <entry key="M15" value="0.028807490062445654" />
+      <entry key="M30" value="0.23578297292424774" />
+      <entry key="H1" value="0.6835493777803199" />
+      <entry key="H2" value="1.167872805179447" />
+      <entry key="H4" value="1.527870037830246" />
+      <entry key="D1" value="1.9121494785183946" />
+      <entry key="W1" value="1.987205068160655" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.721964597761248" />
+      <entry key="MS500" value="0.9369214468724255" />
+      <entry key="S2" value="0.983843498531212" />
+      <entry key="S5" value="0.9984877124285939" />
+      <entry key="S10" value="1.127189056329323" />
+      <entry key="S30" value="2.253457834160165" />
+      <entry key="S60" value="3.234422727920498" />
+      <entry key="M2" value="3.9879805721203923" />
+      <entry key="M5" value="4.57360982651302" />
+      <entry key="M10" value="5.043113062138758" />
+      <entry key="M15" value="5.689153659915662" />
+      <entry key="M30" value="8.82003864437353" />
+      <entry key="H1" value="18.867981350954764" />
+      <entry key="H2" value="37.67450019930902" />
+      <entry key="H4" value="57.83020145747667" />
+      <entry key="D1" value="85.67413103572551" />
+      <entry key="W1" value="91.91029049559815" />
+    </decayedShown>
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
