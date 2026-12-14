@@ -47,3 +47,9 @@ Trong giai đoạn trước mắt, DevForge tập trung vào học tập, nghiê
 Các dự án chủ yếu nhằm giải quyết vấn đề cụ thể, kiểm chứng kiến thức, thử nghiệm phương pháp hoặc tạo ra công cụ phục vụ quá trình học tập và làm việc.
 
 Chưa đặt mục tiêu phát triển DevForge thành sản phẩm thương mại trong tương lai gần. Những định hướng dài hạn sẽ được xem xét dựa trên kiến thức, kinh nghiệm và kết quả thực tế tích lũy trong quá trình thực hiện.
+
+## Hệ sinh thái
+
+### Web tĩnh
+
+Phân hệ dành cho các ứng dụng HTML, CSS và JavaScript chạy trực tiếp trên trình duyệt, không cần backend riêng. Sản phẩm đầu tiên là [SWT301 – Complete Exam & Learning System](projects/web-tinh/README.md).
