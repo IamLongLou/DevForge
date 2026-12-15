@@ -54,6 +54,16 @@ describe('monorepo release updater', () => {
     assert.ok(workflow.indexOf(injectedScriptsStep) < workflow.indexOf('- name: Run Rust tests'));
   });
 
+  it('uploads the Windows portable ZIP from the app directory without a glob-sensitive path', () => {
+    const workflow = readReleaseWorkflow();
+    const uploadStep = workflow.match(/- name: Upload Windows portable ZIP[\s\S]*?(?=\n {6}- name:|\n {2}publish-updater-manifest:)/)?.[0];
+
+    assert.ok(uploadStep, 'the Windows portable ZIP upload step must exist');
+    assert.match(uploadStep, /working-directory:\s*\$\{\{\s*env\.APP_PATH\s*\}\}/);
+    assert.match(uploadStep, /gh release upload "\$RELEASE_TAG" "dist\/portable\/MultiAIChat-\$\{VERSION\}-windows-portable\.zip"/);
+    assert.doesNotMatch(uploadStep, /\$\{APP_PATH\}\/dist\/portable/);
+  });
+
   it('updates the dedicated manifest only after a versioned release is published', () => {
     const workflow = readReleaseWorkflow();
 

@@ -228,7 +228,8 @@ jobs:
           RELEASE_TAG: ${{ env.RELEASE_TAG }}
           VERSION: ${{ steps.version.outputs.version }}
         shell: bash
-        run: gh release upload "$RELEASE_TAG" "${APP_PATH}/dist/portable/MultiAIChat-${VERSION}-windows-portable.zip" --repo "$GITHUB_REPOSITORY" --clobber
+        working-directory: ${{ env.APP_PATH }}
+        run: gh release upload "$RELEASE_TAG" "dist/portable/MultiAIChat-${VERSION}-windows-portable.zip" --repo "$GITHUB_REPOSITORY" --clobber
 
   publish-updater-manifest:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'multi-ai-chat-desktop-v')
