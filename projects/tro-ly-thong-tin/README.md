@@ -73,7 +73,13 @@ Một báo cáo nghiên cứu có thể gồm:
 
 Đây là phân chia trách nhiệm ở mức thiết kế, chưa phải quyết định công nghệ hay cam kết phải triển khai từng Agent thành một dịch vụ riêng.
 
-## 7. Lộ trình dự kiến
+## 7. Truy cập website và khả năng tương thích
+
+Thiết kế riêng khối **Website Access & Compatibility** để phân loại nguồn, phát hiện yêu cầu JavaScript, xác thực, paywall, CAPTCHA, rate limit và chọn phương thức truy cập được phép. Khối này phải ghi nhận nguồn không truy cập được thay vì âm thầm bỏ qua hoặc tìm cách né cơ chế kiểm soát.
+
+Xem [tài liệu Website Access & Anti-Bot Compatibility](website-access-compatibility.md) để biết danh sách framework, browser automation, các dự án anti-detection/challenge-handling cần khảo sát trong lab, dịch vụ CAPTCHA, proxy/session, kiến trúc, metadata và kế hoạch thử nghiệm.
+
+## 8. Lộ trình dự kiến
 
 ### Giai đoạn 1 — Nghiên cứu theo yêu cầu
 - Người dùng nhập câu hỏi.
@@ -93,11 +99,11 @@ Một báo cáo nghiên cứu có thể gồm:
 - Agent kiểm chứng đánh giá từng nhận định.
 - Bộ tổng hợp đưa ra kết luận theo mức độ hỗ trợ của bằng chứng, không theo biểu quyết hay đồng thuận máy móc.
 
-## 8. Những điều chưa quyết định
+## 9. Những điều chưa quyết định
 
 Chưa chốt framework điều phối Agent, mô hình AI, nhà cung cấp tìm kiếm, crawler, cơ sở dữ liệu, vector database, giao diện và hạ tầng triển khai. Các lựa chọn này cần được đánh giá bằng thử nghiệm thực tế, chi phí, giấy phép, độ ổn định và khả năng bảo trì.
 
-## 9. Ngoài phạm vi cam kết
+## 10. Ngoài phạm vi cam kết
 
 Hệ thống không thể bảo đảm thu thập toàn bộ Internet hoặc luôn đưa ra kết luận chính xác tuyệt đối. Độ bao phủ phụ thuộc khả năng lập chỉ mục của công cụ tìm kiếm, quyền truy cập, paywall, giới hạn kỹ thuật, ngôn ngữ và chính sách của từng website. Báo cáo phải thể hiện rõ những gì đã tìm được và những gì chưa thể xác minh.
 
