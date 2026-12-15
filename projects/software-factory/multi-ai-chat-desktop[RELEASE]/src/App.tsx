@@ -50,6 +50,7 @@ import {
   beginNewConversationSession,
   createConversationSession,
   loadConversationSessions,
+  normalizeConversationSessions,
   removeConversationSession,
   saveConversationSessionsWithQuotaRecovery,
   sessionContentChanged,
@@ -58,6 +59,10 @@ import {
   type ConversationSession,
   type ConversationSessionMessage,
 } from './ui/conversationSessions';
+import {
+  queueConversationBackups,
+  startSupabaseConversationBackupSync,
+} from './ui/supabaseConversationBackup';
 import {
   buildConversationReplayContext,
   canResetProviderSession,
@@ -328,6 +333,10 @@ export default function App() {
     ) as Record<AIProvider, ProviderState>,
   );
   const [sessions, setSessions] = useState<ConversationSession[]>(initialConversation.sessions);
+  useEffect(() => startSupabaseConversationBackupSync(), []);
+  useEffect(() => {
+    queueConversationBackups(sessions);
+  }, [sessions]);
   const [activeSessionId, setActiveSessionId] = useState(initialConversation.active.id);
   const [messages, setMessages] = useState<Bubble[]>(() => bubblesFromSession(initialConversation.active));
   const [chatFilter, setChatFilter] = useState<'all' | 'user' | AIProvider>('all');
@@ -2961,6 +2970,24 @@ export default function App() {
         presentation={presentation}
         providerStates={states}
         activeModeRoleSettings={presetId === 'brainstorm' ? 'roundtable' : mode === 'free' ? undefined : mode}
+        sessions={sessions}
+        onRestoreSessions={(cloudSessions) => {
+          const merged = new Map(sessions.map((session) => [session.id, session]));
+          for (const session of cloudSessions) {
+            const existing = merged.get(session.id);
+            if (!existing || session.updatedAt > existing.updatedAt) merged.set(session.id, session);
+          }
+          const restored = persistConversationSessions(
+            normalizeConversationSessions([...merged.values()].sort((left, right) => right.updatedAt - left.updatedAt)),
+          );
+          setSessions(restored);
+          const active = restored.find((session) => session.id === activeSessionId);
+          if (active) {
+            setMessages(bubblesFromSession(active));
+            setMode(active.mode);
+            setPresetId(active.presetId ?? active.mode);
+          }
+        }}
         onResetWorkspaceLayout={resetWorkspaceLayout}
         onClose={() => setSettingsOpen(false)}
         onSaved={applySavedSettings}

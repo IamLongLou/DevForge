@@ -22,6 +22,8 @@ import {
 } from './modeRoleAssignment';
 import { compareVersions, fetchLatestRelease } from './updateCheck';
 import { host } from '../host';
+import { ConversationCloudBackupSettings } from './ConversationCloudBackupSettings';
+import type { ConversationSession } from './conversationSessions';
 import {
   filterEventLogByProvider,
   formatEventLogText,
@@ -121,6 +123,8 @@ export function SettingsModal({
   presentation,
   providerStates,
   activeModeRoleSettings,
+  sessions,
+  onRestoreSessions,
   onResetWorkspaceLayout,
   onClose,
   onSaved,
@@ -131,6 +135,8 @@ export function SettingsModal({
   presentation: PresentationByProvider;
   providerStates: Record<AIProvider, ProviderState>;
   activeModeRoleSettings?: keyof ModeRoleAssignments;
+  sessions: readonly ConversationSession[];
+  onRestoreSessions: (sessions: readonly ConversationSession[]) => void;
   onResetWorkspaceLayout: () => void;
   onClose: () => void;
   onSaved: (settings: AppSettings) => void;
@@ -586,6 +592,8 @@ export function SettingsModal({
                 </label>
               ) : null}
             </section>
+
+            <ConversationCloudBackupSettings sessions={sessions} onRestore={onRestoreSessions} />
 
             <section className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-3">

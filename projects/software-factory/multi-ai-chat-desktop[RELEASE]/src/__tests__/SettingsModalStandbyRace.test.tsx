@@ -78,6 +78,8 @@ function harness(initial: AppSettings) {
       focusPaneWidth: initial.focusPaneWidth,
       presentation: initial.presentation,
       providerStates: {} as Record<AIProvider, ProviderState>,
+      sessions: [],
+      onRestoreSessions: () => undefined,
       onResetWorkspaceLayout,
       onClose,
       onSaved,
