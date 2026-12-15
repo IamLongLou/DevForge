@@ -53,3 +53,7 @@ Chưa đặt mục tiêu phát triển DevForge thành sản phẩm thương m�
 ### Web tĩnh
 
 Phân hệ dành cho các ứng dụng HTML, CSS và JavaScript chạy trực tiếp trên trình duyệt, không cần backend riêng. Sản phẩm đầu tiên là [SWT301 – Complete Exam & Learning System](projects/web-tinh/README.md).
+
+### Các phân hệ dự án
+
+Danh sách và tài liệu định hướng các phân hệ được quản lý tại [projects/README.md](projects/README.md).
