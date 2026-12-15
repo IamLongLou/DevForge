@@ -6,6 +6,7 @@ DevForge tổ chức sản phẩm theo từng phân hệ. Mỗi phân hệ có m
 
 - [Nhà máy phần mềm](software-factory/README.md) — nghiên cứu và phát triển phần mềm; MultiAiChat là sản phẩm hiện có.
 - [Khoa học mở](open-science/README.md) — nền tảng nghiên cứu khoa học mở; hiện mới ở giai đoạn định hướng.
+- [Trợ lý thông tin](tro-ly-thong-tin/README.md) — trợ lý AI tìm kiếm, đọc, đối chiếu và tổng hợp thông tin đa nguồn; ưu tiên nghiên cứu Việt Nam trước, sau đó mở rộng toàn cầu và đối chiếu.
 
 ## Lưu ý về mã nguồn MultiAiChat
 
