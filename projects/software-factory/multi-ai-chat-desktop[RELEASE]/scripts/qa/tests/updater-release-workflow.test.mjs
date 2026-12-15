@@ -45,6 +45,15 @@ describe('monorepo release updater', () => {
     assert.ok(workflow.indexOf(injectionStep) < workflow.indexOf('- name: Run Rust tests'));
   });
 
+  it('builds injected WebView scripts before Rust tests', () => {
+    const workflow = readReleaseWorkflow();
+    const injectedScriptsStep = workflow.match(/- name: Build injected WebView scripts[\s\S]*?(?=\n {6}- name:)/)?.[0];
+
+    assert.ok(injectedScriptsStep, 'the injected WebView scripts step must exist');
+    assert.match(injectedScriptsStep, /pnpm build:injected/);
+    assert.ok(workflow.indexOf(injectedScriptsStep) < workflow.indexOf('- name: Run Rust tests'));
+  });
+
   it('updates the dedicated manifest only after a versioned release is published', () => {
     const workflow = readReleaseWorkflow();
 
