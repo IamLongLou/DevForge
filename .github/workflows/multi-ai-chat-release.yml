@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 env:
-  APP_PATH: projects/software-factory/multi-ai-chat-desktop-v2
+  APP_PATH: projects/software-factory/multi-ai-chat-desktop[RELEASE]
   MANIFEST_TAG: multi-ai-chat-desktop-updates
+  VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
 jobs:
   verify:
@@ -21,6 +22,14 @@ jobs:
     timeout-minutes: 30
 
     steps:
+      - name: Require Supabase publishable key
+        shell: bash
+        run: |
+          if [[ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]]; then
+            echo '::error::Configure the VITE_SUPABASE_PUBLISHABLE_KEY repository variable before building releases.'
+            exit 1
+          fi
+
       - name: Checkout release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +46,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop[RELEASE]/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -93,7 +102,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop-v2/pnpm-lock.yaml
+          cache-dependency-path: projects/software-factory/multi-ai-chat-desktop[RELEASE]/pnpm-lock.yaml
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable 2026-07-16
