@@ -23,11 +23,11 @@ describe('monorepo release updater', () => {
     assert.ok(updaterConfig.plugins.updater.pubkey);
   });
 
-  it('builds versioned releases from the v2 project as signed drafts', () => {
+  it('builds versioned releases from the RELEASE project as signed drafts', () => {
     const workflow = readReleaseWorkflow();
 
     assert.match(workflow, /multi-ai-chat-desktop-v\*/);
-    assert.match(workflow, /projects\/software-factory\/multi-ai-chat-desktop-v2/);
+    assert.match(workflow, /projects\/software-factory\/multi-ai-chat-desktop\[RELEASE\]/);
     assert.match(workflow, /tauri-apps\/tauri-action@[0-9a-f]{40}/);
     assert.match(workflow, /releaseDraft:\s*true/);
     assert.match(workflow, /uploadUpdaterJson:\s*true/);
