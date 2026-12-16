@@ -10,6 +10,42 @@ Thay vì tự tìm và đọc từng bài báo, báo cáo hay tài liệu, ngư�
 
 Đây là công cụ hỗ trợ nghiên cứu và tăng tốc độ tiếp nhận thông tin, không phải hệ thống tự quyết định thay người dùng.
 
+### 1.1. Mục tiêu tối thượng
+
+Xây dựng một hệ thống nghiên cứu, phân tích và tổng hợp thông tin đa nguồn có sự hỗ trợ của AI, kết hợp:
+
+- **Nghiệp vụ OSINT:** định hướng yêu cầu, lập kế hoạch thu thập, khai thác nguồn, xử lý, đánh giá, kiểm chứng, phân tích và sản xuất báo cáo.
+- **Framework và thuật toán:** tổ chức thu thập và xử lý dữ liệu; tìm kiếm toàn văn/ngữ nghĩa; chuẩn hóa và khử trùng lặp; trích xuất thực thể, sự kiện và quan hệ; phân tích mạng lưới, dòng thời gian; đối chiếu dữ kiện và phát hiện mâu thuẫn.
+- **AI Agents:** phân chia nhiệm vụ nghiên cứu, khảo sát các nhóm nguồn và khía cạnh khác nhau, phân tích độc lập, tìm phản chứng, kiểm tra nhận định và tổng hợp kết quả.
+
+Mục tiêu không dừng ở việc tìm kiếm hoặc tóm tắt tài liệu. Hệ thống phải hỗ trợ người dùng hình thành góc nhìn tổng thể, đa chiều và có căn cứ về vấn đề được yêu cầu.
+
+### 1.2. Các chiều phân tích cần hỗ trợ
+
+Tùy câu hỏi nghiên cứu, hệ thống cần xem xét:
+
+1. **Thực trạng:** điều gì đang diễn ra và dữ kiện nào đã được xác minh.
+2. **Bối cảnh:** lịch sử, kinh tế, chính trị, xã hội, khoa học hoặc công nghệ liên quan.
+3. **Các bên liên quan:** chủ thể, vai trò, lợi ích, mục tiêu và quan hệ.
+4. **Luồng thông tin:** nguồn gốc, mức độ độc lập, điểm đồng thuận và mâu thuẫn giữa các nguồn.
+5. **Nguyên nhân và tác động:** các yếu tố giải thích vấn đề, hệ quả trực tiếp và gián tiếp.
+6. **Góc nhìn cạnh tranh:** các cách giải thích khác nhau, bằng chứng ủng hộ và phản bác.
+7. **Khoảng trống tri thức:** dữ liệu còn thiếu, điểm chưa thể xác minh và giới hạn của phân tích.
+8. **Diễn biến có thể xảy ra:** các kịch bản và điều kiện dẫn tới chúng, khi câu hỏi nghiên cứu cần đánh giá triển vọng.
+
+Không phải nghiên cứu nào cũng cần mọi chiều phân tích trên. Research Planner xác định phạm vi phù hợp với từng yêu cầu, tránh mở rộng lan man.
+
+### 1.3. Nguyên tắc phối hợp
+
+- Nghiệp vụ OSINT xác định **cần làm gì và theo trình tự nào**.
+- Framework và thuật toán cung cấp **cách tổ chức, xử lý và phân tích dữ liệu**.
+- Agent thực hiện **các nhiệm vụ nghiên cứu và phân tích được giao**.
+- Kho nguồn và bằng chứng bảo đảm **khả năng truy nguyên, kiểm chứng**.
+- Bộ phản biện/kiểm chứng đánh giá **lập luận, bằng chứng ngược và bất định**.
+- Người dùng giữ quyền đánh giá và quyết định cuối cùng.
+
+Các Agent không được ép phải đồng thuận. Hệ thống phải giữ lại những bất đồng có căn cứ; không biến suy luận thành sự kiện, không tạo ra kết luận vượt quá bằng chứng và không dùng số lượng Agent để thay thế chất lượng kiểm chứng.
+
 ## 2. Nguyên tắc phạm vi nghiên cứu
 
 Thứ tự nghiên cứu mặc định:
