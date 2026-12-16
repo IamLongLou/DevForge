@@ -108,3 +108,106 @@ Chưa chốt framework điều phối Agent, mô hình AI, nhà cung cấp tìm 
 Hệ thống không thể bảo đảm thu thập toàn bộ Internet hoặc luôn đưa ra kết luận chính xác tuyệt đối. Độ bao phủ phụ thuộc khả năng lập chỉ mục của công cụ tìm kiếm, quyền truy cập, paywall, giới hạn kỹ thuật, ngôn ngữ và chính sách của từng website. Báo cáo phải thể hiện rõ những gì đã tìm được và những gì chưa thể xác minh.
 
 Xem [bối cảnh DevForge](../../AI_CONTEXT.md).
+
+## 11. Nghiệp vụ OSINT và phân tích thông tin
+
+Trợ lý thông tin có thể tham khảo phương pháp OSINT (Open Source Intelligence – tình báo nguồn mở) và các tiêu chuẩn phân tích tình báo. OSINT ở đây được hiểu là quy trình thu thập, xử lý, đánh giá và phân tích thông tin từ các nguồn có thể tiếp cận hợp pháp; không đồng nghĩa với việc chỉ tìm kiếm trên Internet hoặc thu thập dữ liệu không giới hạn.
+
+### 11.1. Chu trình nghiệp vụ tham khảo
+
+Tham khảo Intelligence Cycle và điều chỉnh cho mục tiêu nghiên cứu đa lĩnh vực của dự án:
+
+1. **Định hướng yêu cầu:** xác định câu hỏi, mục tiêu sử dụng, phạm vi địa lý, thời gian, chủ đề và sản phẩm cần bàn giao.
+2. **Lập kế hoạch thu thập:** phân rã câu hỏi thành câu hỏi nghiên cứu; xác định loại nguồn, từ khóa, ngôn ngữ và tiêu chí bao phủ.
+3. **Thu thập:** tìm kiếm và tiếp nhận tài liệu từ nguồn phù hợp, trong phạm vi quyền truy cập được phép; ghi lại metadata và thời điểm thu thập.
+4. **Xử lý và khai thác:** làm sạch, chuẩn hóa, dịch khi cần, khử trùng lặp, trích xuất thực thể, sự kiện, số liệu và đoạn bằng chứng.
+5. **Đánh giá nguồn và thông tin:** đánh giá nguồn gốc, tính trực tiếp, độ mới, tính độc lập, khả năng kiểm chứng và các dấu hiệu thiên kiến; phân biệt độ tin cậy của nguồn với độ tin cậy của từng thông tin.
+6. **Phân tích:** đối chiếu các nguồn, xây dựng dòng thời gian, xác định bên liên quan, giả định, nguyên nhân khả dĩ, tác động và cách giải thích cạnh tranh.
+7. **Phản biện và kiểm chứng:** tìm bằng chứng ngược, kiểm tra lập luận, phát hiện khoảng trống và đánh giá xem kết luận có vượt quá bằng chứng hay không.
+8. **Sản xuất và phổ biến báo cáo:** tạo sản phẩm phù hợp với người đọc, giữ liên kết truy nguyên từ nhận định về bằng chứng và nguồn gốc.
+9. **Đánh giá sau nghiên cứu:** ghi nhận phản hồi, câu hỏi chưa được giải quyết và nhu cầu thu thập bổ sung; cập nhật nghiên cứu khi có thông tin mới.
+
+Đây là chu trình tham khảo có tính lặp, không phải một quy trình tuyến tính bắt buộc. Khi phát hiện thiếu bằng chứng hoặc mâu thuẫn quan trọng, hệ thống có thể quay lại bước lập kế hoạch và thu thập.
+
+### 11.2. Quy tắc phân loại nội dung
+
+Trong dữ liệu trung gian và báo cáo, cần phân biệt tối thiểu:
+
+- **Sự kiện/dữ kiện:** thông tin có thể kiểm tra bằng bằng chứng cụ thể.
+- **Nhận định của nguồn:** đánh giá hoặc cách diễn giải do tác giả, tổ chức hay nhân vật được dẫn lời đưa ra.
+- **Suy luận phân tích:** kết luận do hệ thống hoặc người phân tích rút ra từ một hay nhiều bằng chứng.
+- **Giả thuyết/kịch bản:** cách giải thích hoặc khả năng cần tiếp tục kiểm tra, chưa được xác nhận.
+
+Không chuyển nhận định của một nguồn thành sự kiện đã xác minh chỉ bằng cách diễn đạt lại. Mỗi nội dung quan trọng cần lưu trạng thái xác minh, bằng chứng hỗ trợ, bằng chứng phản bác và mức độ bất định.
+
+### 11.3. Đánh giá độ tin cậy và bất định
+
+Không dùng một điểm số duy nhất để đại diện cho mọi khía cạnh. Nên tách riêng:
+
+- **Đánh giá nguồn:** nguồn có thẩm quyền, trực tiếp, minh bạch và có lịch sử đáng tin cậy đến đâu.
+- **Đánh giá thông tin/bằng chứng:** thông tin cụ thể có được hỗ trợ trực tiếp, cập nhật, độc lập và kiểm chứng được không.
+- **Mức độ tin cậy của phân tích (analytical confidence):** mức độ vững chắc của nhận định dựa trên chất lượng, số lượng, tính độc lập của bằng chứng và độ vững của lập luận.
+- **Khả năng xảy ra (probability):** đánh giá về khả năng một sự kiện hoặc kịch bản xảy ra, khi có đủ cơ sở để đưa ra đánh giá đó.
+
+Không đồng nhất khả năng xảy ra với mức độ tin cậy của phân tích. Khi chưa đủ cơ sở, phải ghi rõ chưa thể đánh giá thay vì tạo ra con số hoặc nhãn tin cậy giả chính xác.
+
+### 11.4. Xử lý thông tin mâu thuẫn và quan điểm khác biệt
+
+- Ghi nhận các phiên bản thông tin khác nhau cùng nguồn và thời điểm của chúng.
+- Tìm nguồn gốc ban đầu; phân biệt xác nhận độc lập với bài đăng lại hoặc trích dẫn dây chuyền.
+- Trình bày căn cứ của từng luồng quan điểm, không giải quyết mâu thuẫn bằng cách đếm số lượng bài viết.
+- Lưu các giả định, giới hạn và phản chứng có ảnh hưởng đến kết luận.
+- Cho phép báo cáo giữ lại ý kiến bất đồng hoặc kết luận thay thế khi bằng chứng chưa đủ để loại trừ chúng.
+- Không ép các Agent đạt đồng thuận; kết quả phản biện phải được đánh giá theo bằng chứng và lập luận.
+
+### 11.5. Hai cấp độ sản phẩm báo cáo
+
+**Báo cáo nhanh:**
+- Bản tin định kỳ hoặc tóm tắt điều hành, mục tiêu tham khảo khoảng hai trang và thời gian đọc khoảng ba phút.
+- Đưa phát hiện quan trọng, diễn biến mới và vấn đề cần chú ý lên trước.
+- Dùng ngôn ngữ ngắn gọn, bỏ từ ngữ cường điệu và thể hiện đúng mức độ chắc chắn.
+- Với bài báo hoặc tài liệu đơn lẻ, có thể tạo bản tóm tắt ngắn khoảng năm dòng, phân biệt sự kiện, nhận định và suy đoán của tác giả.
+
+**Báo cáo nghiên cứu đầy đủ:**
+- Trình bày câu hỏi, phạm vi, phương pháp, nguồn đã sử dụng và giới hạn thu thập.
+- Bao gồm bằng chứng, phân tích, các luồng quan điểm, mâu thuẫn, phản chứng, bất định và tài liệu tham khảo.
+- Cho phép truy ngược từng nhận định quan trọng về đoạn bằng chứng và tài liệu gốc.
+
+Báo cáo nhanh phải liên kết tới báo cáo đầy đủ và bằng chứng tương ứng. Độ dài hai trang hoặc năm dòng là mục tiêu biên tập, không phải giới hạn làm mất thông tin quan trọng.
+
+### 11.6. Tài liệu và tiêu chuẩn nghiệp vụ tham khảo
+
+Các tài liệu dưới đây là nguồn nghiên cứu phương pháp; cần đọc và đánh giá phạm vi áp dụng trước khi chuyển thành yêu cầu triển khai:
+
+- [US Intelligence Community – The Intelligence Cycle](https://www.dni.gov/index.php/how-we-work/intelligence-cycle): mô hình chu trình tình báo.
+- [UK Government – Professional Development Framework for All-Source Intelligence Assessment](https://www.gov.uk/government/publications/the-professional-development-framework-for-all-source-intelligence-assessment): năng lực và hoạt động đánh giá thông tin đa nguồn.
+- [UK Government – Explaining Uncertainty in UK Intelligence Assessment](https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment): cách thể hiện bất định trong đánh giá.
+- [ODNI – Analytic Standards (ICD 203)](https://www.dni.gov/index.php/how-we-work/objectivity): tiêu chuẩn phân tích, khách quan và lập luận.
+- [Bellingcat Online Investigation Toolkit](https://bellingcat.gitbook.io/toolkit): danh mục công cụ và phương pháp điều tra nguồn mở.
+- [OSINT Framework](https://osintframework.com/): danh mục công cụ OSINT được phân loại theo mục đích.
+
+## 12. Công cụ và dự án mã nguồn mở cần khảo sát
+
+Các dự án sau là ứng viên để nghiên cứu, không phải danh sách công nghệ đã được chốt hoặc yêu cầu phải tích hợp. Cần kiểm tra tình trạng bảo trì, giấy phép, phụ thuộc, bảo mật và khả năng đáp ứng đúng nghiệp vụ trước khi sử dụng.
+
+| Dự án | Nhóm / công dụng | Khả năng tham khảo cho Trợ lý thông tin |
+|---|---|---|
+| [Bellingcat Toolkit](https://bellingcat.gitbook.io/toolkit) | Bộ công cụ và hướng dẫn OSINT | Tham khảo phương pháp xác minh, kiểm chứng ảnh/video, bản đồ và nguồn trực tuyến; không phải một framework điều phối duy nhất. |
+| [OSINT Framework](https://osintframework.com/) | Danh mục công cụ OSINT | Khám phá công cụ theo loại nguồn và mục đích nghiên cứu; không phải phần mềm backend. |
+| [Browsertrix](https://github.com/webrecorder/browsertrix) | Browser-based crawling và web archiving | Khảo sát khả năng truy cập website bằng trình duyệt và lưu bản ghi web để bảo toàn nguồn. |
+| [OCCRP Aleph](https://github.com/alephdata/aleph) | Nền tảng tìm kiếm và phân tích tài liệu/dữ liệu điều tra | Tham khảo quản lý tập tài liệu, tìm kiếm và liên kết thực thể. Phải kiểm tra trạng thái bảo trì và phiên bản phù hợp trước khi lựa chọn. |
+| [OpenAleph](https://openaleph.org/) | Dự án nền tảng dữ liệu điều tra mã nguồn mở | Khảo sát như một hướng tiếp nối/hệ sinh thái liên quan đến Aleph; xác minh khả năng tương thích và giấy phép độc lập. |
+| [FollowTheMoney](https://github.com/alephdata/followthemoney) | Mô hình dữ liệu thực thể và quan hệ | Tham khảo cách biểu diễn người, tổ chức, doanh nghiệp, tài sản và quan hệ giữa chúng. |
+| [Auto Archiver](https://github.com/bellingcat/auto-archiver) | Lưu trữ tài liệu và nội dung web | Khảo sát khả năng lưu bản sao phục vụ kiểm chứng và truy nguyên nguồn; cần kiểm tra phạm vi website được hỗ trợ. |
+| [SpiderFoot](https://github.com/smicallef/spiderfoot) | Tự động hóa thu thập OSINT, thiên về hạ tầng Internet | Tham khảo kiến trúc module và tương quan dữ liệu kỹ thuật; không phải công cụ lõi cho nghiên cứu báo chí/chính sách. |
+| [Recon-ng](https://github.com/lanmaster53/recon-ng) | Framework trinh sát nguồn mở dạng module | Tham khảo cách tổ chức module và workflow thu thập; trọng tâm thiên về trinh sát web/an ninh mạng. |
+
+### 12.1. Nguyên tắc lựa chọn công cụ
+
+- Ưu tiên công cụ giải quyết được một yêu cầu nghiệp vụ đã xác định; không tích hợp chỉ vì dự án có nhiều sao GitHub.
+- Phân biệt công cụ danh mục/tham khảo, thư viện, crawler, nền tảng lưu trữ, nền tảng phân tích và framework điều phối.
+- Kiểm tra giấy phép, trạng thái bảo trì, phiên bản, bảo mật, yêu cầu hạ tầng và chi phí vận hành.
+- Thử nghiệm trên một tập nguồn đại diện của Việt Nam trước; sau đó mới mở rộng nguồn quốc tế.
+- Không mặc định công cụ OSINT thiên về an ninh mạng phù hợp với nghiên cứu báo chí, kinh tế, chính sách và xã hội.
+- Chỉ thu thập dữ liệu trong phạm vi được phép; không dùng công cụ để vượt paywall, CAPTCHA, xác thực hoặc các cơ chế kiểm soát truy cập.
+
